@@ -1,7 +1,10 @@
 {
-  "generated": "2026-11-28T13:30+00:00",
-  "ok": true,
-  "alerts": [],
+  "generated": "2026-11-28T15:59+00:00",
+  "ok": false,
+  "alerts": [
+    "Ultima rulare programată a descoperirii smart-money a eșuat (failure)",
+    "Ultima rulare programată a colectorului smart-money a eșuat (failure)"
+  ],
   "events": [
     "Cont unic: s-au executat primele ordine (83 poziții deschise)",
     "Consiliul AI 2026-11-27: 87 piețe votate, cost azi 0.00 $, rămas 27.35 $"
@@ -48,10 +51,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12100.61,
+      "equity": 12116.22,
       "currency": "USD",
-      "return_pct": 8.205,
-      "drawdown_pct": 1.16,
+      "return_pct": 8.345,
+      "drawdown_pct": 1.033,
       "positions": 83,
       "orders": 15,
       "kill_switch": false,
