@@ -1,7 +1,7 @@
 {
-  "time": "2026-11-28T00:00:47.580555+00:00",
+  "time": "2026-11-28T23:20:15.153576+00:00",
   "strategy": "ai_council",
-  "candles_processed": 85,
+  "candles_processed": 78,
   "splits": {},
   "kill_switch": false,
   "kill_reason": null,

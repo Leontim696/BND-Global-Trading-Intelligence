@@ -1,48 +1,70 @@
 # BND paper trading (virtual money)
 
-- Run: 2026-11-28T00:00:46.578330+00:00 | strategy `ai_council`
-- Equity: 11,538.13 USD (start 11,183.00, +3.18%)
-- Gross leverage: 0.52x | candles processed: 85
+- Run: 2026-11-28T23:20:13.859844+00:00 | strategy `ai_council`
+- Equity: 11,492.75 USD (start 11,183.00, +2.77%)
+- Gross leverage: 0.48x | candles processed: 78
 - Kill switch: off
 
 ## Positions
 
 | Market | Quantity | Avg price | Last | Value | Weight | P&L | Stop |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| ATOM | -100.8584 | 1.2484 | 1.2180 | -122.85 | -1.1% | +3.06 | 1.5150 |
+| ATOM | -100.8584 | 1.2484 | 1.2270 | -123.75 | -1.1% | +2.16 | 1.5150 |
 | BA | -2.6248 | 161.8214 | 167.2400 | -438.98 | -3.8% | -14.22 | 179.1708 |
 | CAT | -0.6178 | 539.6181 | 561.7400 | -347.05 | -3.0% | -13.67 | 638.2402 |
 | GOOGL | -0.9090 | 265.0205 | 274.9600 | -249.95 | -2.2% | -9.04 | 313.5687 |
 | GS | -0.5654 | 815.5452 | 812.8700 | -459.61 | -4.0% | +1.51 | 918.1497 |
-| ICP | -41.9729 | 2.2988 | 2.0230 | -84.91 | -0.7% | +11.58 | 2.9145 |
-| INJ | -26.2481 | 5.9830 | 6.1930 | -162.55 | -1.4% | -5.51 | 8.1751 |
+| ICP | -41.9729 | 2.2988 | 1.9990 | -83.90 | -0.7% | +12.59 | 2.9145 |
+| INJ | -26.2481 | 5.9830 | 6.3360 | -166.31 | -1.4% | -9.27 | 8.1751 |
 | JPM | -2.2132 | 321.8484 | 322.9600 | -714.78 | -6.2% | -2.46 | 340.7919 |
-| NASDAQ100 | -0.5071 | 617.0383 | 633.9300 | -321.46 | -2.8% | -8.57 | 700.6869 |
+| NASDAQ100 | -0.5071 | 617.0383 | 650.9900 | -330.11 | -2.9% | -17.22 | 700.6869 |
 | NVDA | -0.8465 | 144.0168 | 150.4900 | -127.38 | -1.1% | -5.48 | 195.3368 |
-| POL | -3577.3945 | 0.0763 | 0.0775 | -277.07 | -2.4% | -4.18 | 0.0909 |
-| RENDER | -211.2856 | 1.2744 | 1.3290 | -280.80 | -2.4% | -11.54 | 1.6411 |
-| RHEINMETALL | -0.4033 | 756.0731 | 765.7000 | -308.83 | -2.7% | -3.88 | 850.9383 |
-| SEI | -6071.4324 | 0.0332 | 0.0387 | -235.09 | -2.0% | -33.25 | 0.0425 |
-| SP500 | -0.6999 | 703.1297 | 716.7000 | -501.59 | -4.3% | -9.50 | 763.7108 |
-| TAO | -0.8138 | 191.0044 | 183.9000 | -149.66 | -1.3% | +5.78 | 238.9965 |
+| POL | -3577.3945 | 0.0763 | 0.0780 | -278.97 | -2.4% | -6.07 | 0.0909 |
+| RENDER | -211.2856 | 1.2744 | 1.3900 | -293.69 | -2.6% | -24.43 | 1.6411 |
+| RHEINMETALL | -0.4033 | 756.0731 | 791.1000 | -319.08 | -2.8% | -14.13 | 850.9383 |
+| SEI | -6071.4324 | 0.0332 | 0.0385 | -233.63 | -2.0% | -31.79 | 0.0425 |
+| TAO | -0.8138 | 191.0044 | 187.1000 | -152.26 | -1.3% | +3.18 | 238.9965 |
 | UNH | -1.2641 | 350.3949 | 351.4100 | -444.23 | -3.9% | -1.28 | 393.1306 |
 | XLM | -1483.7735 | 0.1277 | 0.1268 | -188.14 | -1.6% | +1.39 | 0.1536 |
 | XOM | -3.7535 | 159.7171 | 160.1800 | -601.23 | -5.2% | -1.74 | 169.8616 |
 
 ## Orders for the next open
 
-No changes.
+| Market | Side | Weight now -> target | Status | Note |
+|---|---|---|---|---|
+| CRUDE_OIL | SELL | +0.0% -> -5.4% | PENDING |  |
+| NASDAQ100 | BUY | -2.9% -> +0.0% | PENDING |  |
+| XRP | SELL | +0.0% -> -4.4% | PENDING |  |
+| NVDA | BUY | -1.1% -> +0.0% | PENDING |  |
+| GOOGL | BUY | -2.2% -> +0.0% | PENDING |  |
+| UNH | BUY | -3.9% -> +0.0% | PENDING |  |
+| XOM | BUY | -5.2% -> +0.0% | PENDING |  |
+| JPM | BUY | -6.2% -> +0.0% | PENDING |  |
+| CAT | BUY | -3.0% -> +0.0% | PENDING |  |
+| BA | BUY | -3.8% -> +0.0% | PENDING |  |
+| RHEINMETALL | BUY | -2.8% -> +0.0% | PENDING |  |
+| TRX | SELL | +0.0% -> -6.8% | PENDING |  |
+| ADA | SELL | +0.0% -> -3.4% | PENDING |  |
+| AAVE | SELL | +0.0% -> -2.9% | PENDING |  |
+| NEAR | SELL | +0.0% -> -2.0% | PENDING |  |
+| ICP | BUY | -0.7% -> +0.0% | PENDING |  |
+| ETC | SELL | +0.0% -> -4.2% | PENDING |  |
+| ATOM | BUY | -1.1% -> +0.0% | PENDING |  |
+| INJ | BUY | -1.4% -> +0.0% | PENDING |  |
+| RENDER | BUY | -2.6% -> +0.0% | PENDING |  |
+| TAO | BUY | -1.3% -> +0.0% | PENDING |  |
+| SEI | BUY | -2.0% -> +0.0% | PENDING |  |
 
 ## Stress scenarios (instant shock to current positions)
 
 | Scenario | Equity change | Biggest loser | Kill switch |
 |---|---:|---|---|
-| Sharp dollar rally | +3.6% | - | no |
+| Sharp dollar rally | +3.4% | - | no |
 | Crypto collapse within a week | +8.0% | - | no |
-| One-day crash like October 1987 | +12.4% | - | no |
-| Covid crash, Feb-Mar 2020 | +19.9% | - | no |
-| Inflation and rate hikes, Jan-Oct 2022 | +20.1% | - | no |
-| Global financial crisis, Sep-Nov 2008 | +26.4% | - | no |
+| One-day crash like October 1987 | +11.6% | - | no |
+| Covid crash, Feb-Mar 2020 | +18.7% | - | no |
+| Inflation and rate hikes, Jan-Oct 2022 | +19.3% | - | no |
+| Global financial crisis, Sep-Nov 2008 | +24.9% | - | no |
 
 ## Equity, last runs
 
@@ -74,5 +96,6 @@ No changes.
 | 2026-11-25 | 11,700.57 |
 | 2026-11-26 | 11,632.98 |
 | 2026-11-28 | 11,538.13 |
+| 2026-11-28 | 11,492.75 |
 
 _Virtual money only. Backtests found no proven edge; this record is the forward test, not proof of profit._
