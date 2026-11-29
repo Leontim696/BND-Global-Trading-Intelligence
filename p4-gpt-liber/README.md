@@ -1,48 +1,66 @@
 # BND paper trading (virtual money)
 
-- Run: 2026-11-28T23:20:12.612786+00:00 | strategy `ai_council`
-- Equity: 11,376.17 USD (start 11,183.00, +1.73%)
-- Gross leverage: 0.32x | candles processed: 78
+- Run: 2026-11-29T23:26:15.670907+00:00 | strategy `ai_council`
+- Equity: 11,425.49 USD (start 11,183.00, +2.17%)
+- Gross leverage: 0.53x | candles processed: 49
 - Kill switch: off
 
 ## Positions
 
 | Market | Quantity | Avg price | Last | Value | Weight | P&L | Stop |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| AAVE | -0.7739 | 94.0230 | 95.5900 | -73.97 | -0.7% | -1.21 | 120.7563 |
-| ATOM | -55.4735 | 1.2264 | 1.2270 | -68.07 | -0.6% | -0.03 | 1.4860 |
+| ETC | -126.9580 | 5.9170 | 5.7100 | -724.93 | -6.3% | +26.29 | 6.9907 |
 | GS | -1.2054 | 818.3544 | 812.8700 | -979.82 | -8.6% | +6.61 | 896.1283 |
-| ICP | -28.8407 | 2.0260 | 1.9990 | -57.65 | -0.5% | +0.78 | 2.6219 |
-| INJ | -9.6981 | 5.8571 | 6.3360 | -61.45 | -0.5% | -4.64 | 8.0449 |
-| JUP | -266.2080 | 0.2214 | 0.2489 | -66.26 | -0.6% | -7.32 | 0.2910 |
+| ICP | -28.8407 | 2.0260 | 1.8890 | -54.48 | -0.5% | +3.95 | 2.6219 |
 | NASDAQ100 | -1.6811 | 640.6591 | 650.9900 | -1,094.37 | -9.6% | -17.37 | 700.6869 |
+| TRX | -4065.6998 | 0.3007 | 0.2997 | -1,218.49 | -10.7% | +4.27 | 0.3185 |
+| XLM | -5822.0571 | 0.1268 | 0.1236 | -719.61 | -6.3% | +18.84 | 0.1526 |
 | XOM | -7.8247 | 159.7171 | 160.1800 | -1,253.36 | -11.0% | -3.62 | 169.8616 |
 
 ## Orders for the next open
 
 | Market | Side | Weight now -> target | Status | Note |
 |---|---|---|---|---|
-| SILVER | SELL | +0.0% -> -8.0% | PENDING |  |
 | NASDAQ100 | BUY | -9.6% -> +0.0% | PENDING |  |
+| BITCOIN | SELL | +0.0% -> -1.7% | PENDING |  |
+| ETHEREUM | SELL | +0.0% -> -1.3% | PENDING |  |
 | XOM | BUY | -11.0% -> +0.0% | PENDING |  |
-| TRX | SELL | +0.0% -> -10.8% | PENDING |  |
-| XLM | SELL | +0.0% -> -6.5% | PENDING |  |
-| AAVE | BUY | -0.7% -> +0.0% | PENDING |  |
-| ETC | SELL | +0.0% -> -6.6% | PENDING |  |
-| ATOM | BUY | -0.6% -> +0.0% | PENDING |  |
-| INJ | BUY | -0.5% -> +0.0% | PENDING |  |
-| JUP | BUY | -0.6% -> +0.0% | PENDING |  |
+| GS | BUY | -8.6% -> -1.9% | PENDING |  |
+| TRX | BUY | -10.7% -> -1.9% | PENDING |  |
+| ADA | SELL | +0.0% -> -1.0% | PENDING |  |
+| AVAX | SELL | +0.0% -> -0.9% | PENDING |  |
+| XLM | BUY | -6.3% -> -1.2% | PENDING |  |
+| SUI | SELL | +0.0% -> -0.9% | PENDING |  |
+| DOT | SELL | +0.0% -> -0.9% | PENDING |  |
+| UNI | SELL | +0.0% -> -0.7% | PENDING |  |
+| AAVE | SELL | +0.0% -> -0.9% | PENDING |  |
+| ETC | BUY | -6.3% -> -1.2% | PENDING |  |
+| APT | SELL | +0.0% -> -0.7% | PENDING |  |
+| ONDO | SELL | +0.0% -> -0.9% | PENDING |  |
+| ATOM | SELL | +0.0% -> -0.9% | PENDING |  |
+| POL | SELL | +0.0% -> -1.1% | PENDING |  |
+| ARB | SELL | +0.0% -> -0.8% | PENDING |  |
+| FIL | SELL | +0.0% -> -0.7% | PENDING |  |
+| OP | SELL | +0.0% -> -0.6% | PENDING |  |
+| TAO | SELL | +0.0% -> -0.9% | PENDING |  |
+| BONK | SELL | +0.0% -> -0.8% | PENDING |  |
+| FLOKI | SELL | +0.0% -> -1.0% | PENDING |  |
+| TRUMP | SELL | +0.0% -> -0.7% | PENDING |  |
+| PENGU | SELL | +0.0% -> -0.8% | PENDING |  |
+| WLD | SELL | +0.0% -> -0.6% | PENDING |  |
+| LDO | SELL | +0.0% -> -0.8% | PENDING |  |
+| CRV | SELL | +0.0% -> -0.8% | PENDING |  |
 
 ## Stress scenarios (instant shock to current positions)
 
 | Scenario | Equity change | Biggest loser | Kill switch |
 |---|---:|---|---|
-| Sharp dollar rally | +1.9% | - | no |
-| Crypto collapse within a week | +2.5% | - | no |
-| One-day crash like October 1987 | +7.1% | - | no |
-| Inflation and rate hikes, Jan-Oct 2022 | +10.9% | - | no |
-| Covid crash, Feb-Mar 2020 | +11.0% | - | no |
-| Global financial crisis, Sep-Nov 2008 | +14.7% | - | no |
+| Sharp dollar rally | +4.0% | - | no |
+| Crypto collapse within a week | +13.0% | - | no |
+| One-day crash like October 1987 | +13.4% | - | no |
+| Covid crash, Feb-Mar 2020 | +21.4% | - | no |
+| Inflation and rate hikes, Jan-Oct 2022 | +25.5% | - | no |
+| Global financial crisis, Sep-Nov 2008 | +29.3% | - | no |
 
 ## Equity, last runs
 
@@ -75,5 +93,6 @@
 | 2026-11-26 | 11,425.25 |
 | 2026-11-28 | 11,415.00 |
 | 2026-11-28 | 11,376.17 |
+| 2026-11-29 | 11,425.49 |
 
 _Virtual money only. Backtests found no proven edge; this record is the forward test, not proof of profit._
