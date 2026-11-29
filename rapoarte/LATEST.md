@@ -1,9 +1,9 @@
-# Raport bot virtual, 2026-11-29 12:59 UTC
+# Raport bot virtual, 2026-11-29 13:59 UTC
 
 **Ziua 29 din 30** de test în timp real, cu bani virtuali.
 
 ## Pe scurt
-- Valoarea contului acum: **12 156.63 USD** (+8,71% față de start, 11 183.00 USD)
+- Valoarea contului acum: **12 111.09 USD** (+8,30% față de start, 11 183.00 USD)
 - La ultima închidere: 12 028.40 USD; bani liberi: 16 988.74 USD
 - Poziții deschise: 90; ordine pregătite pentru mâine: 19
 - Piețe deschise acum: crypto
@@ -35,77 +35,77 @@
 | scurt GOLD | -206.48 USD | 2.15 USD | +0,00% | 345.14 |
 | scurt COPPER | -203.17 USD | 4.89 USD | +0,00% | 36.41 |
 | scurt NASDAQ100 | -193.21 USD | 8.68 USD | +0,00% | 739.59 |
-| scurt SHIB | -170.04 USD | 55.70 USD | -4,61% | 0.00 |
-| scurt XRP | -168.74 USD | 59.95 USD | -2,42% | 1.42 |
-| scurt ETC | -162.67 USD | 41.64 USD | -4,40% | 8.27 |
+| scurt SHIB | -172.94 USD | 52.80 USD | -2,98% | 0.00 |
+| scurt XRP | -171.62 USD | 57.07 USD | -0,75% | 1.42 |
+| scurt ETC | -164.97 USD | 39.34 USD | -3,05% | 8.27 |
 | scurt NVDA | -161.44 USD | 43.50 USD | -0,00% | 203.63 |
-| scurt DOGE | -156.89 USD | 53.64 USD | -2,56% | 0.09 |
+| scurt DOGE | -160.13 USD | 50.40 USD | -0,55% | 0.09 |
 | KO | 147.67 USD | -0.91 USD | -0,00% | 93.78 |
-| scurt XLM | -139.21 USD | 54.74 USD | -4,10% | 0.20 |
-| scurt BITCOIN | -134.98 USD | 28.47 USD | -1,64% | 78151.36 |
+| scurt XLM | -140.81 USD | 53.14 USD | -3,00% | 0.20 |
+| scurt BITCOIN | -136.63 USD | 26.83 USD | -0,44% | 78151.36 |
+| scurt VET | -126.32 USD | 32.86 USD | -6,94% | 0.01 |
 | scurt GOOGL | -125.65 USD | 3.39 USD | +0,00% | 311.06 |
-| scurt VET | -124.47 USD | 34.70 USD | -8,30% | 0.01 |
-| scurt ETHEREUM | -122.44 USD | 45.55 USD | -1,72% | 2506.20 |
+| scurt ETHEREUM | -123.88 USD | 44.11 USD | -0,56% | 2506.20 |
 | HENSOLDT | 112.43 USD | 8.51 USD | -0,00% | 66.26 |
-| scurt WIF | -104.55 USD | 35.22 USD | -8,42% | 0.22 |
-| scurt HBAR | -99.02 USD | 39.54 USD | -4,95% | 0.09 |
-| scurt LTC | -98.54 USD | 19.04 USD | -4,34% | 60.70 |
+| scurt WIF | -107.81 USD | 31.97 USD | -5,57% | 0.22 |
+| scurt HBAR | -100.41 USD | 38.15 USD | -3,61% | 0.09 |
+| scurt LTC | -100.20 USD | 17.38 USD | -2,72% | 60.70 |
 | LOCKHEED | 97.44 USD | 0.06 USD | -0,00% | 546.47 |
-| scurt LINK | -93.70 USD | 20.15 USD | -2,36% | 13.22 |
-| scurt SOLANA | -92.92 USD | 33.74 USD | -1,44% | 108.83 |
+| scurt LINK | -94.93 USD | 18.92 USD | -1,08% | 13.22 |
+| scurt SOLANA | -94.24 USD | 32.43 USD | -0,04% | 108.83 |
+| scurt PENGU | -91.23 USD | 62.88 USD | -3,93% | 0.01 |
 | MSFT | 91.12 USD | -2.47 USD | -0,00% | 435.37 |
-| scurt PENGU | -89.55 USD | 64.55 USD | -5,69% | 0.01 |
 | scurt BAE | -87.38 USD | -3.90 USD | +0,00% | 2019.52 |
 | scurt RHEINMETALL | -86.46 USD | -1.00 USD | +0,00% | 881.10 |
 | WMT | 83.78 USD | 5.66 USD | -0,00% | 116.24 |
-| scurt AVAX | -82.14 USD | 9.71 USD | -4,02% | 8.97 |
+| scurt AVAX | -83.57 USD | 8.29 USD | -2,36% | 8.97 |
 | scurt BA | -75.13 USD | -3.27 USD | -0,00% | 172.25 |
-| scurt ATOM | -71.58 USD | 10.18 USD | -6,93% | 1.60 |
+| scurt ATOM | -71.96 USD | 9.80 USD | -6,44% | 1.60 |
+| scurt ADA | -69.51 USD | 23.30 USD | -2,76% | 0.23 |
+| scurt BNB | -69.28 USD | 3.45 USD | -0,12% | 654.85 |
 | RTX | 68.99 USD | -0.09 USD | +0,00% | 180.72 |
-| scurt BNB | -68.45 USD | 4.27 USD | -1,31% | 654.85 |
-| scurt ADA | -68.40 USD | 24.41 USD | -4,31% | 0.23 |
 | GENERAL_DYNAMICS | 68.02 USD | 2.78 USD | +0,00% | 324.98 |
-| scurt ALGO | -65.96 USD | 11.25 USD | -5,17% | 0.11 |
+| scurt ALGO | -67.15 USD | 10.06 USD | -3,44% | 0.11 |
+| scurt FLOKI | -66.65 USD | 18.85 USD | -2,78% | 0.00 |
 | AAPL | 65.91 USD | 1.91 USD | -0,00% | 324.15 |
-| scurt FLOKI | -65.49 USD | 20.01 USD | -4,47% | 0.00 |
 | THALES | 63.42 USD | 1.09 USD | +0,00% | 217.09 |
-| scurt RENDER | -61.01 USD | 3.63 USD | -6,40% | 1.73 |
-| scurt DOT | -60.79 USD | 22.31 USD | -5,82% | 1.06 |
+| scurt RENDER | -62.04 USD | 2.59 USD | -4,82% | 1.73 |
+| scurt DOT | -61.66 USD | 21.44 USD | -4,48% | 1.06 |
 | ITA | 59.62 USD | 1.98 USD | -0,00% | 60.66 |
-| scurt AAVE | -57.52 USD | 20.79 USD | -5,05% | 151.98 |
+| scurt AAVE | -58.47 USD | 19.85 USD | -3,49% | 151.98 |
 | L3HARRIS | 54.91 USD | 0.16 USD | +0,00% | 239.24 |
 | scurt CAT | -54.74 USD | 6.63 USD | +0,00% | 713.69 |
-| scurt TRUMP | -52.05 USD | 30.37 USD | -14,94% | 1.62 |
-| scurt FET | -52.02 USD | 18.66 USD | -6,07% | 0.20 |
+| scurt FET | -53.15 USD | 17.52 USD | -4,02% | 0.20 |
+| scurt TRUMP | -52.26 USD | 30.16 USD | -14,60% | 1.62 |
 | JNJ | 51.86 USD | 1.05 USD | -0,00% | 250.36 |
+| scurt SUI | -51.38 USD | 4.73 USD | -2,12% | 0.90 |
 | LEONARDO | 50.63 USD | 1.05 USD | -0,00% | 46.07 |
-| scurt SUI | -50.56 USD | 5.55 USD | -3,70% | 0.90 |
-| scurt SEI | -49.79 USD | 10.69 USD | -3,72% | 0.06 |
+| scurt SEI | -50.63 USD | 9.86 USD | -2,10% | 0.06 |
+| scurt LDO | -48.14 USD | 12.46 USD | +1,43% | 0.38 |
 | SAAB | 48.04 USD | 0.85 USD | +0,00% | 565.52 |
-| scurt LDO | -47.66 USD | 12.94 USD | +0,42% | 0.38 |
-| scurt ARB | -47.27 USD | 7.21 USD | -3,65% | 0.17 |
-| TRX | 46.63 USD | -1.09 USD | -1,23% | 0.29 |
+| scurt ARB | -47.99 USD | 6.49 USD | -2,17% | 0.17 |
+| TRX | 46.77 USD | -0.95 USD | -0,93% | 0.29 |
+| scurt WLD | -44.25 USD | 14.04 USD | -2,14% | 0.43 |
 | KONGSBERG | 44.07 USD | 2.62 USD | +0,00% | 302.11 |
-| scurt WLD | -43.52 USD | 14.77 USD | -3,76% | 0.43 |
-| scurt TAO | -43.21 USD | 13.08 USD | -3,96% | 281.54 |
+| scurt TAO | -43.88 USD | 12.40 USD | -2,46% | 281.54 |
+| scurt APT | -39.30 USD | 19.89 USD | -4,52% | 0.72 |
 | scurt RENK | -38.67 USD | -0.67 USD | +0,00% | 38.10 |
-| scurt APT | -38.62 USD | 20.57 USD | -6,18% | 0.72 |
+| PEPE | 37.59 USD | -4.61 USD | -2,25% | 0.00 |
 | CRUDE_OIL | 37.06 USD | -0.61 USD | -0,00% | 124.53 |
-| PEPE | 36.72 USD | -5.48 USD | -4,51% | 0.00 |
+| scurt TIA | -36.80 USD | 2.83 USD | -3,02% | 0.50 |
+| scurt CRV | -36.77 USD | 16.75 USD | -4,88% | 0.32 |
 | scurt AMZN | -36.54 USD | -1.59 USD | +0,00% | 282.27 |
-| scurt CRV | -36.28 USD | 17.24 USD | -6,17% | 0.32 |
-| scurt TIA | -36.16 USD | 3.47 USD | -4,71% | 0.50 |
-| scurt ONDO | -35.15 USD | 8.22 USD | -4,49% | 0.43 |
-| JUP | 31.19 USD | -0.07 USD | -5,02% | 0.17 |
-| scurt ENA | -30.15 USD | 5.03 USD | -5,37% | 0.17 |
-| scurt NEAR | -26.06 USD | 4.21 USD | -3,31% | 4.49 |
-| scurt OP | -25.83 USD | 15.17 USD | -2,80% | 0.14 |
-| scurt ICP | -22.18 USD | 7.92 USD | -4,65% | 3.12 |
-| scurt BCH | -16.84 USD | -0.38 USD | -0,68% | 248.92 |
-| INJ | 14.58 USD | -0.18 USD | -3,41% | 4.12 |
-| scurt BONK | -14.01 USD | 0.39 USD | -6,85% | 0.00 |
-| UNI | 13.82 USD | -0.67 USD | -4,25% | 3.27 |
-| scurt FIL | -11.50 USD | 7.22 USD | -6,05% | 1.04 |
+| scurt ONDO | -35.75 USD | 7.62 USD | -2,85% | 0.43 |
+| JUP | 31.95 USD | 0.70 USD | -2,69% | 0.17 |
+| scurt ENA | -30.64 USD | 4.54 USD | -3,84% | 0.17 |
+| scurt NEAR | -26.54 USD | 3.74 USD | -1,56% | 4.49 |
+| scurt OP | -26.32 USD | 14.68 USD | -0,98% | 0.14 |
+| scurt ICP | -22.60 USD | 7.50 USD | -2,85% | 3.12 |
+| scurt BCH | -17.07 USD | -0.61 USD | +0,68% | 248.92 |
+| INJ | 14.90 USD | 0.14 USD | -1,29% | 4.12 |
+| scurt BONK | -14.21 USD | 0.18 USD | -5,48% | 0.00 |
+| UNI | 14.07 USD | -0.42 USD | -2,51% | 3.27 |
+| scurt FIL | -11.73 USD | 6.99 USD | -4,16% | 1.04 |
 
 ## Ordine pregătite (se execută la deschiderea următoare)
 
