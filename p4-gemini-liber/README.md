@@ -1,28 +1,57 @@
 # BND paper trading (virtual money)
 
-- Run: 2026-11-29T23:26:19.467038+00:00 | strategy `ai_council`
-- Equity: 11,436.01 USD (start 11,183.00, +2.26%)
-- Gross leverage: 0.96x | candles processed: 49
+- Run: 2026-11-30T23:20:41.433492+00:00 | strategy `ai_council`
+- Equity: 11,426.53 USD (start 11,183.00, +2.18%)
+- Gross leverage: 1.11x | candles processed: 49
 - Kill switch: off
 
 ## Positions
 
 | Market | Quantity | Avg price | Last | Value | Weight | P&L | Stop |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BCH | -1.9109 | 207.1964 | 211.4000 | -403.97 | -3.5% | -8.03 | 249.8341 |
+| AAVE | -0.7958 | 91.9840 | 91.6500 | -72.93 | -0.6% | +0.27 | 116.1479 |
+| ADA | -563.5416 | 0.1456 | 0.1443 | -81.32 | -0.7% | +0.75 | 0.1762 |
+| ALGO | -1053.3248 | 0.0776 | 0.0786 | -82.79 | -0.7% | -1.09 | 0.0948 |
+| ATOM | -61.1629 | 1.1714 | 1.1610 | -71.01 | -0.6% | +0.64 | 1.4267 |
+| AVAX | -11.9856 | 6.4648 | 6.3920 | -76.61 | -0.7% | +0.87 | 7.9285 |
+| BITCOIN | -0.0025 | 59291.7612 | 59959.4844 | -146.97 | -1.3% | -1.64 | 67820.2438 |
+| BNB | -0.2256 | 551.4042 | 554.5412 | -125.08 | -1.1% | -0.71 | 623.3355 |
+| BONK | -31820465.1253 | 0.0000 | 0.0000 | -65.55 | -0.6% | +0.22 | 0.0000 |
 | CAT | -0.8614 | 518.8343 | 561.7400 | -483.88 | -4.2% | -36.96 | 629.2652 |
-| DOGE | -7716.8159 | 0.0577 | 0.0568 | -438.08 | -3.8% | +6.89 | 0.0687 |
-| ETC | -74.5231 | 5.9170 | 5.7100 | -425.53 | -3.7% | +15.43 | 6.9907 |
+| DOT | -116.3125 | 0.6417 | 0.6320 | -73.51 | -0.6% | +1.13 | 0.7949 |
+| ENA | -512.9687 | 0.1009 | 0.0996 | -51.09 | -0.4% | +0.69 | 0.1373 |
+| ETC | -74.5231 | 5.9170 | 5.7300 | -427.02 | -3.7% | +13.94 | 6.9907 |
+| ETHEREUM | -0.0651 | 1645.1680 | 1654.6525 | -107.71 | -0.9% | -0.62 | 1943.6841 |
+| FLOKI | -5165554.2487 | 0.0000 | 0.0000 | -83.37 | -0.7% | -0.74 | 0.0000 |
 | GOOGL | -2.2454 | 279.0763 | 274.9600 | -617.40 | -5.4% | +9.24 | 308.6503 |
 | GS | -0.8895 | 818.3544 | 812.8700 | -723.07 | -6.3% | +4.88 | 896.1283 |
+| HBAR | -1803.2409 | 0.0523 | 0.0522 | -94.06 | -0.8% | +0.22 | 0.0634 |
+| ICP | -32.5087 | 1.8881 | 1.9210 | -62.45 | -0.5% | -1.07 | 2.4090 |
+| LINK | -9.7565 | 9.0415 | 9.1560 | -89.33 | -0.8% | -1.12 | 10.8592 |
 | LOCKHEED | 1.2044 | 605.4816 | 605.8800 | 729.71 | +6.4% | +0.48 | 546.4695 |
+| LTC | -2.1929 | 43.7881 | 43.6600 | -95.74 | -0.8% | +0.28 | 51.8131 |
 | NASDAQ100 | -1.1057 | 617.0383 | 650.9900 | -719.83 | -6.3% | -37.54 | 700.6869 |
+| ONDO | -250.4334 | 0.2867 | 0.2780 | -69.62 | -0.6% | +2.17 | 0.3582 |
+| PENGU | -14779.1307 | 0.0043 | 0.0044 | -64.64 | -0.6% | -1.12 | 0.0056 |
 | PG | 6.0257 | 173.3120 | 172.8600 | 1,041.59 | +9.1% | -2.72 | 162.7770 |
+| POL | -1265.4554 | 0.0759 | 0.0756 | -95.66 | -0.8% | +0.41 | 0.0892 |
+| RENDER | -52.2897 | 1.3163 | 1.3060 | -68.29 | -0.6% | +0.54 | 1.6369 |
+| SEI | -1788.0752 | 0.0370 | 0.0378 | -67.55 | -0.6% | -1.34 | 0.0470 |
+| SHIB | -30194551.0132 | 0.0000 | 0.0000 | -108.70 | -1.0% | -1.07 | 0.0000 |
+| SOLANA | -1.5047 | 70.4230 | 71.3433 | -107.35 | -0.9% | -1.38 | 82.9374 |
 | SP500 | -1.5261 | 703.1297 | 728.3200 | -1,111.48 | -9.7% | -38.44 | 763.7108 |
-| TAO | -1.7879 | 186.9065 | 181.9000 | -325.22 | -2.8% | +8.95 | 231.6343 |
-| TRX | -2386.5260 | 0.3007 | 0.2997 | -715.24 | -6.3% | +2.50 | 0.3185 |
+| SUI | -117.6218 | 0.6552 | 0.6564 | -77.21 | -0.7% | -0.14 | 0.8161 |
+| TAO | -1.7879 | 186.9065 | 185.4000 | -331.47 | -2.9% | +2.69 | 231.6343 |
+| TIA | -147.3297 | 0.3265 | 0.3320 | -48.91 | -0.4% | -0.80 | 0.4348 |
+| TRUMP | -76.1285 | 0.7529 | 0.7110 | -54.13 | -0.5% | +3.19 | 1.0414 |
+| TRX | -2386.5260 | 0.3007 | 0.2984 | -712.14 | -6.2% | +5.61 | 0.3185 |
+| UNI | -12.3160 | 4.6847 | 4.6550 | -57.33 | -0.5% | +0.37 | 6.0713 |
 | US10Y_NOTE | 30.9650 | 90.5218 | 91.6600 | 2,838.25 | +24.8% | +35.24 | 88.9903 |
-| XRP | -490.5347 | 0.9475 | 0.9390 | -460.62 | -4.0% | +4.18 | 1.1125 |
+| VET | -16428.6735 | 0.0047 | 0.0046 | -76.11 | -0.7% | +1.34 | 0.0058 |
+| WIF | -512.5256 | 0.1354 | 0.1369 | -70.16 | -0.6% | -0.77 | 0.1693 |
+| WLD | -216.0351 | 0.2402 | 0.2416 | -52.19 | -0.5% | -0.31 | 0.3135 |
+| XLM | -799.1972 | 0.1234 | 0.1221 | -97.58 | -0.9% | +1.07 | 0.1486 |
+| XRP | -490.5347 | 0.9475 | 0.9390 | -460.61 | -4.0% | +4.19 | 1.1125 |
 
 ## Orders for the next open
 
@@ -30,60 +59,52 @@
 |---|---|---|---|---|
 | SP500 | BUY | -9.7% -> +0.0% | PENDING |  |
 | NASDAQ100 | BUY | -6.3% -> +0.0% | PENDING |  |
-| US10Y_NOTE | SELL | +24.8% -> +7.6% | PENDING |  |
-| BITCOIN | SELL | +0.0% -> -1.3% | PENDING |  |
-| ETHEREUM | SELL | +0.0% -> -0.9% | PENDING |  |
-| SOLANA | SELL | +0.0% -> -0.9% | PENDING |  |
-| BNB | SELL | +0.0% -> -1.1% | PENDING |  |
+| BITCOIN | BUY | -1.3% -> +0.0% | PENDING |  |
+| ETHEREUM | BUY | -0.9% -> +0.0% | PENDING |  |
+| SOLANA | BUY | -0.9% -> +0.0% | PENDING |  |
+| BNB | BUY | -1.1% -> +0.0% | PENDING |  |
 | GOOGL | BUY | -5.4% -> +0.0% | PENDING |  |
-| KO | BUY | +0.0% -> +2.8% | PENDING |  |
+| KO | BUY | +0.0% -> +8.5% | PENDING |  |
 | PG | SELL | +9.1% -> +0.0% | PENDING |  |
-| JNJ | BUY | +0.0% -> +1.9% | PENDING |  |
+| JNJ | BUY | +0.0% -> +6.0% | PENDING |  |
 | CAT | BUY | -4.2% -> +0.0% | PENDING |  |
-| THALES | BUY | +0.0% -> +2.0% | PENDING |  |
-| KONGSBERG | BUY | +0.0% -> +1.2% | PENDING |  |
-| RTX | BUY | +0.0% -> +2.1% | PENDING |  |
-| GENERAL_DYNAMICS | BUY | +0.0% -> +2.3% | PENDING |  |
-| DOGE | BUY | -3.8% -> +0.0% | PENDING |  |
-| ADA | SELL | +0.0% -> -0.7% | PENDING |  |
-| LINK | SELL | +0.0% -> -0.8% | PENDING |  |
-| AVAX | SELL | +0.0% -> -0.7% | PENDING |  |
-| XLM | SELL | +0.0% -> -0.9% | PENDING |  |
-| SUI | SELL | +0.0% -> -0.7% | PENDING |  |
-| SHIB | SELL | +0.0% -> -0.9% | PENDING |  |
-| BCH | BUY | -3.5% -> +0.0% | PENDING |  |
-| LTC | SELL | +0.0% -> -0.8% | PENDING |  |
-| DOT | SELL | +0.0% -> -0.7% | PENDING |  |
-| HBAR | SELL | +0.0% -> -0.8% | PENDING |  |
-| UNI | SELL | +0.0% -> -0.5% | PENDING |  |
-| AAVE | SELL | +0.0% -> -0.6% | PENDING |  |
-| ICP | SELL | +0.0% -> -0.5% | PENDING |  |
-| ONDO | SELL | +0.0% -> -0.6% | PENDING |  |
-| ATOM | SELL | +0.0% -> -0.6% | PENDING |  |
-| POL | SELL | +0.0% -> -0.8% | PENDING |  |
-| ALGO | SELL | +0.0% -> -0.7% | PENDING |  |
-| VET | SELL | +0.0% -> -0.7% | PENDING |  |
-| RENDER | SELL | +0.0% -> -0.6% | PENDING |  |
-| SEI | SELL | +0.0% -> -0.6% | PENDING |  |
-| BONK | SELL | +0.0% -> -0.6% | PENDING |  |
-| WIF | SELL | +0.0% -> -0.6% | PENDING |  |
-| FLOKI | SELL | +0.0% -> -0.7% | PENDING |  |
-| TRUMP | SELL | +0.0% -> -0.5% | PENDING |  |
-| PENGU | SELL | +0.0% -> -0.6% | PENDING |  |
-| ENA | SELL | +0.0% -> -0.5% | PENDING |  |
-| WLD | SELL | +0.0% -> -0.5% | PENDING |  |
-| TIA | SELL | +0.0% -> -0.4% | PENDING |  |
+| THALES | BUY | +0.0% -> +6.0% | PENDING |  |
+| KONGSBERG | BUY | +0.0% -> +3.6% | PENDING |  |
+| LOCKHEED | SELL | +6.4% -> +0.0% | PENDING |  |
+| RTX | BUY | +0.0% -> +6.3% | PENDING |  |
+| GENERAL_DYNAMICS | BUY | +0.0% -> +7.0% | PENDING |  |
+| ADA | BUY | -0.7% -> +0.0% | PENDING |  |
+| AVAX | BUY | -0.7% -> +0.0% | PENDING |  |
+| XLM | BUY | -0.9% -> +0.0% | PENDING |  |
+| SUI | BUY | -0.7% -> +0.0% | PENDING |  |
+| SHIB | BUY | -1.0% -> +0.0% | PENDING |  |
+| LTC | BUY | -0.8% -> +0.0% | PENDING |  |
+| DOT | BUY | -0.6% -> +0.0% | PENDING |  |
+| HBAR | BUY | -0.8% -> +0.0% | PENDING |  |
+| UNI | BUY | -0.5% -> +0.0% | PENDING |  |
+| AAVE | BUY | -0.6% -> +0.0% | PENDING |  |
+| ICP | BUY | -0.5% -> +0.0% | PENDING |  |
+| ONDO | BUY | -0.6% -> +0.0% | PENDING |  |
+| ATOM | BUY | -0.6% -> +0.0% | PENDING |  |
+| TAO | BUY | -2.9% -> +0.0% | PENDING |  |
+| SEI | BUY | -0.6% -> +0.0% | PENDING |  |
+| FLOKI | BUY | -0.7% -> +0.0% | PENDING |  |
+| TRUMP | BUY | -0.5% -> +0.0% | PENDING |  |
+| PENGU | BUY | -0.6% -> +0.0% | PENDING |  |
+| ENA | BUY | -0.4% -> +0.0% | PENDING |  |
+| WLD | BUY | -0.5% -> +0.0% | PENDING |  |
+| TIA | BUY | -0.4% -> +0.0% | PENDING |  |
 
 ## Stress scenarios (instant shock to current positions)
 
 | Scenario | Equity change | Biggest loser | Kill switch |
 |---|---:|---|---|
-| Sharp dollar rally | +3.2% | PG | no |
-| One-day crash like October 1987 | +11.3% | PG | no |
-| Crypto collapse within a week | +12.6% | PG | no |
-| Inflation and rate hikes, Jan-Oct 2022 | +18.0% | US10Y_NOTE | no |
-| Covid crash, Feb-Mar 2020 | +18.5% | PG | no |
-| Global financial crisis, Sep-Nov 2008 | +25.5% | PG | no |
+| Sharp dollar rally | +4.7% | PG | no |
+| One-day crash like October 1987 | +15.7% | PG | no |
+| Crypto collapse within a week | +20.0% | PG | no |
+| Covid crash, Feb-Mar 2020 | +25.8% | PG | no |
+| Inflation and rate hikes, Jan-Oct 2022 | +28.2% | US10Y_NOTE | no |
+| Global financial crisis, Sep-Nov 2008 | +35.7% | PG | no |
 
 ## Equity, last runs
 
@@ -117,5 +138,6 @@
 | 2026-11-28 | 11,473.08 |
 | 2026-11-28 | 11,409.95 |
 | 2026-11-29 | 11,436.01 |
+| 2026-11-30 | 11,426.53 |
 
 _Virtual money only. Backtests found no proven edge; this record is the forward test, not proof of profit._
