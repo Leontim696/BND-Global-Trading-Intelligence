@@ -1,11 +1,11 @@
 {
-  "time": "2026-11-30T22:01+00:00",
+  "time": "2026-12-01T00:01+00:00",
   "ok": true,
   "key_limit": null,
-  "key_usage": 67.276124971,
+  "key_usage": 69.613853621,
   "key_remaining": null,
   "credits_total": 90.0,
-  "credits_used": 67.276124971,
-  "credits_remaining": 22.723875029,
-  "effective_remaining": 22.7239
+  "credits_used": 69.613853621,
+  "credits_remaining": 20.386146378999996,
+  "effective_remaining": 20.3861
 }
