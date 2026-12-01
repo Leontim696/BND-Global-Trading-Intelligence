@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T02:01+00:00",
+  "generated": "2026-12-01T03:02+00:00",
   "ok": false,
   "alerts": [
     "Ultima rulare programată a descoperirii smart-money a eșuat (failure)",
@@ -52,10 +52,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12041.45,
+      "equity": 11982.68,
       "currency": "USD",
-      "return_pct": 7.676,
-      "drawdown_pct": 1.643,
+      "return_pct": 7.151,
+      "drawdown_pct": 2.123,
       "positions": 87,
       "orders": 24,
       "kill_switch": false,
