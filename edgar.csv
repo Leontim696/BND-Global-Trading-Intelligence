@@ -2347,11 +2347,14 @@ WMT|Assets|2025-04-30|2026-05-29,WMT,Assets,2025-04-30,2.62372e+11,10-Q,2026-05-
 WMT|Assets|2025-07-31|2025-08-29,WMT,Assets,2025-07-31,2.70837e+11,10-Q,2025-08-29
 WMT|Assets|2025-07-31|2026-08-28,WMT,Assets,2025-07-31,2.70837e+11,10-Q,2026-08-28
 WMT|Assets|2025-10-31|2025-12-03,WMT,Assets,2025-10-31,2.88655e+11,10-Q,2025-12-03
+WMT|Assets|2025-10-31|2026-11-30,WMT,Assets,2025-10-31,2.88655e+11,10-Q,2026-11-30
 WMT|Assets|2026-01-31|2026-03-13,WMT,Assets,2026-01-31,2.84668e+11,10-K,2026-03-13
 WMT|Assets|2026-01-31|2026-05-29,WMT,Assets,2026-01-31,2.84668e+11,10-Q,2026-05-29
 WMT|Assets|2026-01-31|2026-08-28,WMT,Assets,2026-01-31,2.84668e+11,10-Q,2026-08-28
+WMT|Assets|2026-01-31|2026-11-30,WMT,Assets,2026-01-31,2.84668e+11,10-Q,2026-11-30
 WMT|Assets|2026-04-30|2026-05-29,WMT,Assets,2026-04-30,2.89607e+11,10-Q,2026-05-29
 WMT|Assets|2026-07-31|2026-08-28,WMT,Assets,2026-07-31,2.93914e+11,10-Q,2026-08-28
+WMT|Assets|2026-10-31|2026-11-30,WMT,Assets,2026-10-31,3.11615e+11,10-Q,2026-11-30
 WMT|EarningsPerShareDiluted|2023-01-31|2025-03-14,WMT,EarningsPerShareDiluted,2023-01-31,1.42,10-K,2025-03-14
 WMT|EarningsPerShareDiluted|2023-10-31|2024-12-06,WMT,EarningsPerShareDiluted,2023-10-31,0.06,10-Q,2024-12-06
 WMT|EarningsPerShareDiluted|2024-01-31|2025-03-14,WMT,EarningsPerShareDiluted,2024-01-31,1.91,10-K,2025-03-14
@@ -2367,9 +2370,11 @@ WMT|EarningsPerShareDiluted|2025-04-30|2026-05-29,WMT,EarningsPerShareDiluted,20
 WMT|EarningsPerShareDiluted|2025-07-31|2025-08-29,WMT,EarningsPerShareDiluted,2025-07-31,0.88,10-Q,2025-08-29
 WMT|EarningsPerShareDiluted|2025-07-31|2026-08-28,WMT,EarningsPerShareDiluted,2025-07-31,0.88,10-Q,2026-08-28
 WMT|EarningsPerShareDiluted|2025-10-31|2025-12-03,WMT,EarningsPerShareDiluted,2025-10-31,0.77,10-Q,2025-12-03
+WMT|EarningsPerShareDiluted|2025-10-31|2026-11-30,WMT,EarningsPerShareDiluted,2025-10-31,0.77,10-Q,2026-11-30
 WMT|EarningsPerShareDiluted|2026-01-31|2026-03-13,WMT,EarningsPerShareDiluted,2026-01-31,2.73,10-K,2026-03-13
 WMT|EarningsPerShareDiluted|2026-04-30|2026-05-29,WMT,EarningsPerShareDiluted,2026-04-30,0.67,10-Q,2026-05-29
 WMT|EarningsPerShareDiluted|2026-07-31|2026-08-28,WMT,EarningsPerShareDiluted,2026-07-31,0.8,10-Q,2026-08-28
+WMT|EarningsPerShareDiluted|2026-10-31|2026-11-30,WMT,EarningsPerShareDiluted,2026-10-31,0.62,10-Q,2026-11-30
 WMT|NetIncomeLoss|2022-01-31|2026-04-13,WMT,NetIncomeLoss,2022-01-31,1.3673e+10,PRE 14A,2026-04-13
 WMT|NetIncomeLoss|2022-01-31|2026-04-23,WMT,NetIncomeLoss,2022-01-31,1.3673e+10,DEF 14A,2026-04-23
 WMT|NetIncomeLoss|2023-01-31|2025-03-14,WMT,NetIncomeLoss,2023-01-31,1.168e+10,10-K,2025-03-14
@@ -2393,11 +2398,13 @@ WMT|NetIncomeLoss|2025-04-30|2026-05-29,WMT,NetIncomeLoss,2025-04-30,4.487e+09,1
 WMT|NetIncomeLoss|2025-07-31|2025-08-29,WMT,NetIncomeLoss,2025-07-31,7.026e+09,10-Q,2025-08-29
 WMT|NetIncomeLoss|2025-07-31|2026-08-28,WMT,NetIncomeLoss,2025-07-31,7.026e+09,10-Q,2026-08-28
 WMT|NetIncomeLoss|2025-10-31|2025-12-03,WMT,NetIncomeLoss,2025-10-31,6.143e+09,10-Q,2025-12-03
+WMT|NetIncomeLoss|2025-10-31|2026-11-30,WMT,NetIncomeLoss,2025-10-31,6.143e+09,10-Q,2026-11-30
 WMT|NetIncomeLoss|2026-01-31|2026-03-13,WMT,NetIncomeLoss,2026-01-31,2.1893e+10,10-K,2026-03-13
 WMT|NetIncomeLoss|2026-01-31|2026-04-13,WMT,NetIncomeLoss,2026-01-31,2.1893e+10,PRE 14A,2026-04-13
 WMT|NetIncomeLoss|2026-01-31|2026-04-23,WMT,NetIncomeLoss,2026-01-31,2.1893e+10,DEF 14A,2026-04-23
 WMT|NetIncomeLoss|2026-04-30|2026-05-29,WMT,NetIncomeLoss,2026-04-30,5.33e+09,10-Q,2026-05-29
 WMT|NetIncomeLoss|2026-07-31|2026-08-28,WMT,NetIncomeLoss,2026-07-31,6.366e+09,10-Q,2026-08-28
+WMT|NetIncomeLoss|2026-10-31|2026-11-30,WMT,NetIncomeLoss,2026-10-31,4.945e+09,10-Q,2026-11-30
 WMT|OperatingIncomeLoss|2023-01-31|2025-03-14,WMT,OperatingIncomeLoss,2023-01-31,2.0428e+10,10-K,2025-03-14
 WMT|OperatingIncomeLoss|2023-10-31|2024-12-06,WMT,OperatingIncomeLoss,2023-10-31,6.202e+09,10-Q,2024-12-06
 WMT|OperatingIncomeLoss|2024-01-31|2025-03-14,WMT,OperatingIncomeLoss,2024-01-31,2.7012e+10,10-K,2025-03-14
@@ -2413,9 +2420,11 @@ WMT|OperatingIncomeLoss|2025-04-30|2026-05-29,WMT,OperatingIncomeLoss,2025-04-30
 WMT|OperatingIncomeLoss|2025-07-31|2025-08-29,WMT,OperatingIncomeLoss,2025-07-31,7.286e+09,10-Q,2025-08-29
 WMT|OperatingIncomeLoss|2025-07-31|2026-08-28,WMT,OperatingIncomeLoss,2025-07-31,7.286e+09,10-Q,2026-08-28
 WMT|OperatingIncomeLoss|2025-10-31|2025-12-03,WMT,OperatingIncomeLoss,2025-10-31,6.696e+09,10-Q,2025-12-03
+WMT|OperatingIncomeLoss|2025-10-31|2026-11-30,WMT,OperatingIncomeLoss,2025-10-31,6.696e+09,10-Q,2026-11-30
 WMT|OperatingIncomeLoss|2026-01-31|2026-03-13,WMT,OperatingIncomeLoss,2026-01-31,2.9825e+10,10-K,2026-03-13
 WMT|OperatingIncomeLoss|2026-04-30|2026-05-29,WMT,OperatingIncomeLoss,2026-04-30,7.493e+09,10-Q,2026-05-29
 WMT|OperatingIncomeLoss|2026-07-31|2026-08-28,WMT,OperatingIncomeLoss,2026-07-31,9.383e+09,10-Q,2026-08-28
+WMT|OperatingIncomeLoss|2026-10-31|2026-11-30,WMT,OperatingIncomeLoss,2026-10-31,7.77e+09,10-Q,2026-11-30
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2023-01-31|2025-03-14,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2023-01-31,6.05881e+11,10-K,2025-03-14
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2023-10-31|2024-12-06,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2023-10-31,1.59439e+11,10-Q,2024-12-06
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2024-01-31|2025-03-14,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2024-01-31,6.42637e+11,10-K,2025-03-14
@@ -2431,9 +2440,11 @@ WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2025-04-30|2026-05-29,WM
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2025-07-31|2025-08-29,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2025-07-31,1.7575e+11,10-Q,2025-08-29
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2025-07-31|2026-08-28,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2025-07-31,1.7575e+11,10-Q,2026-08-28
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2025-10-31|2025-12-03,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2025-10-31,1.77769e+11,10-Q,2025-12-03
+WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2025-10-31|2026-11-30,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2025-10-31,1.77769e+11,10-Q,2026-11-30
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2026-01-31|2026-03-13,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2026-01-31,7.06413e+11,10-K,2026-03-13
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2026-04-30|2026-05-29,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2026-04-30,1.75684e+11,10-Q,2026-05-29
 WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2026-07-31|2026-08-28,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2026-07-31,1.861e+11,10-Q,2026-08-28
+WMT|RevenueFromContractWithCustomerExcludingAssessedTax|2026-10-31|2026-11-30,WMT,RevenueFromContractWithCustomerExcludingAssessedTax,2026-10-31,1.86757e+11,10-Q,2026-11-30
 WMT|Revenues|2023-01-31|2025-03-14,WMT,Revenues,2023-01-31,6.11289e+11,10-K,2025-03-14
 WMT|Revenues|2023-10-31|2024-12-06,WMT,Revenues,2023-10-31,1.60804e+11,10-Q,2024-12-06
 WMT|Revenues|2024-01-31|2025-03-14,WMT,Revenues,2024-01-31,6.48125e+11,10-K,2025-03-14
@@ -2449,9 +2460,11 @@ WMT|Revenues|2025-04-30|2026-05-29,WMT,Revenues,2025-04-30,1.65609e+11,10-Q,2026
 WMT|Revenues|2025-07-31|2025-08-29,WMT,Revenues,2025-07-31,1.77402e+11,10-Q,2025-08-29
 WMT|Revenues|2025-07-31|2026-08-28,WMT,Revenues,2025-07-31,1.77402e+11,10-Q,2026-08-28
 WMT|Revenues|2025-10-31|2025-12-03,WMT,Revenues,2025-10-31,1.79496e+11,10-Q,2025-12-03
+WMT|Revenues|2025-10-31|2026-11-30,WMT,Revenues,2025-10-31,1.79496e+11,10-Q,2026-11-30
 WMT|Revenues|2026-01-31|2026-03-13,WMT,Revenues,2026-01-31,7.13163e+11,10-K,2026-03-13
 WMT|Revenues|2026-04-30|2026-05-29,WMT,Revenues,2026-04-30,1.77751e+11,10-Q,2026-05-29
 WMT|Revenues|2026-07-31|2026-08-28,WMT,Revenues,2026-07-31,1.87937e+11,10-Q,2026-08-28
+WMT|Revenues|2026-10-31|2026-11-30,WMT,Revenues,2026-10-31,1.88835e+11,10-Q,2026-11-30
 WMT|StockholdersEquity|2023-10-31|2024-12-06,WMT,StockholdersEquity,2023-10-31,7.9456e+10,10-Q,2024-12-06
 WMT|StockholdersEquity|2024-01-31|2024-12-06,WMT,StockholdersEquity,2024-01-31,8.3861e+10,10-Q,2024-12-06
 WMT|StockholdersEquity|2024-01-31|2025-03-14,WMT,StockholdersEquity,2024-01-31,8.3861e+10,10-K,2025-03-14
@@ -2469,11 +2482,14 @@ WMT|StockholdersEquity|2025-04-30|2026-05-29,WMT,StockholdersEquity,2025-04-30,8
 WMT|StockholdersEquity|2025-07-31|2025-08-29,WMT,StockholdersEquity,2025-07-31,9.011e+10,10-Q,2025-08-29
 WMT|StockholdersEquity|2025-07-31|2026-08-28,WMT,StockholdersEquity,2025-07-31,9.011e+10,10-Q,2026-08-28
 WMT|StockholdersEquity|2025-10-31|2025-12-03,WMT,StockholdersEquity,2025-10-31,9.6094e+10,10-Q,2025-12-03
+WMT|StockholdersEquity|2025-10-31|2026-11-30,WMT,StockholdersEquity,2025-10-31,9.6094e+10,10-Q,2026-11-30
 WMT|StockholdersEquity|2026-01-31|2026-03-13,WMT,StockholdersEquity,2026-01-31,9.9617e+10,10-K,2026-03-13
 WMT|StockholdersEquity|2026-01-31|2026-05-29,WMT,StockholdersEquity,2026-01-31,9.9617e+10,10-Q,2026-05-29
 WMT|StockholdersEquity|2026-01-31|2026-08-28,WMT,StockholdersEquity,2026-01-31,9.9617e+10,10-Q,2026-08-28
+WMT|StockholdersEquity|2026-01-31|2026-11-30,WMT,StockholdersEquity,2026-01-31,9.9617e+10,10-Q,2026-11-30
 WMT|StockholdersEquity|2026-04-30|2026-05-29,WMT,StockholdersEquity,2026-04-30,9.433e+10,10-Q,2026-05-29
 WMT|StockholdersEquity|2026-07-31|2026-08-28,WMT,StockholdersEquity,2026-07-31,9.8238e+10,10-Q,2026-08-28
+WMT|StockholdersEquity|2026-10-31|2026-11-30,WMT,StockholdersEquity,2026-10-31,1.00223e+11,10-Q,2026-11-30
 XOM|Assets|2025-12-31|2026-08-03,XOM,Assets,2025-12-31,4.4898e+11,10-Q,2026-08-03
 XOM|Assets|2025-12-31|2026-11-02,XOM,Assets,2025-12-31,4.4898e+11,10-Q,2026-11-02
 XOM|Assets|2026-06-30|2026-08-03,XOM,Assets,2026-06-30,4.64482e+11,10-Q,2026-08-03
