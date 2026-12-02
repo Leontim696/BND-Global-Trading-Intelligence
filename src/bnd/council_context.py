@@ -3,7 +3,7 @@
 Folosește doar lumânări închise (nicio informație din viitor) și doar prețuri:
 nu există știri în acest context, iar textul le spune agenților asta, ca să
 voteze HOLD când datele nu ajung. Include și semnalul regulii simple a botului
-(SMA 20/50), doar ca informație; consiliul nu e obligat să-l urmeze.
+(regime_switch, aceeași regulă ca a contului), doar ca informație; consiliul nu e obligat să-l urmeze.
 """
 
 from math import floor, log, log10, sqrt
@@ -11,7 +11,7 @@ from statistics import stdev
 from typing import Sequence
 
 from .market_data import Candle
-from .strategies import sma_crossover
+from .strategies import regime_switch
 
 HORIZON_DAYS = 5
 LABELS = {"SP500": "S&P 500 (ETF)", "GOLD": "aur (ETF)", "BITCOIN": "Bitcoin",
@@ -74,8 +74,13 @@ def _rsi(candles: Sequence[Candle], period: int = 14) -> float | None:
 
 
 def bot_signal(candles: Sequence[Candle]) -> int:
-    """Semnalul regulii simple SMA 20/50: 1, -1 sau 0."""
-    return sma_crossover(20, 50)(candles)
+    """Semnalul regulii contului (regime_switch, parametrii impliciți ca în paper_runner): 1, -1 sau 0.
+
+    Până pe 1.12.2026 consiliul primea SMA 20/50, deși contul tranzacționa cu regime_switch;
+    comparația „consiliu față de regulă” din raportul final era deci făcută cu altă regulă.
+    """
+    target = regime_switch()(candles)
+    return (target > 0) - (target < 0)
 
 
 def price_text(price: float) -> str:
@@ -115,7 +120,7 @@ def build_context(name: str, candles: Sequence[Candle], others: dict | None = No
             f"SMA{d} {_fmt(100 * (last.close / m - 1) if m else None, '%')}"
             for d, m in ((20, sma20), (50, sma50), (200, sma200))),
         f"RSI(14): {_plain(_rsi(candles))}",
-        "Regula simplă a botului (SMA 20/50) spune acum: "
+        "Regula contului (regime_switch: trend sau revenire la medie, după piață) spune acum: "
         + {1: "cumpără", -1: "vinde", 0: "nimic"}[signal] + ".",
     ]
     if others:

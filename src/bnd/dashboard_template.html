@@ -1763,7 +1763,7 @@ function xray(c) {
   const cs = combo(m), plan = w == null ? "nicio poziție planificată" : (w > 0 ? "long " : "short ") + pct1(100 * Math.abs(w)) + " din cont";
   const dec = `<div class="ag dec"><h4><i>Σ</i>Decizie</h4><div class="st">${m.decision === "HOLD" ? "nu tranzacționa" : m.decision === "BUY" ? "cumpără" : "vinde"}</div>
     <div class="ck"><div class="${m.net > 0 ? "ok" : m.net < 0 ? "no" : ""}"><span>Vot net</span><b class="mono">${m.net > 0 ? "+" : ""}${m.net} / 5</b></div>
-    <div class="${m.bot > 0 ? "ok" : m.bot < 0 ? "no" : ""}"><span>Regula botului (SMA 20/50)</span><b class="mono">${m.bot > 0 ? "cumpără" : m.bot < 0 ? "vinde" : "nimic"}</b></div>
+    <div class="${m.bot > 0 ? "ok" : m.bot < 0 ? "no" : ""}"><span>Regula contului (regime_switch; până pe 1.12: SMA 20/50)</span><b class="mono">${m.bot > 0 ? "cumpără" : m.bot < 0 ? "vinde" : "nimic"}</b></div>
     <div class="${cs > 0 ? "ok" : cs < 0 ? "no" : ""}"><span>Semnal combinat (50/50)</span><b class="mono">${cs > 0 ? "+" : ""}${nf(2, 2).format(cs)}</b></div>
     <div><span>Contul unic</span><b class="mono">${esc(plan)}</b></div></div></div>`;
   return `<h2>Decision X-Ray</h2><div class="panel neon"><div class="xr-top"><button class="btn" type="button" data-xstep="-1" aria-label="Piața anterioară">‹</button>

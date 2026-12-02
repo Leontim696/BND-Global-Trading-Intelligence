@@ -16,7 +16,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from .council_context import bot_signal
+from .strategies import sma_crossover
 from .market_data import MarketDataError, fetch_binance_klines, load_csv, save_csv
 
 from .coins import COINS  # noqa: E402  (lista e într-un modul fără dependențe)
@@ -94,7 +94,7 @@ def summary(folder) -> list:
         rows.append({"name": name, "meme": meme, "price": candles[-1].close,
                      "date": candles[-1].open_time.date().isoformat(),
                      "d1": _change(candles, 1), "d7": _change(candles, 7), "d30": _change(candles, 30),
-                     "signal": bot_signal(candles) if len(candles) >= 60 else 0})
+                     "signal": sma_crossover(20, 50)(candles) if len(candles) >= 60 else 0})
     newest = max((r["date"] for r in rows), default=None)
     for r in rows:     # monedă fără lumânări noi (de exemplu o pereche scoasă de la bursă): se vede în aplicație
         r["stale_days"] = (date.fromisoformat(newest) - date.fromisoformat(r["date"])).days if newest else 0
