@@ -40,6 +40,7 @@ def test_summary_has_overnight_events_alerts_and_the_plans_in_german_time(tmp_pa
     assert "executat: cumpărat AAA" in text
     assert "BITCOIN vinde (2 net)" in text and "Agenți cu eșecuri: grok" in text
     assert "Planuri azi" in text and "22:40: consiliul AI votează" in text      # 21:40 UTC = 22:40 Berlin
+    assert "contul Reguli" not in text and "Cripto AI" not in text                      # conturile vechi, oprite din 1.11
     assert "primești comparația consiliului" in text                              # 6.11
     assert "Alerte:" in text and len(text) < 2900
 
@@ -83,3 +84,14 @@ def test_snapshot_includes_the_eur_ron_rate_for_display():
     from src.bnd import quotes_snapshot
     result = quotes_snapshot.snapshot(lambda symbol: (4.98 if symbol == "EURRON=X" else 1.0, NOW))
     assert result["quotes"]["EURRON"][0] == 4.98
+
+
+def test_after_the_test_the_summary_drops_the_daily_plan_and_the_day_counter():
+    after = datetime(2026, 12, 2, 5, 4, tzinfo=timezone.utc)
+    result = morning.build(None, None, None, None, after)
+    text = result["message"]
+    assert result["title"] == "BND: dimineața (testul s-a încheiat)"
+    assert "Testul de 30 de zile s-a încheiat (31.10–30.11.2026)" in text
+    assert "din 30" not in text and "votează" not in text
+    last = morning.build(None, None, None, None, datetime(2026, 11, 30, 5, tzinfo=timezone.utc))
+    assert last["title"] == "BND: dimineața, ziua 30/30"

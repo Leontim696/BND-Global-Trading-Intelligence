@@ -8,3 +8,6 @@ Doar citire, gratuit, fără apeluri AI. Folosite pentru raportul preliminar din
 3. `BND_END=… python3 scripts/raport/formsec.py W` — clasamentul formațiilor și leverage-ul ales de fiecare.
 4. `BND_END=… python3 scripts/raport/extra_md.py W` — scrie `W/extra.md` (long/short, simularea, formațiile, leverage),
    de inserat în raportul generat de `python -m src.bnd.final_report` înainte de secțiunea „Limite”.
+
+Toate datele și cifrele din textul generat (perioada, intervalele, numărul de formații, clasele de active) se calculează
+din fișierele din `W/`; nu există cifre scrise de mână care să rămână în urmă de la un raport la altul.

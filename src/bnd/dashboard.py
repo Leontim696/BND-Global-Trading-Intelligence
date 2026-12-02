@@ -231,7 +231,7 @@ def read_council(folder, balance: dict | None = None, now: datetime | None = Non
     registry = DecisionRegistry(path)
     return {"exists": True, "day": day, "markets": markets, "settled": settled, "history": history,
             "decisions": total, "comparison": registry.comparison(),
-            "agents": registry.performance()["agents"], "costs": read_costs(folder, balance, now),
+            "agents": registry.performance()["agents"], "costs": read_costs(folder, balance, now, day),
             "models": model_registry.build(path, Path(folder) / "costs.sqlite")["agents"],
             "last_round": last_round(path), "analysis": analysis_summary(path)}
 
@@ -330,8 +330,9 @@ def live_balance(balance: dict | None, now: datetime) -> float | None:
     return float(balance["effective_remaining"]) if timedelta(0) <= age <= BALANCE_MAX_AGE else None
 
 
-def read_costs(folder, balance: dict | None = None, now: datetime | None = None) -> dict | None:
-    """Cât a cheltuit consiliul (registrul de costuri) și cât a rămas din cheia de 10 $."""
+def read_costs(folder, balance: dict | None = None, now: datetime | None = None,
+               day: str | None = None) -> dict | None:
+    """Cât a cheltuit consiliul (registrul de costuri), cât într-o zi anume (`day`) și cât a rămas din cheie."""
     path = Path(folder) / "costs.sqlite"
     if not path.exists():
         return None
@@ -345,7 +346,8 @@ def read_costs(folder, balance: dict | None = None, now: datetime | None = None)
     spent_today = sum(Decimal(cost) for cost, stamp in rows if stamp[:10] == today)
     remaining = float(ANCHOR_REMAINING_USD - (spent - ANCHOR_LEDGER_USD))
     real = live_balance(balance, now or datetime.now(timezone.utc))
-    return {"spent": float(spent), "today": float(spent_today), "limit": KEY_LIMIT_USD,
+    spent_day = sum(Decimal(cost) for cost, stamp in rows if day and stamp[:10] == day)
+    return {"spent": float(spent), "today": float(spent_today), "day": float(spent_day), "limit": KEY_LIMIT_USD,
             "remaining": real if real is not None else remaining,
             "source": "openrouter" if real is not None else "estimare",
             "balance_time": balance.get("time") if real is not None else None}
@@ -464,9 +466,11 @@ def events_from(accounts: list, council: dict | None, now: datetime) -> list:
                               f"{a['currency']}) la {history[-1]['t'][:10]}")
     if council and council.get("exists") and council.get("day"):
         costs = council.get("costs") or {}
+        # Textul e cheia „o singură dată” din alerting: trebuie să rămână identic toată ziua și după miezul
+        # nopții. Costul „de azi” (0 $ după 00:00 UTC) și soldul (se schimbă) ar retrimite mesajul.
         line = f"Consiliul AI {council['day']}: {len(council.get('markets', []))} piețe votate"
-        if costs:
-            line += f", cost azi {costs.get('today', 0):.2f} $, rămas {costs.get('remaining', 0):.2f} $"
+        if costs and costs.get("day"):
+            line += f", cost {costs['day']:.2f} $"
         events.append(line)
     if now.date().isoformat() >= TEST_END:
         events.append("Testul de 30 de zile s-a încheiat: raportul final urmează (1.12)")

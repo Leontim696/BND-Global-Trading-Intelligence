@@ -1,4 +1,4 @@
-"""Clasamentul formațiilor și leverage-ul fiecăreia (doar citire, până la 16.11)."""
+"""Clasamentul formațiilor și leverage-ul fiecăreia (doar citire, până la data din BND_END)."""
 import sys, json, sqlite3, math
 from datetime import date
 from pathlib import Path

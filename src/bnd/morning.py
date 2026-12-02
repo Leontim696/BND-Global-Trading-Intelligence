@@ -23,10 +23,9 @@ BERLIN = ZoneInfo("Europe/Berlin")
 TEST_START = datetime(2026, 10, 31, tzinfo=timezone.utc).date()
 TEST_DAYS = 30                    # testul a fost prelungit de la 16 la 30 de zile (2.11)
 OVERNIGHT = timedelta(hours=14)
-SCHEDULE_UTC = [("21:40", "consiliul AI votează pe 13 piețe (plătit, ~0,35 $)"),
-                ("22:10", "contul Cripto AI citește voturile"),
-                ("22:15", "contul AI unificat citește voturile"),
-                ("22:23", "contul Reguli face pasul zilnic")]
+TEST_LAST_DAY = datetime(2026, 11, 30, tzinfo=timezone.utc).date()   # după el rulările zilnice sunt oprite
+SCHEDULE_UTC = [("21:40", "consiliul AI votează (plătit)"),
+                ("21:40", "imediat după vot: contul unic, contul de control și formațiile citesc voturile")]
 MILESTONES = {
     "2026-11-05": "se închid primele decizii ale consiliului (la 5 zile)",
     "2026-11-06": "primești comparația consiliului cu botul pe reguli (dimineață)",
@@ -85,21 +84,30 @@ def council_lines(council: dict) -> list:
     return [text + "."]
 
 
+def test_day(now: datetime) -> int | None:
+    """Ziua testului (1–30) sau None după ultima zi."""
+    if now.date() > TEST_LAST_DAY:
+        return None
+    return min(max((now.date() - TEST_START).days + 1, 1), TEST_DAYS)
+
+
 def plans(now: datetime, council: dict) -> list:
-    today = now.astimezone(BERLIN).date()
-    day_no = (now.date() - TEST_START).days + 1
-    lines = [f"Ziua {min(max(day_no, 0), TEST_DAYS)} din {TEST_DAYS} a testului."]
-    for hhmm, what in SCHEDULE_UTC:
-        local = datetime.fromisoformat(f"{now.date().isoformat()}T{hhmm}:00+00:00").astimezone(BERLIN)
-        lines.append(f"- {local.strftime('%H:%M')}: {what}")
-    lines.append("- din oră în oră: rapoarte, prețuri, aplicația și verificarea de sănătate")
+    day_no = test_day(now)
+    if day_no is None:
+        lines = [f"Testul de {TEST_DAYS} de zile s-a încheiat ({TEST_START:%d.%m}–{TEST_LAST_DAY:%d.%m.%Y}). "
+                 "Consiliul AI și conturile zilnice sunt oprite până la o nouă decizie."]
+    else:
+        lines = [f"Ziua {day_no} din {TEST_DAYS} a testului."]
+        for hhmm, what in SCHEDULE_UTC:
+            local = datetime.fromisoformat(f"{now.date().isoformat()}T{hhmm}:00+00:00").astimezone(BERLIN)
+            lines.append(f"- {local.strftime('%H:%M')}: {what}")
+    lines.append("- din oră în oră: prețuri, aplicația și verificarea de sănătate")
     if str(now.date()) in MILESTONES:
         lines.append("Azi: " + MILESTONES[str(now.date())] + ".")
     costs = council.get("costs") if council.get("exists") else None
-    if costs and costs["spent"] > 0 and costs["today"] > 0:
+    if day_no is not None and costs and costs["spent"] > 0 and costs["today"] > 0:
         days = costs["remaining"] / max(costs["today"], 0.05)
         lines.append(f"Soldul cheii AI ({costs['remaining']:.2f} $) ajunge pentru ~{int(days)} zile la ritmul de ieri.")
-    del today
     return lines
 
 
@@ -143,8 +151,9 @@ def build(paper=None, crypto=None, ai=None, council=None, now: datetime | None =
         lines.append(f"Cost AI azi: {costs['today']:.2f} $; sold cheie: {costs['remaining']:.2f} $ ({origin}).")
     lines.append("Alerte: " + ("niciuna." if not data["alerts"] else "; ".join(data["alerts"]) + "."))
     lines += ["", "Planuri azi (ora Germaniei):"] + plans(now, data["council"])
-    day_no = min(max((now.date() - TEST_START).days + 1, 1), TEST_DAYS)
-    return {"title": f"BND: dimineața, ziua {day_no}/{TEST_DAYS}", "message": "\n".join(lines)[:2900],
+    day_no = test_day(now)
+    title = f"BND: dimineața, ziua {day_no}/{TEST_DAYS}" if day_no else "BND: dimineața (testul s-a încheiat)"
+    return {"title": title, "message": "\n".join(lines)[:2900],
             "alerts": data["alerts"]}
 
 
