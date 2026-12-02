@@ -73,11 +73,11 @@ def test_events_report_first_fills_big_daily_moves_council_summary_and_test_end(
     unic = account(fills=3, positions=[1, 2], currency="USD",
                    history=[{"t": "2026-11-02T22:00:00+00:00", "equity": 11000.0},
                             {"t": "2026-11-03T22:00:00+00:00", "equity": 11330.0}])
-    council = {"exists": True, "day": "2026-11-03", "markets": [1] * 88, "costs": {"today": 2.41, "remaining": 33.5}}
+    council = {"exists": True, "day": "2026-11-03", "markets": [1] * 88, "costs": {"today": 2.41, "day": 2.41, "remaining": 33.5}}
     events = dashboard.events_from([unic], council, datetime(2026, 11, 3, 23, tzinfo=timezone.utc))
     assert "Cont unic: s-au executat primele ordine (2 poziții deschise)" in events
     assert any(e.startswith("Cont unic: variație zilnică +3.0%") and e.endswith("la 2026-11-03") for e in events)
-    assert "Consiliul AI 2026-11-03: 88 piețe votate, cost azi 2.41 $, rămas 33.50 $" in events
+    assert "Consiliul AI 2026-11-03: 88 piețe votate, cost 2.41 $" in events
     assert not any("încheiat" in e for e in events)
     assert dashboard.events_from([], None, datetime(2026, 11, 16, 8, tzinfo=timezone.utc)) == []   # prelungit la 30.11
     end = dashboard.events_from([], None, datetime(2026, 11, 30, 8, tzinfo=timezone.utc))
@@ -104,3 +104,19 @@ def test_events_in_status_json_are_sent_once_by_the_alerting_step(tmp_path):
     finally:
         del os.environ["NTFY_TOPIC"]
     assert len(sent) == 1 and "variație zilnică" in sent[0]
+
+
+def test_council_event_text_does_not_change_after_midnight_so_it_is_sent_only_once(tmp_path):
+    """Pe telefon venea al doilea mesaj „cost azi 0,00 $” după 00:00 UTC: textul trebuie să rămână același."""
+    before = {"exists": True, "day": "2026-11-29", "markets": [1] * 13,
+              "costs": {"today": 0.41, "day": 0.41, "remaining": 20.0}}
+    after = {"exists": True, "day": "2026-11-29", "markets": [1] * 13,
+             "costs": {"today": 0.0, "day": 0.41, "remaining": 19.7}}
+    first = dashboard.events_from([], before, datetime(2026, 11, 29, 22, tzinfo=timezone.utc))
+    second = dashboard.events_from([], after, datetime(2026, 11, 29, 23, 59, tzinfo=timezone.utc))
+    assert second == dashboard.events_from([], {**after, "costs": {**after["costs"], "remaining": 5.0}},
+                                           datetime(2026, 11, 29, 1, tzinfo=timezone.utc))
+    assert first == second == ["Consiliul AI 2026-11-29: 13 piețe votate, cost 0.41 $"]
+    sent, state = alerting.once_due(first, {}, NOW)
+    again, _ = alerting.once_due(second, state, NOW)
+    assert sent and again == []
