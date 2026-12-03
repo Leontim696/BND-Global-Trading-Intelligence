@@ -31,6 +31,7 @@ from math import log
 from pathlib import Path
 
 from . import audit_log, recycling
+from . import edge_filter as _edge
 from . import risk_actions as _risk
 from .backtest_cli import _factory, _pairs, _split_list
 from .cross_sectional import cross_momentum_factory
@@ -82,6 +83,8 @@ class RunnerConfig:
     # R08 (conturi „gemene”, 4.11): costuri de execuție înmulțite și o parte din ordinele de deschidere ratate.
     cost_mult: float | None = None
     skip_pct: float | None = None
+    # Opțional (pasul 5, D.1/E.1): intrări noi doar cu avantaj istoric peste costuri, altfel numerar cu motiv.
+    edge_filter: bool = False
     # Stay this fraction inside every engine limit, so rounding and
     # moving prices do not turn a planned order into a rejection.
     margin: float = 0.98
@@ -157,6 +160,36 @@ def latest_weights(data: dict, markets, factory, config: PortfolioConfig,
         signals[market.name] = signal
     times = sorted({c.open_time for candles in data.values() for c in candles})
     return target_weights(books, config, times[-config.vol_lookback:]), signals
+
+
+def _current_weights(engine: PaperEngine, names) -> dict:
+    equity = engine.equity()
+    held = {p["symbol"]: p["quantity"] for p in engine.positions()}
+    out = {}
+    for name in names:
+        mark = engine.mark(name)
+        out[name] = held.get(name, 0.0) * mark["price"] / equity if mark and equity > 0 else 0.0
+    return out
+
+
+def apply_edge_filter(engine: PaperEngine, data: dict, markets, factory, weights: dict,
+                      config: "RunnerConfig") -> tuple[dict, dict]:
+    """Intrările noi fără avantaj peste costuri rămân în numerar; întoarce ponderile și motivele (E.1)."""
+    current = _current_weights(engine, weights)
+    out, reasons = dict(weights), {}
+    for market in markets:
+        name = market.name
+        if not _edge.is_new_entry(current.get(name, 0.0), weights.get(name, 0.0)):
+            continue
+        candles = data[name]
+        signals = _edge.signal_series(strategy_for(factory, market), candles, _History)
+        k = config.cost_mult or 1.0
+        cost = _edge.round_trip_cost(market.fee_pct * k, market.slippage_pct * k, market.carry_pct_annual)
+        verdict = _edge.assess(candles, signals, cost)
+        if not verdict["ok"]:
+            out[name] = 0.0
+            reasons[name] = verdict["reason"]
+    return out, reasons
 
 
 def fit_limits(engine: PaperEngine, weights: dict, margin: float) -> dict:
@@ -366,14 +399,11 @@ def run_daily(engine: PaperEngine, data: dict, markets, factory, config: RunnerC
                 weights, signals, data, exits, rules, config.portfolio.max_weight,
                 config.portfolio.max_leverage, blocked)
         weights = fit_limits(engine, weights, config.margin)
+        if config.edge_filter:
+            weights, report["no_trade"] = apply_edge_filter(engine, data, markets, factory, weights, config)
         if risk_actions:
-            equity = engine.equity()
-            held = {p["symbol"]: p["quantity"] for p in engine.positions()}
-            current = {}
-            for name in weights:
-                mark = engine.mark(name)
-                current[name] = held.get(name, 0.0) * mark["price"] / equity if mark and equity > 0 else 0.0
-            weights, report["risk_actions"] = _risk.apply_all(risk_actions, current, weights)
+            weights, report["risk_actions"] = _risk.apply_all(risk_actions, _current_weights(engine, weights),
+                                                              weights)
         report.update(signals=signals, weights=weights,
                       orders=rebalance(engine, data, weights, config, now))
     # Current positions only: today's orders fill at the next open.
@@ -465,7 +495,7 @@ DEFAULTS = {
     "rebalance": 5.0, "no_shorts": False, "stop_atr": 3.0, "financing": 5.0,
     "max_sector": None, "stop_pct": None, "take_profit_pct": None, "recycle": None,
     "recycle_cooldown": None, "dd_brake_pct": None, "event_cut": None, "cost_mult": None, "skip_pct": None,
-    "engine_leverage": None,
+    "engine_leverage": None, "edge_filter": None,
 }
 
 
@@ -508,6 +538,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--engine-leverage", type=float,
                         help="plafonul de expunere al motorului (implicit 3x), la crearea contului; P34 (5.11)")
     parser.add_argument("--skip-pct", type=float, help="geamăn R08: %% din ordinele de deschidere ratate (la creare)")
+    parser.add_argument("--edge-filter", action="store_const", const=True,
+                        help="intrări noi doar cu avantaj istoric peste costuri; altfel numerar cu motiv (la creare)")
     parser.add_argument("--events", help="calendar economic CSV (date-piete/calendar/economic.csv), pentru --event-cut")
     parser.add_argument("--recycle", choices=["obisnuit", "reciclare"],
                         help="capitalul eliberat de take profit/stop: rămâne lichid sau se reciclează (la crearea contului)")
@@ -599,7 +631,8 @@ def _config(settings) -> RunnerConfig:
         take_profit_pct=settings.get("take_profit_pct"), recycle=settings.get("recycle"),
         recycle_cooldown=settings.get("recycle_cooldown"),
         dd_brake_pct=settings.get("dd_brake_pct"), event_cut=settings.get("event_cut"),
-        cost_mult=settings.get("cost_mult"), skip_pct=settings.get("skip_pct"))
+        cost_mult=settings.get("cost_mult"), skip_pct=settings.get("skip_pct"),
+        edge_filter=bool(settings.get("edge_filter")))
 
 
 def _skipped(name: str, now: datetime, pct: float) -> bool:
