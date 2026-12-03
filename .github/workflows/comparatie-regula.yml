@@ -1,9 +1,16 @@
 name: Comparația cu regula reală
 
-# Reface gratuit comparația „consiliul față de regulă” cu regime_switch (regula reală a contului),
+# Evaluează gratuit fiecare AI și reface comparația „consiliul față de regulă” cu regime_switch (regula reală a contului),
 # din registrul consiliului și lumânările deja salvate. Fără apeluri AI, fără scrieri pe ramuri.
 on:
   workflow_dispatch:
+    inputs:
+      since:
+        description: "evaluarea AI de la (AAAA-LL-ZZ, opțional)"
+        required: false
+      until:
+        description: "evaluarea AI până la (AAAA-LL-ZZ, opțional)"
+        required: false
 
 permissions:
   contents: read
@@ -29,7 +36,17 @@ jobs:
         run: |
           python -m src.bnd.rule_recheck --registry state/registry.sqlite --data-dir data --out comparatie
           cat comparatie.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Evaluate each AI
+        run: |
+          python -m src.bnd.ai_evaluation --registry state/registry.sqlite --data-dir data --out evaluare \
+            ${SINCE:+--since "$SINCE"} ${UNTIL:+--until "$UNTIL"}
+          cat evaluare.md >> "$GITHUB_STEP_SUMMARY"
+        env:
+          SINCE: ${{ inputs.since }}
+          UNTIL: ${{ inputs.until }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: comparatie-regula
-          path: comparatie.*
+          path: |
+            comparatie.*
+            evaluare.*
