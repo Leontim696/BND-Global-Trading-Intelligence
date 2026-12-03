@@ -1,4 +1,4 @@
-# Testul „DeepSeek + roluri” (4.12–17.12.2026, pornit de proprietar pe 3.12.2026)
+# Testul „DeepSeek + roluri” (3.12–17.12.2026, pornit de proprietar pe 3.12.2026)
 
 Înlocuiește testul cascadă (`TEST_CASCADA.md`) și varianta „toți la știri”, care nu au pornit. Doar bani virtuali. Regula contului
 (regime_switch) rămâne jumătate din semnalul contului unic; cealaltă jumătate e AI-ul.
@@ -116,8 +116,8 @@ comisioane. Contul unic (jumătate regulă, jumătate DeepSeek, cu comisioane) a
   42 de formații stau pe pauză (au nevoie de toți 5 la vot).
 - **Calitatea datelor:** piețele cu preț vechi, înghețat sau cu salt suspect sunt sărite, fără cost.
 - **Cost:** plafon 2,00 $/zi; estimat ~1,7 $/zi (DeepSeek ~0,16, Grok ~0,20, Claude ~0,44, GPT ~0,69,
-  Gemini ~0,22), ~24 $ pe 14 zile. Analiza tehnică lungește contextul cu ~10 rânduri, deci DeepSeek, Gemini și
+  Gemini ~0,22), ~27 $ pe 15 zile. Analiza tehnică lungește contextul cu ~10 rânduri, deci DeepSeek, Gemini și
   Claude costă puțin mai mult (estimat sub +0,1 $/zi în total); rotația și levierul nu costă nimic.
-- **Fereastra:** `src/bnd/test_window.py`: 4.12–17.12.2026; primul vot pe 4.12 la 21:40 UTC (22:40 în Germania);
+- **Fereastra:** `src/bnd/test_window.py`: 3.12–17.12.2026; primul vot pe 3.12 la 21:40 UTC (22:40 în Germania), pornit cu o zi mai devreme la cererea proprietarului;
   raportul final pe 18.12, cu costurile zilnice.
 - **Evaluarea:** `python -m src.bnd.ai_evaluation --since <start> --until <end>` și raportul final cu `--start`.

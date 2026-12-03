@@ -11,9 +11,9 @@ OLD = tw.TESTS[0]
 def test_the_old_test_is_31_10_to_30_11_and_nothing_is_active_until_the_new_one_is_dated():
     assert (OLD.start, OLD.end, OLD.days) == (date(2026, 10, 31), date(2026, 11, 30), 30)
     assert tw.current(date(2026, 11, 15)) is OLD
-    assert tw.current(date(2026, 12, 3)) is None
-    assert tw.gate(date(2026, 12, 3))["active"] == "false"
-    assert tw.latest(date(2026, 12, 3)) is OLD
+    assert tw.current(date(2026, 12, 2)) is None
+    assert tw.gate(date(2026, 12, 2))["active"] == "false"
+    assert tw.latest(date(2026, 12, 2)) is OLD
 
 
 def test_the_cascade_test_is_two_weeks_without_formations_and_with_a_lower_cap(monkeypatch):
@@ -39,14 +39,14 @@ def test_the_cascade_test_is_two_weeks_without_formations_and_with_a_lower_cap(m
 
 
 def test_no_daily_paid_run_is_planned_without_an_active_test():
-    now = datetime(2026, 12, 3, 23, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 2, 23, 0, tzinfo=timezone.utc)
     runs = {name: [] for name in catchup.files()}
     planned = [name for name, _ in catchup.plan(runs, now)]
     assert not {"consiliu-umbra.yml", "cont-unic.yml", "cont-control.yml", "formatii-ai.yml"} & set(planned)
 
 
 def test_the_test_end_event_keeps_the_exact_text_already_sent_for_the_old_test():
-    events = dashboard.events_from([], None, datetime(2026, 12, 3, tzinfo=timezone.utc))
+    events = dashboard.events_from([], None, datetime(2026, 12, 2, tzinfo=timezone.utc))
     assert events == ["Testul de 30 de zile s-a încheiat: raportul final urmează (1.12)"]
 
 
