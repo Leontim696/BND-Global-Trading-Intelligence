@@ -277,9 +277,10 @@ def test_a_market_with_too_little_history_is_skipped_not_fatal(tmp_path, series)
 def test_a_market_whose_data_stopped_is_skipped_instead_of_voted_on_old_prices(tmp_path, series):
     """Regresie: TON a fost votată pe 1.11 cu ultima lumânare din 30.06."""
     registry = DecisionRegistry(tmp_path / "r.sqlite")
-    data = upto(series, 700)
-    data["VECHE"] = data["GOLD"][:600]                      # se oprește cu 100 de zile înainte
-    data["WEEKEND"] = data["GOLD"][:697]                    # 3 zile fără lumânare: e normal (weekend)
+    sunday = max(i for i in range(650, 700) if series["SP500"][i].open_time.weekday() == 6)
+    data = upto(series, sunday + 1)
+    data["VECHE"] = data["GOLD"][:600]                      # se oprește cu ~100 de zile înainte
+    data["WEEKEND"] = data["GOLD"][:sunday - 1]             # ultima lumânare vinerea, votul luni: e normal
     now = data["SP500"][-1].open_time + timedelta(days=1)
 
     report = cd.run_markets(data, ("SP500", "VECHE", "WEEKEND"), cd.simulated_gateway(), registry, now,

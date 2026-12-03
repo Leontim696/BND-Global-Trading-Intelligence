@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from . import audit_log, council_cascade
+from . import audit_log, council_cascade, data_quality
 from .ai_budgets import BudgetSet
 from .ai_gateway import (
     AIGateway,
@@ -151,7 +151,7 @@ def _regime_now(candles):
 
 # Peste atâtea zile fără lumânare nouă piața se sare (TON a fost votată pe prețuri din iunie).
 # 5 acoperă weekendul și sărbătorile bursiere.
-MAX_DATA_AGE_DAYS = 5
+MAX_DATA_AGE_DAYS = data_quality.MAX_CALENDAR_DAYS
 
 
 def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegistry,
@@ -171,10 +171,9 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
         if registry.has(decision_id):
             results.append({"market": market, "status": "deja_facut"})
             continue
-        age = (now.date() - candles[-1].open_time.date()).days
-        if age > MAX_DATA_AGE_DAYS:             # piață delistată sau feed oprit: nu votăm pe prețuri vechi
-            results.append({"market": market, "status": "date_insuficiente",
-                            "error": f"ultima lumânare e din {candles[-1].open_time.date()} ({age} zile)"})
+        quality = data_quality.check(market, ASSET_CLASS.get(market, "market"), candles, now)
+        if not quality.ok:                      # preț vechi, înghețat sau cu salt suspect: nu votăm pe el
+            results.append({"market": market, "status": "date_insuficiente", "error": quality.reason()})
             continue
         others = data if peers is None else {k: v for k, v in data.items() if k in peers}
         try:
