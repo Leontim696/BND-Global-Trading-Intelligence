@@ -124,3 +124,12 @@ def test_an_unreachable_source_is_reported_not_silenced():
     assert out["markets"]["BITCOIN"]["status"] == "indisponibil" and out["markets"]["DOGE"]["ticker"] == "DOGE-USD"
     ok = nf.collect({"BITCOIN": "BTC-USD"}, datetime(2026, 12, 3, 20, tzinfo=timezone.utc), fetch=lambda u: RSS)
     assert ok["markets"]["BITCOIN"]["status"] == "ok"
+
+
+def test_xml_with_a_dtd_or_entities_is_refused_before_parsing():
+    import pytest
+    bomb = b'<?xml version="1.0"?><!DOCTYPE r [<!ENTITY a "aaaa">]><rss><channel><item><title>&a;</title></item></channel></rss>'
+    with pytest.raises(ValueError):
+        nf.parse_rss(bomb, NOW)
+    out = nf.collect({"BITCOIN": "BTC-USD"}, NOW, fetch=lambda u: bomb)
+    assert out["markets"]["BITCOIN"]["status"] == "indisponibil"

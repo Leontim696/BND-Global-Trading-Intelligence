@@ -40,7 +40,10 @@ def _clean(text: str) -> str:
 
 
 def parse_rss(xml: bytes, now: datetime, max_age_hours: int = MAX_AGE_HOURS) -> list:
-    root = ET.fromstring(xml)
+    # Atacurile XML (entități care se expandează, entități externe) au nevoie de un DTD; un flux RSS nu are.
+    if re.search(rb"<!\s*(DOCTYPE|ENTITY)", xml, re.IGNORECASE):
+        raise ValueError("Flux RSS cu DTD sau entități: refuzat")
+    root = ET.fromstring(xml)  # nosec B314: DTD și entitățile sunt refuzate mai sus
     items, seen = [], set()
     for item in root.iter("item"):
         title = _clean(item.findtext("title"))
