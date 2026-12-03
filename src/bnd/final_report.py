@@ -116,6 +116,47 @@ def ai_cost(path, start: date | None = None, end: date | None = None) -> float |
     return float(row[0])
 
 
+def daily_costs(path, start: date | None = None, end: date | None = None) -> dict | None:
+    """Costul AI pe zi și pe agent (UTC), pentru secțiunea „Costuri zilnice”."""
+    if not path or not Path(path).exists():
+        return None
+    db = _ro(path)
+    try:
+        rows = db.execute("SELECT substr(timestamp, 1, 10), agent, COUNT(*), SUM(CAST(cost_usd AS REAL))"
+                          " FROM usage_records WHERE (? IS NULL OR substr(timestamp, 1, 10) >= ?)"
+                          " AND (? IS NULL OR substr(timestamp, 1, 10) <= ?) GROUP BY 1, 2",
+                          (*(2 * [start.isoformat() if start else None]),
+                           *(2 * [end.isoformat() if end else None]))).fetchall()
+    except sqlite3.Error:
+        return None
+    finally:
+        db.close()
+    days, agents = {}, {}
+    for day, agent, calls, cost in rows:
+        days[day] = days.get(day, 0.0) + cost
+        a = agents.setdefault(agent, {"calls": 0, "cost": 0.0})
+        a["calls"] += calls
+        a["cost"] += cost
+    if not days:
+        return None
+    n = len(days)
+    return {"days": dict(sorted(days.items())), "count": n, "mean": sum(days.values()) / n,
+            "min": min(days.values()), "max": max(days.values()),
+            "agents": {a: {**e, "per_day": e["cost"] / n, "per_call": e["cost"] / e["calls"] if e["calls"] else None}
+                       for a, e in sorted(agents.items(), key=lambda kv: -kv[1]["cost"])}}
+
+
+def cost_blocks(c: dict | None) -> list:
+    if not c:
+        return ["Fără date de cost pentru această perioadă."]
+    return [f"În medie {c['mean']:.2f} $ pe zi ({c['count']} zile; cea mai ieftină {c['min']:.2f} $, cea mai "
+            f"scumpă {c['max']:.2f} $). La acest ritm: ~{30 * c['mean']:.0f} $ pe lună.",
+            (["AI", "Apeluri", "Cost total", "Pe zi", "Pe apel"],
+             [[a, str(e["calls"]), f"{e['cost']:.2f} $", f"{e['per_day']:.3f} $",
+               "—" if e["per_call"] is None else f"{e['per_call']:.4f} $"] for a, e in c["agents"].items()]),
+            (["Ziua (UTC)", "Cost"], [[d, f"{v:.2f} $"] for d, v in c["days"].items()])]
+
+
 def verdict(acc: dict, bench: dict | None, council: dict) -> dict:
     """Aplică criteriile pre-înregistrate. Toate trebuie îndeplinite; chiar și atunci e doar un indiciu."""
     hybrid = council["strategies"]["hybrid"]
@@ -322,6 +363,8 @@ def main(argv=None) -> int:
     name = args.name or "Test oficial"
     sections = build(acc, bench, council, ai_cost(args.costs, start if window else None, end if window else None),
                      datetime.now(timezone.utc), end, args.preliminar, control_comparison(acc, ctrl), start, name)
+    sections.append(("Costuri zilnice AI", cost_blocks(daily_costs(args.costs, start if window else None,
+                                                                    end if window else None))))
     title = ("Raport preliminar" if args.preliminar else "Raport final") + (
         f": {name} (paper trading)" if args.name else ": testul oficial BND (paper trading)")
     Path(f"{args.out}.md").write_text(to_markdown(title, sections), encoding="utf-8")
