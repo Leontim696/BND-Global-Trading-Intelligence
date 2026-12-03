@@ -18,7 +18,7 @@ class Window:
     name: str
     start: date | None
     end: date | None
-    council: str = "full"            # „full” = toți 5 pe fiecare piață; „cascade” = council_cascade; „stiri” = council_news
+    council: str = "full"            # „full” = toți 5 pe fiecare piață; „cascade” = council_cascade; „roluri” = council_roles
     daily_cap: str = "3.00"          # plafonul zilnic al consiliului, $
     formations: bool = True          # cele 42 de conturi-umbră (au nevoie de votul tuturor celor 5)
     nominal_days: int | None = None  # cum îi spunem testului („de 30 de zile”); implicit zilele reale
@@ -38,9 +38,10 @@ class Window:
 
 TESTS = (
     Window("testul oficial de 30 de zile", date(2026, 10, 31), date(2026, 11, 30), nominal_days=30),
-    # Aprobat de proprietar pe 3.12.2026: fiecare AI cu rolul lui, 2 săptămâni. Datele se completează la activare.
-    # Cerut pe 3.12.2026: AI-ul cu cel mai bun rezultat (DeepSeek) decide, ceilalți patru analizează știrile.
-    Window("testul DeepSeek + știri de 2 săptămâni", None, None, council="stiri", daily_cap="1.50", formations=False),
+    # Pornit de proprietar pe 3.12.2026: DeepSeek decide, ceilalți patru au fiecare un rol (config/roluri_ai.json),
+    # 14 zile. Se poate opri oricând cu „oprit”: true în config/roluri_ai.json sau BND_COUNCIL_DAILY = off.
+    Window("testul DeepSeek + roluri de 2 săptămâni", date(2026, 12, 4), date(2026, 12, 17), council="roluri",
+           daily_cap="2.00", formations=False),
 )
 CASCADE_DAYS = 14
 
@@ -68,10 +69,16 @@ def day_number(day: date | None = None) -> int | None:
     return min((day - test.start).days + 1, test.days) if test else None
 
 
-def gate(day: date | None = None) -> dict:
+def gate(day: date | None = None, roles_config=None) -> dict:
     test = current(day)
+    off = {"active": "false", "council": "none", "daily_cap": "0", "formations": "false", "name": ""}
     if test is None:
-        return {"active": "false", "council": "none", "daily_cap": "0", "formations": "false", "name": ""}
+        return off
+    if test.council == "roluri":
+        from .council_roles import stopped
+        halted, why = stopped(roles_config)
+        if halted:                                   # portița: testul se oprește fără să-i schimbi datele
+            return {**off, "name": test.name, "stopped": why}
     return {"active": "true", "council": test.council, "daily_cap": test.daily_cap,
             "formations": str(test.formations).lower(), "name": test.name}
 

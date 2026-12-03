@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from . import audit_log, council_cascade, council_news, data_quality, risk_actions
+from . import audit_log, council_cascade, council_roles, data_quality, risk_actions
 from .ai_budgets import BudgetSet
 from .ai_gateway import (
     AIGateway,
@@ -156,12 +156,14 @@ MAX_DATA_AGE_DAYS = data_quality.MAX_CALENDAR_DAYS
 
 def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegistry,
                 now: datetime, round_budget: Decimal, horizon_days: int = HORIZON_DAYS,
-                sleep=None, peers=None, cascade: bool = False, news: dict | None = None) -> dict:
+                sleep=None, peers=None, cascade: bool = False, news: dict | None = None,
+                roles: dict | None = None, events=()) -> dict:
     """O rundă pe piață; o piață deja decisă azi nu se mai plătește a doua oară.
 
     ``cascade``: fiecare AI cu rolul lui (``council_cascade``), nu toți pe toate piețele.
-    ``news``: consiliul „DeepSeek + știri” (``council_news``); știrile colectate de ``news_feed``."""
-    staged = cascade or news is not None
+    ``roles``: consiliul cu roluri (``council_roles``): DeepSeek decide, ceilalți după ``config/roluri_ai.json``;
+    ``news`` = știrile de la ``news_feed``, ``events`` = calendarul economic."""
+    staged = cascade or roles is not None
     runner = CouncilRunner(gateway, max_attempts=2, backoff_seconds=2.0,
                            **({"sleep": sleep} if sleep else {}))
     settled = registry.settle_from_candles(data, now)
@@ -184,9 +186,10 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
             results.append({"market": market, "status": "date_insuficiente", "error": str(exc)})
             continue
         rule = bot_signal(candles)
-        if news is not None:
-            outcome = council_news.run(runner, ASSET_CLASS.get(market, "market"), market, context,
-                                       round_budget, (news.get("markets") or {}).get(market))
+        if roles is not None:
+            outcome = council_roles.run(runner, ASSET_CLASS.get(market, "market"), market, context,
+                                        round_budget, ((news or {}).get("markets") or {}).get(market),
+                                        roles, events, now)
             council = outcome["council"]
             majority = weighted = outcome["decision"]
         elif cascade:
@@ -216,12 +219,12 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
         else:
             net = sum(o.vote == Vote.BUY for o in opinions) - sum(o.vote == Vote.SELL for o in opinions)
         lean = (net > 0) - (net < 0)                  # +1 / -1 / 0, HOLD votes ignored
-        extra = ({"council_mode": "stiri" if news is not None else "cascade",
+        extra = ({"council_mode": "roluri" if roles is not None else "cascade",
                   "roles": outcome["roles"], "review": outcome["review"],
                   "net_before_review": outcome["net_before_review"],
                   "risk_action": risk_actions.from_review(outcome["review"]).value}
                  if staged else {})
-        if news is not None:
+        if roles is not None:
             extra.update(signal=outcome["signal"], news=outcome["news"])
         registry.record(decision_id, now, market, candles[-1].close, council, majority,
                         horizon_days, meta={"bot_signal": rule,
@@ -257,8 +260,8 @@ def render(report: dict) -> str:
     when = report["time"][:16].replace("T", " ")
     spent = sum(Decimal(m.get("cost_usd") or "0") for m in report["markets"])
     if any(m.get("news") for m in report["markets"]):
-        intro = ("DeepSeek decide pe fiecare piață; GPT, Grok, Claude și Gemini citesc doar știrile și pot doar bloca "
-                 "o intrare (cel puțin 2 cu știri clar contrare). Bani virtuali; rezultatul se măsoară la 5 zile.")
+        intro = ("DeepSeek decide pe fiecare piață; ceilalți au fiecare un rol (config/roluri_ai.json) și pot doar "
+                 "bloca sau reduce o intrare. Bani virtuali; rezultatul se măsoară la 5 zile.")
     else:
         intro = ("Cei 5 agenți votează independent; **nu se tranzacționează nimic**, "
                  "doar notăm și comparăm după 5 zile.")
@@ -274,9 +277,12 @@ def render(report: dict) -> str:
         note = "" if m["status"] == "ok" else " (rundă incompletă: cineva nu a răspuns)"
         if m.get("news"):
             n = m["news"]
-            note += (f" (știri: {n['items']}, net {n['net']:+d}"
-                     + (f"; intrare blocată de știri contrare: {', '.join(n['against'])}" if m.get("review") else "")
-                     + ")" if n["items"] else f" (știri: {n['status']})")
+            note += f" (știri: {n['items'] or n['status']}"
+            if n.get("blocked_by"):
+                note += f"; intrare blocată de {', '.join(n['blocked_by'])}"
+            elif n.get("reduced_by"):
+                note += f"; poziție redusă la jumătate de {', '.join(n['reduced_by'])}"
+            note += ")"
         elif m.get("review"):
             note += f" (verificarea riscului: {m['review']})"
         tilt = {1: "înclină spre cumpărare", -1: "înclină spre vânzare", 0: "fără înclinație"}[m["lean"]]
@@ -291,7 +297,9 @@ def render(report: dict) -> str:
             if a["vote"]:
                 lines.append(f"| {label} | {a['vote']} | {a['confidence']:.2f} | {a['reasoning']} |")
             elif a["status"] == "neintrebat":
-                lines.append(f"| {agent} | – | – | neîntrebat ({'fără știri noi' if m.get('news') else 'cascadă'}) |")
+                why = ((m.get("news") or {}).get("skipped") or {}).get(agent) or ("nu are rol activ" if m.get("news")
+                                                                                   else "cascadă")
+                lines.append(f"| {agent} | – | – | neîntrebat ({why}) |")
             else:
                 lines.append(f"| {agent} | – | – | n-a răspuns ({a['status']}) |")
     if report.get("no_data"):
@@ -368,10 +376,12 @@ def main(argv=None) -> int:
     parser.add_argument("--round-budget", default="0.60", help="plafon pe rundă (o piață), dolari")
     parser.add_argument("--daily-budget", default="3.00")
     parser.add_argument("--monthly-budget", default="75")
-    parser.add_argument("--council", choices=["full", "cascade", "stiri"], default="full",
-                        help="full = toți 5 pe fiecare piață; cascade = roluri (council_cascade); "
-                             "stiri = DeepSeek decide, ceilalți analizează știrile (council_news)")
-    parser.add_argument("--news", help="fișierul JSON de la news_feed (obligatoriu cu --council stiri)")
+    parser.add_argument("--council", choices=["full", "cascade", "roluri"], default="full",
+                        help="full = toți 5 pe fiecare piață; cascade = council_cascade; "
+                             "roluri = DeepSeek decide, ceilalți după config/roluri_ai.json (council_roles)")
+    parser.add_argument("--news", help="fișierul JSON de la news_feed (pentru --council roluri)")
+    parser.add_argument("--events", help="calendarul economic CSV (pentru --council roluri)")
+    parser.add_argument("--roles-config", help="implicit config/roluri_ai.json")
     parser.add_argument("--report")
     parser.add_argument("--report-short", help="rezumat pe o linie per piață (pentru multe piețe)")
     parser.add_argument("--json")
@@ -405,15 +415,18 @@ def main(argv=None) -> int:
                                    _decimal(args.monthly_budget, "monthly-budget"))
         else:
             gateway = simulated_gateway()
-        news = None
-        if args.council == "stiri":
-            if not args.news:
-                raise ValueError("--council stiri cere --news (fișierul de la news_feed)")
-            news = json.loads(Path(args.news).read_text(encoding="utf-8"))
+        news = roles = None
+        events = ()
+        if args.council == "roluri":
+            roles = council_roles.load_config(args.roles_config)
+            if roles["oprit"]:
+                raise ValueError("Testul e oprit din config/roluri_ai.json: nu se plătește nimic")
+            news = json.loads(Path(args.news).read_text(encoding="utf-8")) if args.news else {}
+            events = council_roles.load_events(args.events)
         registry = DecisionRegistry(args.registry)
         report = run_markets(data, markets, gateway, registry, now,
                              _decimal(args.round_budget, "round-budget"), peers=BASE_PEERS,
-                             cascade=args.council == "cascade", news=news)
+                             cascade=args.council == "cascade", news=news, roles=roles, events=events)
         report["no_data"] = no_data
     except (MarketDataError, ValueError, OSError) as exc:
         print("Error:", exc, file=sys.stderr)
