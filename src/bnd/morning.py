@@ -16,16 +16,19 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import dashboard, notify
+from . import dashboard, notify, test_window
 from .paper_engine import PaperEngine, PaperEngineError
 
 BERLIN = ZoneInfo("Europe/Berlin")
-TEST_START = datetime(2026, 10, 31, tzinfo=timezone.utc).date()
-TEST_DAYS = 30                    # testul a fost prelungit de la 16 la 30 de zile (2.11)
 OVERNIGHT = timedelta(hours=14)
-TEST_LAST_DAY = datetime(2026, 11, 30, tzinfo=timezone.utc).date()   # după el rulările zilnice sunt oprite
-SCHEDULE_UTC = [("21:40", "consiliul AI votează (plătit)"),
-                ("21:40", "imediat după vot: contul unic, contul de control și formațiile citesc voturile")]
+# Datele testelor stau în test_window (din 3.12.2026); programul depinde de felul consiliului.
+SCHEDULE_UTC = {
+    "full": [("21:40", "consiliul AI votează (plătit)"),
+             ("21:40", "imediat după vot: contul unic, contul de control și formațiile citesc voturile")],
+    "cascade": [("21:40", "consiliul AI votează în cascadă: DeepSeek și Gemini peste tot, GPT, Grok și Claude "
+                          "doar unde e nevoie (plătit, ~1 $)"),
+                ("21:40", "imediat după vot: contul unic și contul de control citesc voturile")],
+}
 MILESTONES = {
     "2026-11-05": "se închid primele decizii ale consiliului (la 5 zile)",
     "2026-11-06": "primești comparația consiliului cu botul pe reguli (dimineață)",
@@ -85,20 +88,19 @@ def council_lines(council: dict) -> list:
 
 
 def test_day(now: datetime) -> int | None:
-    """Ziua testului (1–30) sau None după ultima zi."""
-    if now.date() > TEST_LAST_DAY:
-        return None
-    return min(max((now.date() - TEST_START).days + 1, 1), TEST_DAYS)
+    """Ziua testului activ sau None când nu rulează niciun test."""
+    return test_window.day_number(now.date())
 
 
 def plans(now: datetime, council: dict) -> list:
     day_no = test_day(now)
+    test = test_window.latest(now.date())
     if day_no is None:
-        lines = [f"Testul de {TEST_DAYS} de zile s-a încheiat ({TEST_START:%d.%m}–{TEST_LAST_DAY:%d.%m.%Y}). "
+        lines = [f"{test.name[0].upper() + test.name[1:]} s-a încheiat ({test.start:%d.%m}–{test.end:%d.%m.%Y}). "
                  "Consiliul AI și conturile zilnice sunt oprite până la o nouă decizie."]
     else:
-        lines = [f"Ziua {day_no} din {TEST_DAYS} a testului."]
-        for hhmm, what in SCHEDULE_UTC:
+        lines = [f"Ziua {day_no} din {test.days} ({test.name})."]
+        for hhmm, what in SCHEDULE_UTC[test.council]:
             local = datetime.fromisoformat(f"{now.date().isoformat()}T{hhmm}:00+00:00").astimezone(BERLIN)
             lines.append(f"- {local.strftime('%H:%M')}: {what}")
     lines.append("- din oră în oră: prețuri, aplicația și verificarea de sănătate")
@@ -152,7 +154,8 @@ def build(paper=None, crypto=None, ai=None, council=None, now: datetime | None =
     lines.append("Alerte: " + ("niciuna." if not data["alerts"] else "; ".join(data["alerts"]) + "."))
     lines += ["", "Planuri azi (ora Germaniei):"] + plans(now, data["council"])
     day_no = test_day(now)
-    title = f"BND: dimineața, ziua {day_no}/{TEST_DAYS}" if day_no else "BND: dimineața (testul s-a încheiat)"
+    days = test_window.latest(now.date()).days
+    title = f"BND: dimineața, ziua {day_no}/{days}" if day_no else "BND: dimineața (testul s-a încheiat)"
     return {"title": title, "message": "\n".join(lines)[:2900],
             "alerts": data["alerts"]}
 

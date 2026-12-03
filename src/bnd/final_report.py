@@ -36,11 +36,13 @@ def _ro(path):
     return sqlite3.connect(f"file:{path}?mode=ro", uri=True)
 
 
-def account(path, end: date | None = None) -> dict:
+def account(path, end: date | None = None, start: date | None = None) -> dict:
     """Curba de capital din rulările zilnice, execuțiile și pozițiile deschise.
 
     ``end``: ultima zi (UTC) a ferestrei; rulările și execuțiile de după ea nu intră (17.11.2026: raportul preliminar
-    pe 31.10–16.11 includea și rularea din dimineața zilei de 17.11)."""
+    pe 31.10–16.11 includea și rularea din dimineața zilei de 17.11).
+    ``start``: prima zi a ferestrei (un test nou pe același cont); capitalul de pornire e valoarea contului la ultima
+    rulare dinaintea ei."""
     db = _ro(path)
     try:
         acc = db.execute("SELECT initial_capital, currency, kill_switch, kill_reason FROM account").fetchone()
@@ -58,7 +60,14 @@ def account(path, end: date | None = None) -> dict:
     for r in runs:                       # ultima rulare a zilei câștigă
         by_day[r["time"][:10]] = r["equity"]
     curve = sorted(by_day.items())
-    start = acc[0]
+    initial = acc[0]
+    if start is not None:
+        first = start.isoformat()
+        before = [v for d, v in curve if d < first]
+        initial = before[-1] if before else initial
+        curve = [(d, v) for d, v in curve if d >= first]
+        fills = [f for f in fills if str(f[4])[:10] >= first]
+    start = initial
     values = [start] + [v for _, v in curve]
     peak, drawdown = values[0], 0.0
     for v in values:
@@ -89,12 +98,17 @@ def benchmark(path, start: date, end: date) -> dict | None:
             "return_pct": 100 * (b.close / a.close - 1)}
 
 
-def ai_cost(path) -> float | None:
+def ai_cost(path, start: date | None = None, end: date | None = None) -> float | None:
+    """Costul AI, tot sau doar în fereastra unui test (după data înregistrării, UTC)."""
     if not path or not Path(path).exists():
         return None
     db = _ro(path)
     try:
-        row = db.execute("SELECT COALESCE(SUM(CAST(cost_usd AS REAL)), 0) FROM usage_records").fetchone()
+        row = db.execute("SELECT COALESCE(SUM(CAST(cost_usd AS REAL)), 0) FROM usage_records"
+                         " WHERE (? IS NULL OR substr(timestamp, 1, 10) >= ?)"
+                         " AND (? IS NULL OR substr(timestamp, 1, 10) <= ?)",
+                         (*(2 * [start.isoformat() if start else None]),
+                          *(2 * [end.isoformat() if end else None]))).fetchone()
     except sqlite3.Error:
         return None
     finally:
@@ -185,16 +199,17 @@ def _vs_rule_blocks(v: dict | None) -> list:
 
 
 def build(acc: dict, bench: dict | None, council: dict, cost: float | None, now: datetime,
-          end: date = TEST_END, preliminary: bool = False, control: dict | None = None) -> list:
+          end: date = TEST_END, preliminary: bool = False, control: dict | None = None,
+          start: date = TEST_START, name: str = "Test oficial") -> list:
     """Secțiunile raportului ca (titlu, blocuri); un bloc e text sau tabel (antet, rânduri)."""
     ver = verdict(acc, bench, council)
     cur = acc["currency"]
     s = council["strategies"]
     sections = [
         ("Rezumat", [
-            (f"Raport PRELIMINAR pe {TEST_START:%d.%m}–{end:%d.%m.%Y}; testul continuă până pe {TEST_END:%d.%m.%Y}, "
+            (f"Raport PRELIMINAR pe {start:%d.%m}–{end:%d.%m.%Y}; testul continuă până pe {TEST_END:%d.%m.%Y}, "
              "cu aceleași reguli și aceleași criterii. " if preliminary else
-             f"Test oficial {TEST_START:%d.%m}–{end:%d.%m.%Y}. ") + f"Doar bani virtuali. Raport generat {now:%Y-%m-%d %H:%M} UTC.",
+             f"{name} {start:%d.%m}–{end:%d.%m.%Y}. ") + f"Doar bani virtuali. Raport generat {now:%Y-%m-%d %H:%M} UTC.",
             (["Indicator", "Valoare"], [
                 ["Capital inițial", f"{_fmt(acc['initial'])} {cur}"],
                 ["Capital final", f"{_fmt(acc['final'])} {cur}"],
@@ -287,20 +302,28 @@ def main(argv=None) -> int:
     p.add_argument("--benchmark", help="CSV zilnic S&P 500 (opțional)")
     p.add_argument("--preliminar", action="store_true", help="raportul intermediar din 17.11 (fereastra 31.10–16.11)")
     p.add_argument("--end", default=None, help="ultima zi a ferestrei (implicit 2026-11-30, sau 2026-11-16 cu --preliminar)")
+    p.add_argument("--start", default=None, help="prima zi a ferestrei (implicit 2026-10-31; pentru un test nou)")
+    p.add_argument("--name", default=None, help="numele testului din raport (implicit „Test oficial”)")
     p.add_argument("--out", required=True, help="prefixul fișierelor (.md și .html)")
     args = p.parse_args(argv)
     end = date.fromisoformat(args.end) if args.end else (PRELIMINARY_END if args.preliminar else TEST_END)
+    start = date.fromisoformat(args.start) if args.start else TEST_START
+    window = start != TEST_START
     try:
-        acc = account(args.unic, end)
-        council = council_analytics.analyse(args.registry)
-        ctrl = account(args.control, end) if args.control and Path(args.control).exists() else None
+        acc = account(args.unic, end, start if window else None)
+        council = council_analytics.analyse(args.registry, since=start.isoformat() if window else None,
+                                            until=end.isoformat() if window else None)
+        ctrl = (account(args.control, end, start if window else None)
+                if args.control and Path(args.control).exists() else None)
     except (sqlite3.Error, OSError, KeyError, ValueError) as exc:
         print(f"Raportul nu se poate genera: {exc}", file=sys.stderr)
         return 1
-    bench = benchmark(args.benchmark, TEST_START, end) if args.benchmark else None
-    sections = build(acc, bench, council, ai_cost(args.costs), datetime.now(timezone.utc), end, args.preliminar,
-                     control_comparison(acc, ctrl))
-    title = ("Raport preliminar" if args.preliminar else "Raport final") + ": testul oficial BND (paper trading)"
+    bench = benchmark(args.benchmark, start, end) if args.benchmark else None
+    name = args.name or "Test oficial"
+    sections = build(acc, bench, council, ai_cost(args.costs, start if window else None, end if window else None),
+                     datetime.now(timezone.utc), end, args.preliminar, control_comparison(acc, ctrl), start, name)
+    title = ("Raport preliminar" if args.preliminar else "Raport final") + (
+        f": {name} (paper trading)" if args.name else ": testul oficial BND (paper trading)")
     Path(f"{args.out}.md").write_text(to_markdown(title, sections), encoding="utf-8")
     Path(f"{args.out}.html").write_text(to_html(title, sections), encoding="utf-8")
     print(f"Scris {args.out}.md și {args.out}.html")

@@ -62,7 +62,7 @@ def _stale_ids(db) -> set:
     return ids
 
 
-def _rows(path, include_incomplete: bool = False):
+def _rows(path, include_incomplete: bool = False, since: str | None = None, until: str | None = None):
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
         skip = _stale_ids(db) | (set() if include_incomplete else _incomplete_ids(db))
@@ -74,6 +74,8 @@ def _rows(path, include_incomplete: bool = False):
                                          " AND outcome_return IS NOT NULL")}
         for key in skip:
             decisions.pop(key, None)
+        for key in [k for k in decisions if (since and k[:10] < since) or (until and k[:10] > until)]:
+            decisions.pop(key)                     # fereastra unui test (de ex. doar cele 2 săptămâni ale cascadei)
         for decision_id, agent, stage, vote, confidence in db.execute(
                 "SELECT decision_id, agent, stage, vote, confidence FROM votes"):
             if decision_id in decisions:
@@ -465,8 +467,9 @@ def out_of_sample_weighting(decisions: dict, train_share: float = 0.6, min_days:
             "note": "Deciziile din aceeași zi sunt corelate între piețe: p e optimist, tratează-l ca limită."}
 
 
-def analyse(path, cost_per_agent: dict | None = None) -> dict:
-    decisions = _rows(path)
+def analyse(path, cost_per_agent: dict | None = None, since: str | None = None, until: str | None = None) -> dict:
+    """``since``/``until`` (AAAA-LL-ZZ): doar deciziile luate în fereastra unui test."""
+    decisions = _rows(path, since=since, until=until)
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
         excluded = len(_incomplete_ids(db))

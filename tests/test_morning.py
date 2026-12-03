@@ -91,7 +91,7 @@ def test_after_the_test_the_summary_drops_the_daily_plan_and_the_day_counter():
     result = morning.build(None, None, None, None, after)
     text = result["message"]
     assert result["title"] == "BND: dimineața (testul s-a încheiat)"
-    assert "Testul de 30 de zile s-a încheiat (31.10–30.11.2026)" in text
+    assert "Testul oficial de 30 de zile s-a încheiat (31.10–30.11.2026)" in text
     assert "din 30" not in text and "votează" not in text
     last = morning.build(None, None, None, None, datetime(2026, 11, 30, 5, tzinfo=timezone.utc))
     assert last["title"] == "BND: dimineața, ziua 30/30"

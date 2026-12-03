@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from . import audit_log
+from . import audit_log, council_cascade
 from .ai_budgets import BudgetSet
 from .ai_gateway import (
     AIGateway,
@@ -156,8 +156,10 @@ MAX_DATA_AGE_DAYS = 5
 
 def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegistry,
                 now: datetime, round_budget: Decimal, horizon_days: int = HORIZON_DAYS,
-                sleep=None, peers=None) -> dict:
-    """O rundă pe piață; o piață deja decisă azi nu se mai plătește a doua oară."""
+                sleep=None, peers=None, cascade: bool = False) -> dict:
+    """O rundă pe piață; o piață deja decisă azi nu se mai plătește a doua oară.
+
+    ``cascade``: fiecare AI cu rolul lui (``council_cascade``), nu toți pe toate piețele."""
     runner = CouncilRunner(gateway, max_attempts=2, backoff_seconds=2.0,
                            **({"sleep": sleep} if sleep else {}))
     settled = registry.settle_from_candles(data, now)
@@ -180,10 +182,17 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
         except ValueError as exc:               # prea puține zile de date: se sare piața, restul merge
             results.append({"market": market, "status": "date_insuficiente", "error": str(exc)})
             continue
-        outcome = runner.run_round(ASSET_CLASS.get(market, "market"), market, context, round_budget)
-        council = outcome["council"]
-        majority = decide(council, DecisionRule.MAJORITY)
-        weighted = decide(council, DecisionRule.WEIGHTED, weights)
+        rule = bot_signal(candles)
+        if cascade:
+            outcome = council_cascade.run(runner, ASSET_CLASS.get(market, "market"), market, context,
+                                          round_budget, rule)
+            council = outcome["council"]
+            majority = weighted = outcome["decision"]
+        else:
+            outcome = runner.run_round(ASSET_CLASS.get(market, "market"), market, context, round_budget)
+            council = outcome["council"]
+            majority = decide(council, DecisionRule.MAJORITY)
+            weighted = decide(council, DecisionRule.WEIGHTED, weights)
         opinions = council.current_opinions().values()
         trace = {
             # Metadate pentru audit; nu intră în nicio decizie.
@@ -196,13 +205,17 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
                            "output_tokens": r.get("output_tokens"),
                            "request_sha256": r.get("request_sha256")}
                        for a, r in outcome["agents"].items()}}
-        buys = sum(o.vote == Vote.BUY for o in opinions)
-        sells = sum(o.vote == Vote.SELL for o in opinions)
-        lean = (buys > sells) - (sells > buys)       # +1 / -1 / 0, HOLD votes ignored
+        if cascade:
+            net = outcome["net"]                      # doar votanții, după verificarea riscului
+        else:
+            net = sum(o.vote == Vote.BUY for o in opinions) - sum(o.vote == Vote.SELL for o in opinions)
+        lean = (net > 0) - (net < 0)                  # +1 / -1 / 0, HOLD votes ignored
+        extra = ({"council_mode": "cascade", "roles": outcome["roles"], "review": outcome["review"]}
+                 if cascade else {})
         registry.record(decision_id, now, market, candles[-1].close, council, majority,
-                        horizon_days, meta={"bot_signal": bot_signal(candles),
+                        horizon_days, meta={"bot_signal": rule,
                                             "lean": lean,
-                                            "net": buys - sells,
+                                            "net": net, **extra,
                                             "regime": _regime_now(candles),
                                             "voters": len(opinions),
                                             "weighted": weighted.vote.value,
@@ -214,7 +227,8 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
             "price": candles[-1].close, "last_candle": candles[-1].open_time.date().isoformat(),
             "decision": majority.vote.value, "uncertain": majority.uncertain, "lean": lean,
             "reasons": list(majority.reasons), "weighted": weighted.vote.value,
-            "bot_signal": bot_signal(candles), "cost_usd": outcome["spent_usd"],
+            "bot_signal": rule, "cost_usd": outcome["spent_usd"], "net": net,
+            "roles": outcome.get("roles"), "review": outcome.get("review"),
             "agents": {a: {"status": r.get("status"), "vote": (council.current_opinions().get(a).vote.value
                                                               if a in council.current_opinions() else None),
                            "confidence": (council.current_opinions().get(a).confidence
@@ -243,6 +257,8 @@ def render(report: dict) -> str:
             continue
         verdict = LABEL[Vote(m["decision"])]
         note = "" if m["status"] == "ok" else " (rundă incompletă: cineva nu a răspuns)"
+        if m.get("review"):
+            note += f" (verificarea riscului: {m['review']})"
         tilt = {1: "înclină spre cumpărare", -1: "înclină spre vânzare", 0: "fără înclinație"}[m["lean"]]
         lines += ["", f"## {m['market']}: **{verdict}** ({tilt})" + note,
                   f"Preț {price_text(m['price'])} (închidere {m['last_candle']}); regula simplă a botului: "
@@ -252,6 +268,8 @@ def render(report: dict) -> str:
         for agent, a in m["agents"].items():
             if a["vote"]:
                 lines.append(f"| {agent} | {a['vote']} | {a['confidence']:.2f} | {a['reasoning']} |")
+            elif a["status"] == "neintrebat":
+                lines.append(f"| {agent} | – | – | neîntrebat (cascadă) |")
             else:
                 lines.append(f"| {agent} | – | – | n-a răspuns ({a['status']}) |")
     if report.get("no_data"):
@@ -328,6 +346,8 @@ def main(argv=None) -> int:
     parser.add_argument("--round-budget", default="0.60", help="plafon pe rundă (o piață), dolari")
     parser.add_argument("--daily-budget", default="3.00")
     parser.add_argument("--monthly-budget", default="75")
+    parser.add_argument("--council", choices=["full", "cascade"], default="full",
+                        help="full = toți 5 pe fiecare piață; cascade = roluri (council_cascade)")
     parser.add_argument("--report")
     parser.add_argument("--report-short", help="rezumat pe o linie per piață (pentru multe piețe)")
     parser.add_argument("--json")
@@ -363,14 +383,15 @@ def main(argv=None) -> int:
             gateway = simulated_gateway()
         registry = DecisionRegistry(args.registry)
         report = run_markets(data, markets, gateway, registry, now,
-                             _decimal(args.round_budget, "round-budget"), peers=BASE_PEERS)
+                             _decimal(args.round_budget, "round-budget"), peers=BASE_PEERS,
+                             cascade=args.council == "cascade")
         report["no_data"] = no_data
     except (MarketDataError, ValueError, OSError) as exc:
         print("Error:", exc, file=sys.stderr)
         return 2
     if args.audit_log:
         audit_log.append(args.audit_log, "council_run", {
-            "mode": args.mode, "markets": markets,
+            "mode": args.mode, "council": args.council, "markets": markets,
             "decided": sum(m["status"] not in ("deja_facut", "date_insuficiente") for m in report["markets"]),
             "incomplete": sum(m["status"] == "incomplet" for m in report["markets"]),
             "cost_usd": str(sum(Decimal(m.get("cost_usd") or "0") for m in report["markets"])),
