@@ -18,7 +18,7 @@ class Window:
     name: str
     start: date | None
     end: date | None
-    council: str = "full"            # „full” = toți 5 pe fiecare piață; „cascade” = council_cascade
+    council: str = "full"            # „full” = toți 5 pe fiecare piață; „cascade” = council_cascade; „stiri” = council_news
     daily_cap: str = "3.00"          # plafonul zilnic al consiliului, $
     formations: bool = True          # cele 42 de conturi-umbră (au nevoie de votul tuturor celor 5)
     nominal_days: int | None = None  # cum îi spunem testului („de 30 de zile”); implicit zilele reale
@@ -39,7 +39,8 @@ class Window:
 TESTS = (
     Window("testul oficial de 30 de zile", date(2026, 10, 31), date(2026, 11, 30), nominal_days=30),
     # Aprobat de proprietar pe 3.12.2026: fiecare AI cu rolul lui, 2 săptămâni. Datele se completează la activare.
-    Window("testul cascadă de 2 săptămâni", None, None, council="cascade", daily_cap="1.50", formations=False),
+    # Cerut pe 3.12.2026: AI-ul cu cel mai bun rezultat (DeepSeek) decide, ceilalți patru analizează știrile.
+    Window("testul DeepSeek + știri de 2 săptămâni", None, None, council="stiri", daily_cap="1.50", formations=False),
 )
 CASCADE_DAYS = 14
 

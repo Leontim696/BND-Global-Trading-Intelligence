@@ -28,6 +28,9 @@ SCHEDULE_UTC = {
     "cascade": [("21:40", "consiliul AI votează în cascadă: DeepSeek și Gemini peste tot, GPT, Grok și Claude "
                           "doar unde e nevoie (plătit, ~1 $)"),
                 ("21:40", "imediat după vot: contul unic și contul de control citesc voturile")],
+    "stiri": [("21:40", "se colectează știrile; DeepSeek decide pe toate piețele, GPT, Grok, Claude și Gemini "
+                        "analizează știrile piețelor cu noutăți (plătit, ~1 $)"),
+              ("21:40", "imediat după vot: contul unic și contul de control citesc voturile")],
 }
 MILESTONES = {
     "2026-11-05": "se închid primele decizii ale consiliului (la 5 zile)",
