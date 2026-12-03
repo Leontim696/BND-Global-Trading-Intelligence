@@ -1,0 +1,21 @@
+{
+ "baza": {
+  "grok": "stiri",
+  "claude": "avocatul_diavolului",
+  "gpt": "evenimente",
+  "gemini": "a_doua_opinie"
+ },
+ "atribuire": {
+  "grok": "stiri",
+  "claude": "avocatul_diavolului",
+  "gpt": "evenimente",
+  "gemini": "a_doua_opinie"
+ },
+ "din": {
+  "grok": "2026-12-03",
+  "claude": "2026-12-03",
+  "gpt": "2026-12-03",
+  "gemini": "2026-12-03"
+ },
+ "istoric": []
+}

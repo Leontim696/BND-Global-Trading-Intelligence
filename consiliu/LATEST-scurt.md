@@ -1,93 +1,95 @@
-# Consiliul AI în umbră (scurt), 2026-11-30 23:01 UTC
+# Consiliul AI în umbră (scurt), 2026-12-03 21:11 UTC
+
+Roluri azi: grok = știri, claude = avocatul diavolului, gpt = evenimente economice, gemini = a doua opinie.
 
 | Piață | Decizie | Înclinație | BUY | SELL | HOLD | Cost $ |
 |---|---|---|---:|---:|---:|---:|
-| SP500 | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.029 |
-| NASDAQ100 | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.025 |
-| GOLD | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.028 |
-| SILVER | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.026 |
-| CRUDE_OIL | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.027 |
-| BITCOIN | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.025 |
-| ETHEREUM | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.027 |
-| EURUSD | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
-| USDJPY | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| US10Y_NOTE | NU TRANZACȚIONA | cumpără | 2 | 0 | 3 | 0.027 |
-| SOLANA | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.025 |
-| BNB | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.028 |
-| XRP | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.027 |
-| TRX | VINDE | vinde | 0 | 4 | 1 | 0.025 |
-| DOGE | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| ADA | VINDE | vinde | 0 | 3 | 2 | 0.027 |
-| LINK | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.027 |
-| AVAX | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.027 |
-| XLM | VINDE | vinde | 0 | 3 | 2 | 0.024 |
-| SUI | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| SHIB | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.029 |
-| BCH | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| LTC | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| DOT | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.026 |
-| HBAR | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
-| UNI | VINDE | vinde | 0 | 3 | 2 | 0.029 |
-| PEPE | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| AAVE | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.028 |
-| NEAR | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.028 |
-| ICP | VINDE | vinde | 0 | 4 | 1 | 0.028 |
-| ETC | VINDE | vinde | 0 | 4 | 1 | 0.027 |
-| APT | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
-| ONDO | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.024 |
-| ATOM | VINDE | vinde | 0 | 3 | 2 | 0.027 |
-| POL | VINDE | vinde | 0 | 3 | 2 | 0.028 |
-| ARB | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
-| FIL | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.028 |
-| ALGO | VINDE | vinde | 0 | 3 | 2 | 0.027 |
-| VET | VINDE | vinde | 0 | 5 | 0 | 0.027 |
-| OP | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| INJ | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| RENDER | VINDE | vinde | 0 | 3 | 2 | 0.027 |
-| TAO | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| FET | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.027 |
-| SEI | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| STX | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
-| BONK | VINDE | vinde | 0 | 4 | 1 | 0.025 |
-| WIF | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
-| FLOKI | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| TRUMP | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.025 |
-| PENGU | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.030 |
-| ENA | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.028 |
-| WLD | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.027 |
-| JUP | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| LDO | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.025 |
-| CRV | NU TRANZACȚIONA | vinde | 0 | 2 | 3 | 0.024 |
-| TIA | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.028 |
-| RHEINMETALL | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| HENSOLDT | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| RENK | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| BAE | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.028 |
-| THALES | NU TRANZACȚIONA | cumpără | 2 | 0 | 3 | 0.027 |
-| LEONARDO | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.026 |
-| SAAB | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.026 |
-| KONGSBERG | NU TRANZACȚIONA | cumpără | 2 | 0 | 3 | 0.027 |
-| LOCKHEED | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.027 |
-| NORTHROP | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.026 |
-| RTX | NU TRANZACȚIONA | cumpără | 2 | 0 | 3 | 0.027 |
-| GENERAL_DYNAMICS | NU TRANZACȚIONA | cumpără | 2 | 0 | 3 | 0.027 |
-| L3HARRIS | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.025 |
-| ITA | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.026 |
-| AAPL | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.027 |
-| MSFT | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.029 |
-| NVDA | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| GOOGL | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| AMZN | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.028 |
-| WMT | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.026 |
-| KO | NU TRANZACȚIONA | cumpără | 2 | 0 | 3 | 0.026 |
-| PG | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.026 |
-| JNJ | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.026 |
-| UNH | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
-| XOM | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.025 |
-| CVX | NU TRANZACȚIONA | cumpără | 1 | 0 | 4 | 0.027 |
-| JPM | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.027 |
-| GS | VINDE | vinde | 0 | 4 | 1 | 0.026 |
-| CAT | NU TRANZACȚIONA | – | 0 | 0 | 5 | 0.027 |
-| BA | NU TRANZACȚIONA | vinde | 0 | 1 | 4 | 0.026 |
+| SP500 | VINDE | vinde | 0 | 1 | 4 | 0.050 |
+| NASDAQ100 | VINDE | vinde | 0 | 1 | 4 | 0.049 |
+| GOLD | VINDE | vinde | 0 | 1 | 4 | 0.041 |
+| SILVER | VINDE | vinde | 0 | 1 | 4 | 0.043 |
+| CRUDE_OIL | NU TRANZACȚIONA | – | 0 | 0 | 3 | 0.017 |
+| BITCOIN | VINDE | vinde | 0 | 4 | 1 | 0.050 |
+| ETHEREUM | VINDE | vinde | 0 | 4 | 1 | 0.049 |
+| EURUSD | VINDE | vinde | 0 | 2 | 3 | 0.050 |
+| USDJPY | VINDE | vinde | 0 | 3 | 2 | 0.053 |
+| US10Y_NOTE | VINDE | vinde | 0 | 1 | 3 | 0.036 |
+| SOLANA | VINDE | vinde | 0 | 3 | 2 | 0.053 |
+| BNB | VINDE | vinde | 0 | 2 | 3 | 0.045 |
+| XRP | VINDE | vinde | 0 | 4 | 1 | 0.051 |
+| TRX | VINDE | vinde | 0 | 1 | 4 | 0.048 |
+| DOGE | VINDE | vinde | 0 | 3 | 2 | 0.050 |
+| ADA | VINDE | vinde | 0 | 2 | 2 | 0.036 |
+| LINK | VINDE | vinde | 0 | 1 | 3 | 0.040 |
+| AVAX | VINDE | vinde | 0 | 2 | 2 | 0.040 |
+| XLM | VINDE | vinde | 0 | 1 | 3 | 0.038 |
+| SUI | VINDE | vinde | 0 | 2 | 2 | 0.035 |
+| SHIB | VINDE | vinde | 0 | 2 | 3 | 0.045 |
+| BCH | VINDE | vinde | 0 | 2 | 2 | 0.035 |
+| LTC | VINDE | vinde | 0 | 2 | 2 | 0.035 |
+| DOT | VINDE | vinde | 0 | 2 | 2 | 0.038 |
+| HBAR | VINDE | vinde | 0 | 2 | 2 | 0.037 |
+| UNI | VINDE | vinde | 0 | 2 | 2 | 0.037 |
+| PEPE | VINDE | vinde | 0 | 1 | 3 | 0.041 |
+| AAVE | VINDE | vinde | 0 | 1 | 3 | 0.039 |
+| NEAR | VINDE | vinde | 0 | 1 | 4 | 0.046 |
+| ICP | CUMPĂRĂ | cumpără | 2 | 0 | 2 | 0.037 |
+| ETC | VINDE | vinde | 0 | 2 | 2 | 0.039 |
+| APT | VINDE | vinde | 0 | 2 | 2 | 0.034 |
+| ONDO | VINDE | vinde | 0 | 2 | 2 | 0.041 |
+| ATOM | VINDE | vinde | 0 | 2 | 2 | 0.039 |
+| POL | CUMPĂRĂ | cumpără | 2 | 0 | 2 | 0.036 |
+| ARB | VINDE | vinde | 0 | 1 | 3 | 0.040 |
+| FIL | VINDE | vinde | 0 | 2 | 2 | 0.036 |
+| ALGO | VINDE | vinde | 0 | 1 | 4 | 0.052 |
+| VET | VINDE | vinde | 0 | 2 | 2 | 0.036 |
+| OP | VINDE | vinde | 0 | 2 | 2 | 0.037 |
+| INJ | CUMPĂRĂ | cumpără | 2 | 0 | 2 | 0.038 |
+| RENDER | CUMPĂRĂ | cumpără | 1 | 0 | 3 | 0.036 |
+| TAO | VINDE | vinde | 0 | 2 | 2 | 0.040 |
+| FET | VINDE | vinde | 0 | 2 | 2 | 0.042 |
+| SEI | VINDE | vinde | 0 | 2 | 2 | 0.037 |
+| STX | NU TRANZACȚIONA | – | 0 | 0 | 2 | 0.012 |
+| BONK | VINDE | vinde | 0 | 2 | 2 | 0.041 |
+| WIF | VINDE | vinde | 0 | 2 | 1 | 0.027 |
+| FLOKI | VINDE | vinde (levier 1.5×) | 0 | 2 | 1 | 0.027 |
+| TRUMP | VINDE | vinde | 0 | 1 | 0 | 0.005 |
+| PENGU | VINDE | vinde (levier 1.5×) | 0 | 1 | 0 | 0.005 |
+| ENA | VINDE | vinde | 0 | 1 | 0 | 0.005 |
+| WLD | VINDE | vinde | 0 | 1 | 0 | 0.002 |
+| JUP | VINDE | vinde | 0 | 1 | 0 | 0.005 |
+| LDO | VINDE | vinde | 0 | 1 | 0 | 0.005 |
+| CRV | VINDE | vinde | 0 | 1 | 0 | 0.007 |
+| TIA | VINDE | vinde | 0 | 1 | 0 | 0.003 |
+| RHEINMETALL | VINDE | vinde | 0 | 1 | 0 | 0.006 |
+| HENSOLDT | VINDE | vinde | 0 | 1 | 0 | 0.004 |
+| RENK | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| BAE | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| THALES | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| LEONARDO | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| SAAB | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| KONGSBERG | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| LOCKHEED | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| NORTHROP | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| RTX | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| GENERAL_DYNAMICS | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| L3HARRIS | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| HUNTINGTON | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| AAPL | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| MSFT | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| NVDA | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| GOOGL | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| AMZN | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| WMT | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| KO | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| PG | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| JNJ | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| UNH | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| XOM | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| CVX | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| JPM | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| GS | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| CAT | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| BA | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
 
-Cost total: **2.324 $**. Motivele fiecărui agent sunt în raportul complet.
+Cost total: **1.998 $**. Motivele fiecărui agent sunt în raportul complet.
