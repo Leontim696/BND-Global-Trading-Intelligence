@@ -232,7 +232,11 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
                   "risk_action": risk_actions.from_review(outcome["review"]).value}
                  if staged else {})
         if roles is not None:
-            extra.update(signal=outcome["signal"], news=outcome["news"], leverage=outcome["leverage"])
+            extra.update(signal=outcome["signal"], news=outcome["news"], leverage=outcome["leverage"],
+                         # Motivele scurte, pentru jurnalul tranzacțiilor (jurnal_zilnic): de ce a intrat / a blocat.
+                         reasons={a: (o.reasoning or "")[:300] for a, o in council.current_opinions().items()},
+                         headlines=[i["title"] for i in (((news or {}).get("markets") or {}).get(market)
+                                                         or {}).get("items", [])[:3]])
         registry.record(decision_id, now, market, candles[-1].close, council, majority,
                         horizon_days, meta={"bot_signal": rule,
                                             "lean": lean,
