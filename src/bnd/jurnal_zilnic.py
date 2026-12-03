@@ -24,6 +24,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from . import council_roles
 from .market_data import MarketDataError, load_csv
 
 STAKE = 100.0
@@ -56,6 +57,8 @@ def load_decisions(registry, start: date, end: date) -> dict:
     out = {}
     for did, symbol, price, meta in rows:
         meta = json.loads(meta or "{}")
+        if not council_roles.decided(meta):     # DeepSeek n-a răspuns (plafon atins): nu e o tranzacție
+            continue
         vote, confidence = votes.get(did, (None, None))
         if meta.get("signal") is not None:
             signal, source = float(meta["signal"]), "decizia finală (DeepSeek + roluri)"

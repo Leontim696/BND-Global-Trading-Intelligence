@@ -313,3 +313,39 @@ def test_daily_run_rotates_and_reports_roles(tmp_path):
                             news={"markets": {}}, roles=CONFIG, events=[], roles_state=str(state))
     assert report["rotation"]["assignment"] == CONFIG["atribuire"] and state.exists()
     assert "Roluri azi:" in cd.render(report) and "Roluri azi:" in cd.render_short(report)
+
+
+def test_a_market_where_deepseek_did_not_answer_is_not_a_decision(tmp_path):
+    # 3.12.2026: plafonul s-a terminat după 47 de piețe; la 28 s-a înregistrat „HOLD” fără vot de la DeepSeek.
+    class Down(Fixed):
+        def analyze(self, request):
+            raise RuntimeError("buget")
+    write_markets(tmp_path, ["SP500"], days=300)
+    data = {"SP500": load_csv(tmp_path / "SP500.csv")}
+    now = data["SP500"][-1].open_time + timedelta(days=1)
+    g = AIGateway(GatewayMode.MOCK)
+    for agent in AGENTS:
+        g.register(agent, (Down if agent == "deepseek" else Fixed)(agent, Vote.SELL, 0.9, []))
+    registry = DecisionRegistry(tmp_path / "r.sqlite")
+    report = cd.run_markets(data, ["SP500"], g, registry, now, Decimal("0.6"), news={"markets": {}},
+                            roles=CONFIG, events=[], sleep=lambda _: None)
+    m = report["markets"][0]
+    assert m["status"] == "fara_decizie" and "DeepSeek" in m["error"]
+    assert registry.meta(f"{now.date()}:SP500") is None
+    assert "fără decizie" in cd.render(report) and "fără decizie" in cd.render_short(report)
+    # Rândurile vechi (fără vot de la DeepSeek) sunt ignorate de semnale și de jurnal, fără să rescriem registrul.
+    assert not cr.decided({"council_mode": "roluri", "trace": {"agents": {"deepseek": {"status": "skipped_budget"}}}})
+    assert cr.decided({"council_mode": "roluri", "trace": {"agents": {"deepseek": {"status": "ok"}}}})
+    assert cr.decided({"net": 2})
+    import sqlite3
+    db = sqlite3.connect(registry.path)
+    db.execute("INSERT INTO decisions (id, time, symbol, price, horizon_days, vote, rule, uncertain, meta) VALUES "
+               "(?, ?, 'SP500', 1, 5, 'HOLD', 'majority', 0, ?)",
+               (f"{now.date()}:SP500", now.isoformat(), json.dumps({"council_mode": "roluri", "signal": 0.0,
+                "trace": {"agents": {"deepseek": {"status": "skipped_budget"}}}})))
+    db.commit()
+    db.close()
+    out = build_signals(registry, ["SP500"], str(now.date()))
+    assert out["signals"] == {} and out["missing"] == ["SP500"]
+    from src.bnd import jurnal_zilnic
+    assert jurnal_zilnic.load_decisions(registry.path, now.date(), now.date()) == {}

@@ -197,6 +197,11 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
                                         round_budget, ((news or {}).get("markets") or {}).get(market),
                                         roles, events, now, rule_signal=rule, assignment=assignment,
                                         decider_context=(context + "\n\n" + leverage_note) if leverage_note else None)
+            status = outcome["agents"].get(council_roles.DECIDER, {}).get("status")
+            if status != "ok":                  # fără vot de la DeepSeek nu e o decizie: nu se înregistrează
+                results.append({"market": market, "status": "fara_decizie", "cost_usd": outcome["spent_usd"],
+                                "error": f"DeepSeek nu a răspuns ({status})"})
+                continue
             council = outcome["council"]
             majority = weighted = outcome["decision"]
         elif cascade:
@@ -296,6 +301,9 @@ def render(report: dict) -> str:
         if m["status"] == "date_insuficiente":
             lines.append(f"- {m['market']}: sărită, date insuficiente ({m['error']}).")
             continue
+        if m["status"] == "fara_decizie":
+            lines.append(f"- {m['market']}: **fără decizie** ({m['error']}); poziția rămâne cum e.")
+            continue
         verdict = LABEL[Vote(m["decision"])]
         note = "" if m["status"] == "ok" else " (rundă incompletă: cineva nu a răspuns)"
         if m.get("news"):
@@ -371,6 +379,9 @@ def render_short(report: dict) -> str:
             continue
         if m["status"] == "date_insuficiente":
             lines.append(f"| {m['market']} | sărită (date insuficiente) | | | | | |")
+            continue
+        if m["status"] == "fara_decizie":
+            lines.append(f"| {m['market']} | fără decizie ({m['error']}) | | | | | {Decimal(m['cost_usd']):.3f} |")
             continue
         votes = [a["vote"] for a in m["agents"].values() if a["vote"]]
         tilt = {1: "cumpără", -1: "vinde", 0: "–"}[m["lean"]] + (
@@ -468,7 +479,8 @@ def main(argv=None) -> int:
     if args.audit_log:
         audit_log.append(args.audit_log, "council_run", {
             "mode": args.mode, "council": args.council, "markets": markets,
-            "decided": sum(m["status"] not in ("deja_facut", "date_insuficiente") for m in report["markets"]),
+            "decided": sum(m["status"] not in ("deja_facut", "date_insuficiente", "fara_decizie")
+                          for m in report["markets"]),
             "incomplete": sum(m["status"] == "incomplet" for m in report["markets"]),
             "cost_usd": str(sum(Decimal(m.get("cost_usd") or "0") for m in report["markets"])),
             "settled": report["settled_today"]}, now)
