@@ -1,12 +1,20 @@
 {
   "outcome": "partial",
-  "tokens_checked": 100,
-  "wallets_with_hits": 83,
-  "candidates": 83,
+  "tokens_checked": 95,
+  "wallets_with_hits": 54,
+  "candidates": 54,
   "validated": 0,
-  "insufficient": 0,
-  "rate_limited": 2,
+  "insufficient": 2,
+  "rate_limited": 3,
   "aborted": false,
-  "errors": [],
+  "errors": [
+    "/tokens/volume: HTTP 0",
+    "first-buyers: HTTP 0",
+    "first-buyers: HTTP 0",
+    "first-buyers: HTTP 0",
+    "first-buyers: HTTP 0",
+    "first-buyers: HTTP 0",
+    "pnl 5EtEFn…: HTTP 429"
+  ],
   "added": 30
 }
