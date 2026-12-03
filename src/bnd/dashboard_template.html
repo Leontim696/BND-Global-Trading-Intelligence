@@ -595,8 +595,9 @@ const I = {
   risc:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.01"/>',
   comparatie:'<path d="M4 18l5-6 4 3 7-9"/><path d="M4 12l5 2 4-5 7 3" stroke-dasharray="2 2"/>',
   formatii:'<circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="16" r="2.5"/><path d="M9 9.5l2 4.5M15 9.5l-2 4.5M9.5 8h5"/>',
-  arhiva:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/>'};
-const TABS = [["rezumat","Rezumat"],["comparatie","Reguli vs AI"],["formatii","Formații AI"],["grafice","Grafice"],["harta","Hartă"],["consiliu","Consiliul"],["risc","Risc"],["unic","Cont"],["top50","Top 50"],["arhiva","Arhivă"]];
+  arhiva:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/>',
+  jurnal:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/>'};
+const TABS = [["rezumat","Rezumat"],["comparatie","Reguli vs AI"],["formatii","Formații AI"],["grafice","Grafice"],["harta","Hartă"],["consiliu","Consiliul"],["jurnal","Jurnal"],["risc","Risc"],["unic","Cont"],["top50","Top 50"],["arhiva","Arhivă"]];
 tabs.innerHTML = TABS.map(([id,t], n) => `<button role="tab" data-id="${id}" id="tab-${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[id]}</svg>${t}<kbd>${n + 1}</kbd></button>`).join("");
 tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { location.hash = b.dataset.id; window.scrollTo({top:0}); } });
 
@@ -1340,7 +1341,7 @@ function testCard() {
     <div><div class="label">Testul de ${total} zile</div><div style="font:500 20px var(--font-display);margin-top:6px">${finished ? "Încheiat" : "Ziua " + done + " din " + total}</div>
     <div class="sub">${finished ? "Raportul final: " + f(t.report) : "mai sunt " + left + (left === 1 ? " zi" : " zile") + " până pe " + f(t.end) + ", raportul pe " + f(t.report)}</div></div></div>
     <div class="tl" style="--n:${total + 1}" aria-hidden="true">${ticks}</div><div class="miles">${miles}</div>
-    <p class="sub">Regulile și limitele de risc nu se schimbă pe durata testului.</p></div>`;
+    <p class="sub">Regulile și limitele de risc nu se schimbă pe durata testului.</p>${rolesBlock()}</div>`;
 }
 
 function systemPanel() {
@@ -1463,6 +1464,74 @@ function council(c) {
     <div class="sub">${c.decisions} decizii în registru, ${c.settled} încheiate (se închid după 5 zile). „Vinde" înseamnă poziție short în conturile AI: câștigi dacă prețul scade.</div></div>
     ${c.costs ? `<div class="panel"><div class="label">Costuri</div><div class="stats" style="margin-bottom:0"><div><span class="label">Cheltuit (registru)</span><b>${money2(c.costs.spent)} $</b></div><div><span class="label">Rămas din cheie</span><b>${money2(c.costs.remaining)} $</b><span class="sub">${c.costs.source === "openrouter" ? "OpenRouter, " + when(c.costs.balance_time) : "estimare"}</span></div></div></div>` : ""}</div>
     ${xray(c)}${pulsePanel(c)}<h2>Harta categoriilor</h2><div class="panel">${treemap(sentimentRows())}<p class="sub">Suprafața = câte piețe are categoria; culoarea = cât de optimist (verde) sau prudent (roșu) e consiliul. Atinge o categorie ca să filtrezi.</p></div><h2>Piețele</h2>${vseg}${seg}${body}${convictionPanel(c.markets)}${agreement(c.markets)}${agentsPanel(c)}${comparison(c)}`;
+}
+
+// Jurnalul zilnic al lui DeepSeek (jurnal_zilnic, cerut pe 3.12.2026): câștigul pe fiecare zi și fiecare tranzacție.
+let JF = "toate";
+const usd = v => (v > 0 ? "+" : v < 0 ? "−" : "") + money2(Math.abs(v)) + " $";
+const gl = v => v > 0 ? "gain" : v < 0 ? "loss" : "";
+const fday = iso => iso ? iso.slice(8,10) + "." + iso.slice(5,7) : "–";
+function journalChart(days) {
+  if (days.length < 2) return "";
+  const W = 640, H = 180, pad = 8, n = days.length, bw = (W - 2 * pad) / n;
+  const mx = Math.max(1, ...days.map(d => Math.abs(d.pnl))), cmx = Math.max(1, ...days.map(d => Math.abs(d.cum)));
+  const mid = H / 2, y = v => mid - (v / mx) * (H / 2 - pad), yc = v => mid - (v / cmx) * (H / 2 - pad);
+  const bars = days.map((d, i) => { const top = Math.min(y(d.pnl), mid), h = Math.max(1, Math.abs(y(d.pnl) - mid));
+    return `<rect x="${(pad + i * bw + bw * .15).toFixed(1)}" y="${top.toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--${d.pnl < 0 ? "loss" : "gain"})" opacity=".85"><title>${esc(fday(d.day))}: ${usd(d.pnl)} (cumulat ${usd(d.cum)})</title></rect>`; }).join("");
+  const line = days.map((d, i) => `${i ? "L" : "M"}${(pad + i * bw + bw / 2).toFixed(1)} ${yc(d.cum).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Câștigul lui DeepSeek pe zile"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="var(--line-2)"/>${bars}<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
+    <p class="sub">Barele: câștigul sau pierderea din fiecare zi. Linia: totalul cumulat. Atinge o bară pentru valoare.</p>`;
+}
+function tradeRow(t) {
+  const lev = Math.abs(t.signal) > 1 ? ` ×${nf(0,1).format(Math.abs(t.signal))}` : "";
+  const when = t.open ? `deschisă pe ${esc(fday(t.opened))} · ține încă` : `${esc(fday(t.opened))} → ${esc(fday(t.closed))} · ${t.days} ${t.days === 1 ? "zi" : "zile"}`;
+  const why = [t.reason && "Motiv: " + t.reason, t.news && "Știri: " + t.news, t.reduced && "redusă de " + t.reduced].filter(Boolean).join(" · ");
+  return `<button class="row" type="button" data-m="${esc(t.market)}"><div><span class="name">${esc(label(t.market))}</span>
+    <span class="pill${t.side < 0 ? " short" : ""}">${t.side > 0 ? "long" : "short"}${lev}</span>
+    <div class="meta">${when} · miză ${money2(t.stake)} $ · intrare ${esc(String(+t.entry.toPrecision(5)))}${t.exit && !t.open ? " → ieșire " + esc(String(+t.exit.toPrecision(5))) : ""}${t.conf != null ? " · încredere " + nf(2,2).format(t.conf) : ""}</div>
+    ${why ? `<div class="meta">${esc(why)}</div>` : ""}</div>
+    <div class="num ${gl(t.pnl)}">${usd(t.pnl)}<div class="meta">${pct1(t.pct)}</div></div></button>`;
+}
+function openJournalDay(day) {
+  const j = DATA.journal, d = j.days.find(x => x.day === day); if (!d) return;
+  const opened = j.trades.filter(t => t.opened === day), closed = j.trades.filter(t => t.closed === day);
+  openSheet(`<div class="label">Jurnalul DeepSeek · ${esc(fday(day))}</div><div class="hero-value ${gl(d.pnl)}" id="sheet-title" style="font-size:30px">${usd(d.pnl)}</div>
+    <div class="sub">Cumulat ${usd(d.cum)} · ${d.open} poziții ținute la final de zi · expunere ${money2(d.gross)} $</div>
+    <h2>Deschise (${opened.length})</h2>${opened.map(tradeRow).join("") || `<p class="empty">Nicio tranzacție nouă.</p>`}
+    <h2>Închise (${closed.length})</h2>${closed.map(tradeRow).join("") || `<p class="empty">Nicio tranzacție închisă.</p>`}`);
+}
+function journalView() {
+  const j = DATA.journal || {};
+  if (!j.exists) return `<div class="panel"><div class="label">Jurnalul DeepSeek</div><p class="empty">${esc(j.error || "Jurnalul apare după prima zi a testului: pe 4.12, după rularea contului de la 23:25 (ora Germaniei).")}</p></div>`;
+  const last = j.days[j.days.length - 1];
+  const filters = [["toate","Toate"],["deschise","Deschise"],["inchise","Închise"],["castig","Pe plus"],["pierdere","Pe minus"]];
+  const pick = {toate: () => true, deschise: t => t.open, inchise: t => !t.open, castig: t => t.pnl > 0, pierdere: t => t.pnl < 0}[JF] || (() => true);
+  const shown = j.trades.filter(pick).filter(t => !QUERY || (t.market + " " + label(t.market)).toLowerCase().includes(QUERY.toLowerCase()));
+  const seg = `<div class="seg" role="group" aria-label="Filtrează tranzacțiile">${filters.map(([k, t]) => `<button type="button" data-jf="${k}" aria-pressed="${JF === k}">${t}</button>`).join("")}</div>`;
+  const opens = d => j.trades.filter(t => t.opened === d.day).length, closes = d => j.trades.filter(t => t.closed === d.day).length;
+  const rows = j.days.slice().reverse().map(d => `<tr data-jday="${esc(d.day)}" style="cursor:pointer"><td>${esc(fday(d.day))}</td><td class="${gl(d.pnl)}">${usd(d.pnl)}</td><td class="${gl(d.cum)}">${usd(d.cum)}</td><td>${d.open}</td><td>${opens(d)}</td><td>${closes(d)}</td></tr>`).join("");
+  return `<div class="grid"><div class="panel hot"><div class="label">DeepSeek · total în test</div><div class="hero-value ${gl(j.total)}">${usd(j.total)}</div>
+      <div class="sub">${j.wins} zile pe plus, ${j.losses} pe minus · ${j.closed} tranzacții închise (${j.closed_wins} câștigătoare) · ${j.open_now} deschise acum</div></div>
+    <div class="panel"><div class="label">Ultima zi · ${esc(fday(last.day))}</div><div class="hero-value ${gl(last.pnl)}">${usd(last.pnl)}</div>
+      <div class="sub">${last.open} poziții, expunere ${money2(last.gross)} $ · miză ${money2(j.stake)} $ pe tranzacție × semnal (levier 2× = dublu)</div></div></div>
+    <h2>Zi cu zi</h2><div class="panel">${journalChart(j.days)}
+      <div class="scroll"><table style="white-space:nowrap"><tr><th>Zi</th><th>Azi</th><th>Cumulat</th><th>Poziții</th><th>Deschise</th><th>Închise</th></tr>${rows}</table></div>
+      <p class="sub">Atinge o zi ca să vezi tranzacțiile ei. Bani virtuali; doar decizia lui DeepSeek (după roluri și levier), pe închiderile zilnice, fără comisioane. Contul real e în fila „Cont".</p></div>
+    <h2>Tranzacțiile (${j.trades_total})</h2>${seg}<div class="panel">${shown.map(tradeRow).join("") || `<p class="empty">Nicio tranzacție la acest filtru.</p>`}</div>`;
+}
+
+function rolesBlock() {
+  const r = DATA.roles; if (!r) return "";
+  if (r.error) return `<p class="sub loss">Configurația rolurilor nu se poate citi: ${esc(r.error)}. Apelurile plătite sunt oprite.</p>`;
+  const lv = r.leverage, rot = r.rotation;
+  const chips = Object.entries(r.assignment).map(([a, role]) => `<span class="tag">${esc(a)} · ${esc(role)}${r.since[a] ? " din " + fday(r.since[a]) : ""}</span>`).join("");
+  const hist = (r.history || []).map(h => `<div class="sub">${esc(fday(h.zi))}: ${esc(h.schimbari.join("; "))}</div>`).join("");
+  const retired = Object.entries(r.retired || {}).map(([m, why]) => `<div class="sub">${esc(m)}: ${esc(why)}</div>`).join("");
+  return `<div class="label" style="margin-top:14px">Rolurile AI${r.stopped ? ` <span class="loss">· test oprit</span>` : ""}</div>
+    <div class="pillrow"><span class="tag gain">${esc(r.decider)} · decide${lv.activ ? ` · levier 1,5× de la ${nf(2,2).format(lv.incredere_1_5x)}, 2× de la ${nf(2,2).format(lv.incredere_2x)}` : ""}</span>${chips}</div>
+    <p class="sub">${lv.activ && lv.cere_regula_de_acord ? "Levierul se aplică doar dacă regula contului e de acord și nimeni nu blochează. " : ""}${rot.activ ? `Rotația e activă: un AI care pierde bani în rolul lui (după ${rot.min_evenimente} intervenții și minimum ${rot.pauza_zile} zile) își schimbă rolul.` : "Rotația e oprită."}</p>
+    ${hist ? `<div class="label" style="margin-top:8px">Schimbări de rol</div>${hist}` : ""}
+    ${retired ? `<div class="label" style="margin-top:8px">Piețe scoase</div>${retired}` : ""}`;
 }
 
 function signalsBar() {
@@ -1916,7 +1985,7 @@ function controls(key) {
 function render() {
   const key = currentKey();
   signalsBar();
-  view.innerHTML = key === "rezumat" ? summary() : key === "comparatie" ? compareView() : key === "formatii" ? formationsView() : key === "arhiva" ? archive() : key === "consiliu" ? council(DATA.council) : key === "top50" ? top50()
+  view.innerHTML = key === "rezumat" ? summary() : key === "comparatie" ? compareView() : key === "formatii" ? formationsView() : key === "arhiva" ? archive() : key === "consiliu" ? council(DATA.council) : key === "jurnal" ? journalView() : key === "top50" ? top50()
     : key === "grafice" ? tvView() : key === "harta" ? hmView() : key === "risc" ? riskView()
     : account(DATA.accounts.find(a => a.key === names[key]));
   if (key === "grafice") requestAnimationFrame(drawAll);
@@ -1946,6 +2015,8 @@ document.addEventListener("click", e => {
   if (t.closest("[data-copy]")) { copyText(summaryText()); return; }
   const go = t.closest("[data-go]"); if (go) { location.hash = go.dataset.go; window.scrollTo({top:0}); return; }
   const cons = t.closest("[data-cons]"); if (cons) { CONS = cons.dataset.cons; render(); return; }
+  const jd = t.closest("[data-jday]"); if (jd) { openJournalDay(jd.dataset.jday); return; }
+  const jf = t.closest("[data-jf]"); if (jf) { JF = jf.dataset.jf; render(); return; }
   const cv = t.closest("[data-cview]"); if (cv) { CVIEW = cv.dataset.cview; store("bnd-vedere", CVIEW); render(); return; }
   const tf = t.closest("[data-tf]"); if (tf) { TV.tf = tf.dataset.tf; render(); return; }
   const rg = t.closest("[data-rng]"); if (rg) { TV.range = +rg.dataset.rng; render(); return; }

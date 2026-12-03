@@ -381,7 +381,8 @@ def alerts_from(accounts: list, runs: list | None, now: datetime) -> list:
 def collect(paper=None, crypto=None, ai=None, council=None, now: datetime | None = None,
             quotes: dict | None = None, runs: list | None = None, top50=None,
             balance: dict | None = None, rls=None, unic=None, exposure: dict | None = None,
-            charts=None, reasons=None, control=None, formations_dir=None, intraday_dir=None) -> dict:
+            charts=None, reasons=None, control=None, formations_dir=None, intraday_dir=None,
+            journal_dir=None, roles_config=None, roles_state=None) -> dict:
     now = now or datetime.now(timezone.utc)
     folders = {"paper": paper, "crypto": crypto, "ai": ai, "rls": rls, "unic": unic, "control": control}
     prices = (quotes or {}).get("quotes", {})
@@ -418,6 +419,7 @@ def collect(paper=None, crypto=None, ai=None, council=None, now: datetime | None
             "top50": crypto50.summary(top50) if top50 and Path(top50).exists() else [],
             "quotes_time": quotes_time, "system": system_status(runs),
             "schedule": SCHEDULE, "test": test_info(now),
+            "journal": read_journal(journal_dir), "roles": read_roles(roles_config, roles_state),
             "accounts": accounts, "council": council, "alerts": alerts,
             "independenta_ai": _read_json(Path(formations_dir) / "ortogonalitate.json") if formations_dir else None,
             "formations": read_formations(formations_dir, prices,
@@ -446,6 +448,60 @@ def test_info(now: datetime | None = None) -> dict:
     return {"name": test.name, "start": test.start.isoformat(), "end": test.end.isoformat(),
             "report": test.report_day().isoformat(), "milestones": milestones, "council": test.council,
             "days": test.days}
+
+
+def read_journal(folder, limit_trades: int = 400) -> dict:
+    """Jurnalul zilnic al lui DeepSeek (``jurnal_zilnic``, ramura cont-unic): câștigul pe zi și tranzacțiile."""
+    import csv
+    base = Path(folder) if folder else None
+    if not base or not (base / "zile.csv").exists():
+        return {"exists": False}
+    try:
+        with open(base / "zile.csv", encoding="utf-8") as f:
+            days = [{"day": r["zi"], "pnl": float(r["deepseek_pnl_usd"]), "cum": float(r["deepseek_cumulat_usd"]),
+                     "open": int(r["pozitii"]), "gross": float(r["expunere_usd"])} for r in csv.DictReader(f)]
+        trades = []
+        if (base / "tranzactii.csv").exists():
+            with open(base / "tranzactii.csv", encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    trades.append({"market": r["piata"], "opened": r["deschisa"], "closed": r["inchisa"] or None,
+                                   "open": r["stare"] != "închisă", "side": 1 if float(r["semnal"]) > 0 else -1,
+                                   "signal": float(r["semnal"]), "stake": float(r["miza_usd"]),
+                                   "entry": float(r["pret_intrare"]), "exit": float(r["pret_iesire"] or 0) or None,
+                                   "days": int(r["zile"]) if r["zile"] else None, "pnl": float(r["rezultat_usd"]),
+                                   "pct": float(r["rezultat_pct"]),
+                                   "conf": float(r["incredere"]) if r["incredere"] else None,
+                                   "reduced": r["redusa_de"], "reason": r["motiv"][:220], "news": r["stiri"][:160]})
+    except (OSError, KeyError, ValueError) as exc:
+        return {"exists": False, "error": f"jurnalul nu se poate citi: {exc}"}
+    trades.sort(key=lambda t: (t["closed"] or "9999", t["opened"]), reverse=True)
+    closed = [t for t in trades if not t["open"]]
+    return {"exists": bool(days), "days": days, "trades": trades[:limit_trades], "trades_total": len(trades),
+            "total": days[-1]["cum"] if days else 0.0, "wins": sum(d["pnl"] > 0 for d in days),
+            "losses": sum(d["pnl"] < 0 for d in days), "closed": len(closed),
+            "closed_wins": sum(t["pnl"] > 0 for t in closed), "open_now": len(trades) - len(closed),
+            "stake": max((t["stake"] / abs(t["signal"]) for t in trades if t["signal"]), default=100.0)}
+
+
+def read_roles(config_path=None, state_path=None) -> dict:
+    """Rolurile AI (config/roluri_ai.json + starea rotației), levierul și piețele retrase, pentru panoul testului."""
+    from . import council_roles
+    from .universe import RETIRED
+    out = {"retired": dict(RETIRED)}
+    try:
+        config = council_roles.load_config(config_path)
+    except council_roles.ConfigError as exc:
+        return {**out, "error": str(exc), "stopped": True}
+    state = _read_json(state_path) if state_path and Path(state_path).exists() else None
+    assignment = (state or {}).get("atribuire") or config["atribuire"]
+    if (state or {}).get("baza") not in (None, config["atribuire"]):
+        assignment = config["atribuire"]            # proprietarul a schimbat atribuirea: are prioritate
+    history = [h for h in (state or {}).get("istoric", []) if h.get("schimbari")][-5:]
+    return {**out, "stopped": config["oprit"], "decider": council_roles.DECIDER,
+            "assignment": {a: council_roles.LABELS[r] for a, r in assignment.items() if a not in config["inactivi"]},
+            "since": (state or {}).get("din", {}), "inactive": config["inactivi"], "history": history,
+            "rules": {council_roles.LABELS[r]: v for r, v in config["roluri"].items()},
+            "rotation": config["rotatie"], "leverage": config["levier"]}
 
 
 def system_status(runs: list | None) -> list:
@@ -531,6 +587,9 @@ def main(argv=None) -> int:
     parser.add_argument("--top50", help="folderul cu CSV-urile top 50 cripto (arhiva)")
     parser.add_argument("--charts", nargs="*", default=[], help="foldere cu CSV-uri zilnice pentru grafice (zilnic/, crypto50/)")
     parser.add_argument("--reasons", help="folderul consiliu/ cu raportul zilei (motivele agenților)")
+    parser.add_argument("--journal", help="folderul jurnal/ de pe cont-unic (jurnal_zilnic: zile.csv, tranzactii.csv)")
+    parser.add_argument("--roles-config", help="config/roluri_ai.json (implicit cel din depozit)")
+    parser.add_argument("--roles-state", help="roluri-stare.json de pe consiliu-umbra (rotația rolurilor)")
     parser.add_argument("--template", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--status-json", help="scrie și un JSON mic pentru senzori (Home Assistant)")
@@ -543,7 +602,8 @@ def main(argv=None) -> int:
         data = collect(args.paper, args.crypto, args.ai, args.council, quotes=quotes, runs=runs,
                        top50=args.top50, balance=balance, rls=args.rls, unic=args.unic, exposure=exposure,
                        charts=args.charts, reasons=args.reasons, control=args.control,
-                       formations_dir=args.formations, intraday_dir=args.intraday)
+                       formations_dir=args.formations, intraday_dir=args.intraday, journal_dir=args.journal,
+                       roles_config=args.roles_config, roles_state=args.roles_state)
         html = render(data, Path(args.template).read_text(encoding="utf-8"))
     except (OSError, ValueError, TypeError) as exc:
         print("Error:", exc, file=sys.stderr)
