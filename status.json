@@ -1,13 +1,16 @@
 {
-  "generated": "2026-12-03T19:54+00:00",
+  "generated": "2026-12-03T22:05+00:00",
   "ok": false,
   "alerts": [
-    "Cont unic: ultima rulare e mai veche de 36 de ore"
+    "Agentul deepseek a eșuat la 22 piețe în ultima rundă",
+    "Agentul grok a eșuat la 50 piețe în ultima rundă",
+    "Agentul claude a eșuat la 31 piețe în ultima rundă",
+    "Agentul gpt a eșuat la 33 piețe în ultima rundă",
+    "Agentul gemini a eșuat la 30 piețe în ultima rundă"
   ],
   "events": [
-    "Cont unic: s-au executat primele ordine (87 poziții deschise)",
-    "Consiliul AI 2026-11-30: 87 piețe votate, cost 2.32 $",
-    "Testul de 30 de zile s-a încheiat: raportul final urmează (1.12)"
+    "Cont unic: s-au executat primele ordine (78 poziții deschise)",
+    "Consiliul AI 2026-12-03: 87 piețe votate, cost 2.00 $"
   ],
   "accounts": {
     "paper": {
@@ -51,16 +54,16 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12123.64,
+      "equity": 12094.88,
       "currency": "USD",
-      "return_pct": 8.411,
-      "drawdown_pct": 0.972,
-      "positions": 87,
-      "orders": 24,
+      "return_pct": 8.154,
+      "drawdown_pct": 1.207,
+      "positions": 78,
+      "orders": 26,
       "kill_switch": false,
       "reconciled": true
     }
   },
-  "ai_balance_usd": 20.3861,
-  "ai_spent_today_usd": 0.0
+  "ai_balance_usd": 18.3733,
+  "ai_spent_today_usd": 1.99828443398
 }
