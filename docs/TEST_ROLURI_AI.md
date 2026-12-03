@@ -86,6 +86,25 @@ ora colectării; fără duplicate; doar ultimele 48 de ore; cel mult 8 pe piaț�
 „indisponibil”, nu ca „nimic nou”. Titlurile sunt date, nu instrucțiuni. Fișierul zilei se păstrează pe ramura
 consiliului (`consiliu/<zi>-stiri.json`). Unele monede au alt simbol la Yahoo (de ex. SUI, POL) și apar fără știri.
 
+## Jurnalul zilnic (`src/bnd/jurnal_zilnic.py`, cerut pe 3.12.2026)
+
+La testul din noiembrie s-a văzut doar totalul. Acum, în fiecare seară după contul unic (22:25 UTC), pe ramura
+`cont-unic`, în `jurnal/`:
+
+- `JURNAL.md`: tabelul pe zile (cât a câștigat sau pierdut DeepSeek **în ziua respectivă** și cumulat, pozițiile,
+  tranzacțiile deschise și închise, blocările, levierul, valoarea contului unic și schimbarea ei) și, pentru fiecare
+  zi, ce s-a întâmplat: voturile, rolurile, blocările și reducerile, știrile, cele mai mari câștiguri și pierderi,
+  fiecare tranzacție deschisă (piață, direcție, miză, preț, încredere, motivul lui DeepSeek, titlurile de știri) și
+  închisă (preț de ieșire, zile, rezultat), plus execuțiile din contul unic;
+- `zile/AAAA-LL-ZZ.md`: aceeași secțiune pentru o singură zi;
+- `zile.csv` și `tranzactii.csv`: aceleași date, pentru Excel.
+
+**Portofoliul lui DeepSeek** e o măsurătoare separată de cont: 100 $ virtuali × semnal pe fiecare piață (levierul 2×
+= 200 $), poziția ținută până la următorul vot cu alt semnal, pe închiderile zilnice ajustate la divizări, fără
+comisioane. Contul unic (jumătate regulă, jumătate DeepSeek, cu comisioane) apare alături. Pe testul din noiembrie
+(votul lui DeepSeek din consiliul de 5), aceeași metodă dă +1 020 $ pe ~65 de poziții de 100 $ (16 zile pe plus,
+14 pe minus).
+
 ## Rest
 
 - **Conturile:** contul unic (regulă + DeepSeek, cu blocările din știri) și contul de control (doar regula). Cele

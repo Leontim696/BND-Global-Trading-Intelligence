@@ -128,6 +128,13 @@ jobs:
             --signals state/semnale.json --audit-log state/audit.jsonl \
             --report state/REPORT.md --json state/last_run.json "${args[@]}" > /dev/null
           cat state/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      # Jurnalul zilnic (cerut pe 3.12.2026): câștigul lui DeepSeek pe fiecare zi și fiecare tranzacție. Doar citește.
+      - name: Daily journal (read-only)
+        if: steps.restore.outputs.account != 'none'
+        run: |
+          python -m src.bnd.jurnal_zilnic --registry state/registry.sqlite --data-dir data \
+            --account state/paper.sqlite --out-dir state/jurnal || echo "::warning::jurnalul zilnic a eșuat"
+          if [ -f state/jurnal/JURNAL.md ]; then head -c 60000 state/jurnal/JURNAL.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Correlated exposure report (read-only)
         if: steps.restore.outputs.account != 'none'
         run: python -m src.bnd.exposure --state state/paper.sqlite --data-dir data --out state/expuneri.json || echo "::warning::raportul de expuneri a eșuat"
@@ -206,6 +213,7 @@ jobs:
             mkdir -p runs
             if [ -f ../state/REPORT.md ]; then cp ../state/REPORT.md README.md; fi
             if [ -f ../state/expuneri.json ]; then cp ../state/expuneri.json expuneri.json; fi
+            if [ -d ../state/jurnal ]; then rm -rf jurnal && cp -r ../state/jurnal jurnal; fi
             if [ -f ../state/semnale.json ]; then cp ../state/semnale.json "runs/${day}-semnale.json"; fi
             if [ -f ../state/last_run.json ]; then cp ../state/last_run.json "runs/$day.json"; fi
             git add -A
