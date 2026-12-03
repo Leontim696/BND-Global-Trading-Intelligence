@@ -35,7 +35,7 @@ def signal_from_meta(meta: dict) -> float:
 
 
 def build_signals(registry: DecisionRegistry, coins, day: str) -> dict:
-    signals, missing = {}, []
+    signals, missing, actions = {}, [], {}
     for coin in coins:
         meta = registry.meta(f"{day}:{coin}")
         if meta is None:
@@ -44,7 +44,12 @@ def build_signals(registry: DecisionRegistry, coins, day: str) -> dict:
             if "net" not in meta and "lean" not in meta:   # decizii făcute înainte de aceste câmpuri
                 meta = {**meta, "net": registry.net_votes(f"{day}:{coin}")}
             signals[coin] = signal_from_meta(meta)
-    return {"date": day, "signals": signals, "missing": missing}
+            if meta.get("risk_action", "ALLOW") != "ALLOW":
+                actions[coin] = meta["risk_action"]          # restricție de risc pe toată poziția contului
+    result = {"date": day, "signals": signals, "missing": missing}
+    if actions:
+        result["actions"] = actions
+    return result
 
 
 def main(argv=None) -> int:

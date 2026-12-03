@@ -31,6 +31,7 @@ from math import log
 from pathlib import Path
 
 from . import audit_log, recycling
+from . import risk_actions as _risk
 from .backtest_cli import _factory, _pairs, _split_list
 from .cross_sectional import cross_momentum_factory
 from .market_data import MarketDataError, load_csv
@@ -303,8 +304,12 @@ def rebalance(engine: PaperEngine, data: dict, weights: dict, config: RunnerConf
 
 def run_daily(engine: PaperEngine, data: dict, markets, factory, config: RunnerConfig,
               strategy: str, now: datetime | None = None,
-              given_signals: dict | None = None, blend: bool = False) -> dict:
-    """One daily step; the result is also written to the engine's journal."""
+              given_signals: dict | None = None, blend: bool = False,
+              risk_actions: dict | None = None) -> dict:
+    """One daily step; the result is also written to the engine's journal.
+
+    ``risk_actions``: restricții explicite pe piață (``risk_actions.RiskAction``), aplicate după limite,
+    față de poziția existentă, simetric pe long și short."""
     now = now or datetime.now(timezone.utc)
     for market in markets:
         engine.register_instrument(instrument_for(market, config.cost_mult))
@@ -361,6 +366,14 @@ def run_daily(engine: PaperEngine, data: dict, markets, factory, config: RunnerC
                 weights, signals, data, exits, rules, config.portfolio.max_weight,
                 config.portfolio.max_leverage, blocked)
         weights = fit_limits(engine, weights, config.margin)
+        if risk_actions:
+            equity = engine.equity()
+            held = {p["symbol"]: p["quantity"] for p in engine.positions()}
+            current = {}
+            for name in weights:
+                mark = engine.mark(name)
+                current[name] = held.get(name, 0.0) * mark["price"] / equity if mark and equity > 0 else 0.0
+            weights, report["risk_actions"] = _risk.apply_all(risk_actions, current, weights)
         report.update(signals=signals, weights=weights,
                       orders=rebalance(engine, data, weights, config, now))
     # Current positions only: today's orders fill at the next open.
@@ -609,6 +622,16 @@ def load_events(path) -> tuple:
     return tuple(out)
 
 
+def _read_actions(path) -> dict:
+    """Restricțiile de risc din fișierul de semnale (opțional; lipsă = niciuna)."""
+    try:
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    actions = payload.get("actions") if isinstance(payload, dict) else None
+    return {str(k): _risk.parse(v).value for k, v in (actions or {}).items()}
+
+
 def _read_signals(path) -> dict:
     try:
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -648,7 +671,8 @@ def main(argv=None) -> int:
                     raise ValueError(f"Strategia {settings['strategy']} cere --signals")
                 given = _read_signals(args.signals)
             report = run_daily(engine, data, available, factory, config, settings["strategy"],
-                               given_signals=given, blend=settings["strategy"] == "hibrid")
+                               given_signals=given, blend=settings["strategy"] == "hibrid",
+                               risk_actions=_read_actions(args.signals) if args.signals else None)
             report["settings"] = settings
             report["mode"] = mode
             if args.audit_log:
