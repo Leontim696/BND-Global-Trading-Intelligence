@@ -24,9 +24,12 @@ DEFAULT_COINS = ("BITCOIN", "ETHEREUM", "SOLANA", "BNB", "XRP")
 MISSING_WARN_SHARE = 0.2      # peste atât din piețe fără decizie azi => avertisment în jurnal
 
 
+MAX_SIGNAL = 2.0      # levierul maxim pe care îl poate cere AI-ul care decide (council_roles)
+
+
 def signal_from_meta(meta: dict) -> float:
-    if meta.get("signal") is not None:        # consiliul „DeepSeek + știri”: un singur vot = poziția întreagă
-        return max(-1.0, min(1.0, float(meta["signal"])))
+    if meta.get("signal") is not None:        # consiliul cu roluri: un vot = poziția întreagă, cu levier până la 2×
+        return max(-MAX_SIGNAL, min(MAX_SIGNAL, float(meta["signal"])))
     net = meta.get("net")
     if net is None:                      # decizii mai vechi: doar direcția
         net = meta.get("lean", 0)
