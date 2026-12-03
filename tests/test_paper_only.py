@@ -76,7 +76,7 @@ def test_no_order_endpoint_is_called():
 
 
 def test_network_hosts_are_only_the_known_data_ai_and_notification_services():
-    allowed = {"openrouter.ai", "ntfy.sh", "query1.finance.yahoo.com", "localhost",
+    allowed = {"openrouter.ai", "ntfy.sh", "query1.finance.yahoo.com", "feeds.finance.yahoo.com", "localhost",
                "fapi.binance.com", "data-api.binance.vision", "fonts.googleapis.com",
                "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com",
                "api.x.ai", "api.deepseek.com", "github.com", "x-access-token",

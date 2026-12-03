@@ -1,5 +1,7 @@
 # Testul cascadă (2 săptămâni, aprobat de proprietar pe 3.12.2026)
 
+> **Înlocuit pe 3.12.2026** de testul „DeepSeek + știri” (`TEST_DEEPSEEK_STIRI.md`), înainte să pornească.
+
 Al doilea test, după testul oficial 31.10–30.11.2026. Doar bani virtuali. Regula contului (regime_switch) rămâne
 motorul; AI-urile filtrează și verifică, fiecare cu rolul lui (`src/bnd/council_cascade.py`).
 

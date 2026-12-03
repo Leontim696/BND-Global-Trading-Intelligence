@@ -83,7 +83,7 @@ jobs:
             echo "run=$run"; echo "live=$live"; echo "daily=$daily"; echo "day=$(date -u +%Y-%m-%d)"
             # Felul consiliului și plafonul zilei vin din testul activ; fără test: toți 5, plafonul vechi.
             council="$(sed -n 's/^council=//p' gate-test.txt)"; cap="$(sed -n 's/^daily_cap=//p' gate-test.txt)"
-            echo "council=$([ "$council" = cascade ] && echo cascade || echo full)"
+            echo "council=$(case "$council" in cascade|stiri) echo "$council";; *) echo full;; esac)"
             echo "cap=$([ "$council" = none ] || echo "$cap")"
             echo "formations=$(sed -n 's/^formations=//p' gate-test.txt)"
           } >> "$GITHUB_OUTPUT"
@@ -135,13 +135,18 @@ jobs:
         with:
           path: data
           key: council-candles-${{ github.run_id }}
+      - name: Collect the news (free; only for the DeepSeek + news council)
+        if: steps.mode.outputs.run == 'true' && steps.mode.outputs.council == 'stiri'
+        run: |
+          python -m src.bnd.news_feed --markets "$MARKETS" --out state/stiri.json || echo '{"markets": {}}' > state/stiri.json
       - name: Simulated agents (free)
         if: steps.mode.outputs.run == 'true' && steps.mode.outputs.live != 'true'
         env:
           COUNCIL: ${{ steps.mode.outputs.council }}
+          NEWS: ${{ steps.mode.outputs.council == 'stiri' && 'state/stiri.json' || '' }}
         run: |
           python -m src.bnd.council_daily --mode mock --data-dir data --markets "$MARKETS" \
-            --council "$COUNCIL" \
+            --council "$COUNCIL" ${NEWS:+--news "$NEWS"} \
             --registry state/mock-registry.sqlite --report state/raport.md --json state/raport.json > /dev/null
           cat state/raport.md >> "$GITHUB_STEP_SUMMARY"
       - name: Real agents (paid, capped)
@@ -154,6 +159,7 @@ jobs:
           DAILY_CAP: ${{ vars.BND_COUNCIL_DAILY_CAP }}
           MONTHLY_CAP: ${{ vars.BND_COUNCIL_MONTHLY_CAP }}
           COUNCIL: ${{ steps.mode.outputs.council }}
+          NEWS: ${{ steps.mode.outputs.council == 'stiri' && 'state/stiri.json' || '' }}
           TEST_CAP: ${{ steps.mode.outputs.cap }}
           BND_MODEL_GPT: ${{ vars.BND_MODEL_GPT }}
           BND_MODEL_CLAUDE: ${{ vars.BND_MODEL_CLAUDE }}
@@ -162,7 +168,7 @@ jobs:
           BND_MODEL_DEEPSEEK: ${{ vars.BND_MODEL_DEEPSEEK }}
         run: |
           python -m src.bnd.council_daily --mode live --data-dir data --markets "$MARKETS" \
-            --council "$COUNCIL" \
+            --council "$COUNCIL" ${NEWS:+--news "$NEWS"} \
             --registry state/registry.sqlite --costs state/costs.sqlite \
             --round-budget 0.60 --daily-budget "${TEST_CAP:-${DAILY_CAP:-3.00}}" --monthly-budget "${MONTHLY_CAP:-75}" \
             --audit-log state/audit.jsonl --report state/raport.md --report-short state/raport-scurt.md \
@@ -221,6 +227,8 @@ jobs:
               if [ -s ../state/analiza.json ]; then cp ../state/analiza.json consiliu/analiza.json; fi
               if [ -f ../state/raport.json ]; then cp ../state/raport.json consiliu/LATEST.json; fi
               cp ../state/raport.md "consiliu/${day}.md"
+              # Știrile pe care s-a decis azi (sursă, link, oră), pentru verificare ulterioară.
+              if [ -f ../state/stiri.json ]; then cp ../state/stiri.json "consiliu/${day}-stiri.json"; fi
               cp ../state/raport.md consiliu/LATEST.md
               if [ -f ../state/raport-scurt.md ]; then
                 cp ../state/raport-scurt.md "consiliu/${day}-scurt.md"
