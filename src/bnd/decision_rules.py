@@ -20,6 +20,7 @@ class DecisionRule(str, Enum):
     MAJORITY = "MAJORITY"
     WEIGHTED = "WEIGHTED"
     UNANIMITY = "UNANIMITY"
+    CASCADE = "CASCADE"        # testul din 12.2026: roluri pe agenți (council_cascade)
 
 
 @dataclass(frozen=True)

@@ -1330,7 +1330,7 @@ function exposureBlock(x) {
 function testCard() {
   const t = DATA.test; if (!t) return "";
   const day = iso => Date.UTC(+iso.slice(0,4), +iso.slice(5,7) - 1, +iso.slice(8,10));
-  const today = day(DATA.generated.slice(0,10)), total = Math.round((day(t.end) - day(t.start)) / 864e5);
+  const today = day(DATA.generated.slice(0,10)), total = t.days || Math.round((day(t.end) - day(t.start)) / 864e5);
   const done = Math.min(total, Math.max(0, Math.round((today - day(t.start)) / 864e5)));
   const left = Math.max(0, total - done), finished = done >= total;
   const f = iso => iso.slice(8,10) + "." + iso.slice(5,7);

@@ -37,6 +37,7 @@ jobs:
     outputs:
       run: ${{ steps.g.outputs.run }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - id: g
         env:
           EVENT: ${{ github.event_name }}
@@ -44,6 +45,10 @@ jobs:
           if [ "$EVENT" = schedule ] && [ "$(date -u +%H)" -lt 20 ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "Programul a pornit cu ore de întârziere (după miezul nopții UTC): sărit; rularea zilnică o pornește bucla de prețuri." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT" = schedule ] && ! python3 -m src.bnd.test_window --gate | grep -q '^active=true'; then
+            # Programul zilnic merge doar în zilele unui test activ (src/bnd/test_window.py); manual se poate oricând.
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Nu e niciun test activ azi: programul zilnic e sărit." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi

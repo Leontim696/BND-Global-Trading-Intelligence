@@ -158,24 +158,37 @@ class CouncilRunner:
                 return record, response
         return record, None
 
-    def run_round(self, market: str, symbol: str, context: str, round_budget_usd,
-                  per_model_budget_usd: dict | None = None, parallel: bool = True) -> dict:
-        """Ask all five agents independently; build the council from valid answers."""
-
+    def new_budget(self, round_budget_usd, per_model_budget_usd: dict | None = None) -> _Budget:
+        """Bugetul unei runde (o piață); cascada îl folosește pentru toți pașii ei."""
         budget = _Budget(money(round_budget_usd),
                          {model: money(cap) for model, cap in (per_model_budget_usd or {}).items()})
         if self.primary.live_authorization is not None and \
                 budget.round_usd > self.primary.live_authorization.max_round_usd:
             raise ValueError("Round budget exceeds the authorised maximum")
+        return budget
+
+    def ask(self, agents, market: str, symbol: str, context: str, budget: _Budget,
+            parallel: bool = True) -> list:
+        """Întreabă doar agenții dați (independent, aceeași întrebare); [(record, response|None)]."""
+        agents = list(agents)
+        unknown = [a for a in agents if a not in AGENTS]
+        if unknown:
+            raise ValueError("Unknown agents: " + ", ".join(unknown))
 
         def one(agent):
             return self._attempt_agent(agent, market, symbol, context, budget)
 
-        if parallel:
-            with ThreadPoolExecutor(max_workers=len(AGENTS)) as pool:
-                results = list(pool.map(one, AGENTS))
-        else:
-            results = [one(agent) for agent in AGENTS]
+        if parallel and len(agents) > 1:
+            with ThreadPoolExecutor(max_workers=len(agents)) as pool:
+                return list(pool.map(one, agents))
+        return [one(agent) for agent in agents]
+
+    def run_round(self, market: str, symbol: str, context: str, round_budget_usd,
+                  per_model_budget_usd: dict | None = None, parallel: bool = True) -> dict:
+        """Ask all five agents independently; build the council from valid answers."""
+
+        budget = self.new_budget(round_budget_usd, per_model_budget_usd)
+        results = self.ask(AGENTS, market, symbol, context, budget, parallel)
 
         council = FusionCouncil()
         agents = {}

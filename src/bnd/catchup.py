@@ -20,9 +20,11 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from . import test_window
+
 GRACE = timedelta(minutes=30)
 STATUS_EVERY = timedelta(minutes=90)
-LAST_DAY = "2026-11-30"          # consiliul și conturile zilnice ale testului se opresc după 30.11
+# Consiliul și conturile zilnice rulează doar în zilele unui test activ (test_window; din 3.12.2026).
 
 # fișier, ora UTC, de ce depinde (fișier), câmpuri pentru workflow_dispatch, doar până la sfârșitul testului
 DAILY = (
@@ -50,8 +52,11 @@ def plan(runs: dict, now: datetime) -> list:
     now = now.astimezone(timezone.utc)
     out = []
     for name, hhmm, dep, fields, test_only in DAILY:
-        if test_only and now.date().isoformat() > LAST_DAY:
+        test = test_window.current(now.date())
+        if test_only and test is None:
             continue
+        if name == "formatii-ai.yml" and not test.formations:
+            continue                                       # cascada: nu toți 5 votează, formațiile nu au sens
         if name not in runs:
             continue                                       # fără listă sigură de rulări nu pornim nimic
         due = _at(now, hhmm)

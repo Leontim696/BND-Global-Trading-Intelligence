@@ -43,6 +43,7 @@ jobs:
       live: ${{ steps.mode.outputs.live }}
       daily: ${{ steps.mode.outputs.daily }}
       day: ${{ steps.mode.outputs.day }}
+      formations: ${{ steps.mode.outputs.formations }}
     env:
       EVENT: ${{ github.event_name }}
       MODE_INPUT: ${{ inputs.mode }}
@@ -66,17 +67,25 @@ jobs:
             echo "Programul a pornit cu ore de întârziere (după miezul nopții UTC): sărit, rularea zilnică o pornește bucla de prețuri." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$EVENT" = schedule ] || [ "$MODE_INPUT" = daily ]; then
             daily=true
-            # The test was extended to 30 days (owner, 2.11): it ends on 2026-11-30; a forgotten switch must not keep spending.
-            if [ "$(date -u +%Y-%m-%d)" \> "2026-11-30" ]; then
+            # Rularea zilnică plătită merge doar în zilele unui test activ (src/bnd/test_window.py); un comutator
+            # uitat nu mai poate cheltui după sfârșitul testului.
+            python -m src.bnd.test_window --gate > gate-test.txt
+            if ! grep -q '^active=true' gate-test.txt; then
               run=false
-              echo "Testul de 30 de zile s-a încheiat (30.11.2026): nu mai rulează nimic zilnic." >> "$GITHUB_STEP_SUMMARY"
+              echo "Nu e niciun test activ azi (src/bnd/test_window.py): nu rulează nimic zilnic." >> "$GITHUB_STEP_SUMMARY"
             elif [ "$DAILY_SWITCH" = on ]; then live=true; else run=false; fi
           elif [ "$MODE_INPUT" = live ]; then
             GITHUB_OUTPUT=gate.txt python scripts/confirm_paid_test.py > /dev/null
             if grep -q '^confirmed=true' gate.txt; then live=true; else run=false; fi
           fi
+          python -m src.bnd.test_window --gate > gate-test.txt
           {
             echo "run=$run"; echo "live=$live"; echo "daily=$daily"; echo "day=$(date -u +%Y-%m-%d)"
+            # Felul consiliului și plafonul zilei vin din testul activ; fără test: toți 5, plafonul vechi.
+            council="$(sed -n 's/^council=//p' gate-test.txt)"; cap="$(sed -n 's/^daily_cap=//p' gate-test.txt)"
+            echo "council=$([ "$council" = cascade ] && echo cascade || echo full)"
+            echo "cap=$([ "$council" = none ] || echo "$cap")"
+            echo "formations=$(sed -n 's/^formations=//p' gate-test.txt)"
           } >> "$GITHUB_OUTPUT"
           if [ "$run" = false ]; then
             echo "Nu s-a rulat nimic și nu s-a cheltuit nimic: pentru live scrie exact RUN-PAID-TEST, iar rularea zilnică cere variabila BND_COUNCIL_DAILY = on." >> "$GITHUB_STEP_SUMMARY"
@@ -128,8 +137,11 @@ jobs:
           key: council-candles-${{ github.run_id }}
       - name: Simulated agents (free)
         if: steps.mode.outputs.run == 'true' && steps.mode.outputs.live != 'true'
+        env:
+          COUNCIL: ${{ steps.mode.outputs.council }}
         run: |
           python -m src.bnd.council_daily --mode mock --data-dir data --markets "$MARKETS" \
+            --council "$COUNCIL" \
             --registry state/mock-registry.sqlite --report state/raport.md --json state/raport.json > /dev/null
           cat state/raport.md >> "$GITHUB_STEP_SUMMARY"
       - name: Real agents (paid, capped)
@@ -141,6 +153,8 @@ jobs:
           # Plafoane de cost: implicit 3,00 $/zi și 38 $/lună; se pot ridica din variabilele de depozit.
           DAILY_CAP: ${{ vars.BND_COUNCIL_DAILY_CAP }}
           MONTHLY_CAP: ${{ vars.BND_COUNCIL_MONTHLY_CAP }}
+          COUNCIL: ${{ steps.mode.outputs.council }}
+          TEST_CAP: ${{ steps.mode.outputs.cap }}
           BND_MODEL_GPT: ${{ vars.BND_MODEL_GPT }}
           BND_MODEL_CLAUDE: ${{ vars.BND_MODEL_CLAUDE }}
           BND_MODEL_GEMINI: ${{ vars.BND_MODEL_GEMINI }}
@@ -148,8 +162,9 @@ jobs:
           BND_MODEL_DEEPSEEK: ${{ vars.BND_MODEL_DEEPSEEK }}
         run: |
           python -m src.bnd.council_daily --mode live --data-dir data --markets "$MARKETS" \
+            --council "$COUNCIL" \
             --registry state/registry.sqlite --costs state/costs.sqlite \
-            --round-budget 0.60 --daily-budget "${DAILY_CAP:-3.00}" --monthly-budget "${MONTHLY_CAP:-75}" \
+            --round-budget 0.60 --daily-budget "${TEST_CAP:-${DAILY_CAP:-3.00}}" --monthly-budget "${MONTHLY_CAP:-75}" \
             --audit-log state/audit.jsonl --report state/raport.md --report-short state/raport-scurt.md \
             --json state/raport.json > /dev/null
           cat state/raport.md >> "$GITHUB_STEP_SUMMARY"
@@ -256,6 +271,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       DAY: ${{ needs.council.outputs.day }}
+      FORMATIONS: ${{ needs.council.outputs.formations }}
     steps:
       - name: Start the accounts with today's votes
         run: |
@@ -263,6 +279,8 @@ jobs:
             gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main \
               || echo "::warning::$wf nu a pornit acum; îl pornește bucla de prețuri"
           done
-          gh api -X POST "repos/$REPO/actions/workflows/formatii-ai.yml/dispatches" -f ref=main -f "inputs[day]=$DAY" \
-            || echo "::warning::formatii-ai.yml nu a pornit acum; îl pornește bucla de prețuri"
+          if [ "$FORMATIONS" = true ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/formatii-ai.yml/dispatches" -f ref=main -f "inputs[day]=$DAY" \
+              || echo "::warning::formatii-ai.yml nu a pornit acum; îl pornește bucla de prețuri"
+          fi
           echo "Conturile au fost pornite după consiliu, cu voturile din $DAY." >> "$GITHUB_STEP_SUMMARY"

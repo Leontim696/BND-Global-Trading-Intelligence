@@ -12,13 +12,13 @@ import argparse
 import json
 import sqlite3
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
 from .decision_registry import DecisionRegistry
 from .splits import looks_like_split
-from . import chart_data, council_analytics, crypto50, formations, market_groups, model_registry
+from . import chart_data, council_analytics, crypto50, formations, market_groups, model_registry, test_window
 from .paper_engine import PaperEngine, PaperEngineError
 from .reconcile import reconcile
 
@@ -417,7 +417,7 @@ def collect(paper=None, crypto=None, ai=None, council=None, now: datetime | None
     return {"generated": now.isoformat(timespec="minutes"), "events": events, "fx": fx, "groups": market_groups.labels(),
             "top50": crypto50.summary(top50) if top50 and Path(top50).exists() else [],
             "quotes_time": quotes_time, "system": system_status(runs),
-            "schedule": SCHEDULE, "test": {"start": TEST_START, "end": TEST_END, "report": TEST_REPORT, "milestones": TEST_MILESTONES},
+            "schedule": SCHEDULE, "test": test_info(now),
             "accounts": accounts, "council": council, "alerts": alerts,
             "independenta_ai": _read_json(Path(formations_dir) / "ortogonalitate.json") if formations_dir else None,
             "formations": read_formations(formations_dir, prices,
@@ -428,12 +428,24 @@ def collect(paper=None, crypto=None, ai=None, council=None, now: datetime | None
 
 # Orele rulărilor zilnice (UTC), aceleași ca în cron-urile workflow-urilor; aplicația numără timpul până la următoarea.
 SCHEDULE = [{"name": "Consiliul AI", "utc": "21:40"}, {"name": "Cont unic", "utc": "22:25"}]
-TEST_START = "2026-10-31"
-TEST_REPORT = "2026-12-01"
-TEST_MILESTONES = [{"date": "2026-11-06", "label": "Comparație intermediară"},
-                   {"date": "2026-11-17", "label": "Raport preliminar"},
-                   {"date": "2026-11-30", "label": "Sfârșitul testului"},
-                   {"date": "2026-12-01", "label": "Raport final"}]
+OLD_TEST_MILESTONES = [{"date": "2026-11-06", "label": "Comparație intermediară"},
+                       {"date": "2026-11-17", "label": "Raport preliminar"},
+                       {"date": "2026-11-30", "label": "Sfârșitul testului"},
+                       {"date": "2026-12-01", "label": "Raport final"}]
+
+
+def test_info(now: datetime | None = None) -> dict:
+    """Testul activ sau ultimul încheiat (test_window), pentru panoul „Test” al aplicației."""
+    test = test_window.latest((now or datetime.now(timezone.utc)).date())
+    if test.start == date(2026, 10, 31):
+        milestones = OLD_TEST_MILESTONES
+    else:
+        milestones = [{"date": (test.start + timedelta(days=5)).isoformat(), "label": "Se închid primele decizii"},
+                      {"date": test.end.isoformat(), "label": "Sfârșitul testului"},
+                      {"date": test.report_day().isoformat(), "label": "Raport final"}]
+    return {"name": test.name, "start": test.start.isoformat(), "end": test.end.isoformat(),
+            "report": test.report_day().isoformat(), "milestones": milestones, "council": test.council,
+            "days": test.days}
 
 
 def system_status(runs: list | None) -> list:
@@ -447,7 +459,6 @@ def system_status(runs: list | None) -> list:
 
 
 DAILY_MOVE_ALERT_PCT = 2.0        # variație zilnică a contului de la care se trimite o notificare
-TEST_END = "2026-11-30"
 
 
 def events_from(accounts: list, council: dict | None, now: datetime) -> list:
@@ -472,8 +483,12 @@ def events_from(accounts: list, council: dict | None, now: datetime) -> list:
         if costs and costs.get("day"):
             line += f", cost {costs['day']:.2f} $"
         events.append(line)
-    if now.date().isoformat() >= TEST_END:
-        events.append("Testul de 30 de zile s-a încheiat: raportul final urmează (1.12)")
+    test = test_window.latest(now.date())
+    if test.end and now.date() >= test.end:
+        # Textul e cheia „o singură dată”: pentru testul vechi rămâne exact cel deja trimis.
+        days = f"{test.days} de zile" if test.days >= 20 else f"{test.days} zile"
+        report = test.report_day()
+        events.append(f"Testul de {days} s-a încheiat: raportul final urmează ({report.day}.{report.month})")
     return events
 
 
