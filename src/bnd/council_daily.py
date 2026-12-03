@@ -422,6 +422,11 @@ def main(argv=None) -> int:
             raise ValueError("Lista de piețe e goală sau are duplicate")
         if not all(re.fullmatch(r"[A-Z0-9_]{1,20}", m) for m in markets):
             raise ValueError("Numele piețelor pot avea doar litere mari, cifre și _")
+        from .universe import RETIRED
+        retired = [m for m in markets if m in RETIRED]
+        if retired:                             # piețe scoase: nu se mai votează (nu se plătește nimic pe ele)
+            print("Piețe retrase, sărite: " + "; ".join(f"{m} ({RETIRED[m]})" for m in retired), file=sys.stderr)
+            markets = [m for m in markets if m not in RETIRED]
         data, no_data = {}, []
         for market in markets:
             path = Path(args.data_dir) / f"{market}.csv"

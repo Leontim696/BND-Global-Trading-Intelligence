@@ -107,6 +107,11 @@ comisioane. Contul unic (jumătate regulă, jumătate DeepSeek, cu comisioane) a
 
 ## Rest
 
+- **ITA scos (3.12.2026, cerut de proprietar):** divizarea 3:1 din 7.11.2026 a dat rezultate false (−66% / +68%).
+  Consiliul nu-l mai votează; conturile își închid pozițiile ITA la următoarea rulare și nu le mai redeschid
+  (`universe.RETIRED`). În locul lui a intrat **HUNTINGTON** (Huntington Ingalls, HII, constructor de nave militare,
+  SUA): 3 ani de prețuri zilnice fără zile lipsă și fără divizări. Numărul piețelor rămâne 87.
+
 - **Conturile:** contul unic (regulă + DeepSeek, cu blocările din știri) și contul de control (doar regula). Cele
   42 de formații stau pe pauză (au nevoie de toți 5 la vot).
 - **Calitatea datelor:** piețele cu preț vechi, înghețat sau cu salt suspect sunt sărite, fără cost.

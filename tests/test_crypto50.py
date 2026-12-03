@@ -74,7 +74,7 @@ def test_update_only_fetches_the_requested_coins(tmp_path):
 def test_unified_universe_has_us_stocks_and_defense_with_their_own_sector():
     from src.bnd.universe import DEFENSE_CURRENCY, DEFENSE_NAMES, UNIVERSES
     unic = {m.name: m for m in UNIVERSES["unic"]}
-    assert len(unic) == 100 and {"AAPL", "NVDA", "RHEINMETALL", "LOCKHEED", "ITA"} <= set(unic)
+    assert len(unic) == 101 and {"AAPL", "NVDA", "RHEINMETALL", "LOCKHEED", "HUNTINGTON"} <= set(unic)
     assert all(unic[n].sector == "armament" and unic[n].asset_class == "stock" for n in DEFENSE_NAMES)
     assert unic["AAPL"].sector == "tehnologie"
     assert DEFENSE_CURRENCY["RHEINMETALL"] == "EUR" and DEFENSE_CURRENCY["LOCKHEED"] == "USD"

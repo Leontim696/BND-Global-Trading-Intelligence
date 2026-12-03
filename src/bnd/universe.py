@@ -126,19 +126,25 @@ CRYPTO_UNIVERSE = tuple(
 
 # Acțiuni din industria de apărare și armament (Yahoo). Acțiunile europene sunt în moneda lor locală
 # (EUR, GBP, SEK, NOK), fără conversie în dolari: procentele sunt corecte, valoarea absolută nu e convertită
-# (aceeași limitare ca la rest: vezi docs/AUDIT_P0.md, F-08/F-11). ITA e un ETF american de aerospațial și apărare.
+# (aceeași limitare ca la rest: vezi docs/AUDIT_P0.md, F-08/F-11). ITA (ETF) e retras, vezi RETIRED.
 _DEFENSE = (
     ("RHEINMETALL", "RHM.DE", "EUR"), ("HENSOLDT", "HAG.DE", "EUR"), ("RENK", "R3NK.DE", "EUR"),
     ("BAE", "BA.L", "GBp"), ("THALES", "HO.PA", "EUR"), ("LEONARDO", "LDO.MI", "EUR"),
     ("SAAB", "SAAB-B.ST", "SEK"), ("KONGSBERG", "KOG.OL", "NOK"), ("LOCKHEED", "LMT", "USD"),
     ("NORTHROP", "NOC", "USD"), ("RTX", "RTX", "USD"), ("GENERAL_DYNAMICS", "GD", "USD"),
-    ("L3HARRIS", "LHX", "USD"), ("ITA", "ITA", "USD"),
+    ("L3HARRIS", "LHX", "USD"), ("HUNTINGTON", "HII", "USD"),
+    # Retrasă: rămâne doar ca să se descarce prețul până se închid pozițiile vechi (vezi RETIRED).
+    ("ITA", "ITA", "USD"),
 )
+# Piețe scoase (3.12.2026, cerut de proprietar): consiliul nu le mai votează, iar conturile își închid pozițiile la
+# următoarea rulare și nu le mai redeschid. ITA (ETF) a avut o divizare 3:1 pe 7.11.2026 care a dat rezultate false
+# (−66% / +68%); în locul lui a intrat HUNTINGTON (Huntington Ingalls, constructor de nave militare, SUA).
+RETIRED = {"ITA": "scos pe 3.12.2026 după divizarea 3:1 din 7.11.2026; înlocuit cu HUNTINGTON"}
 DEFENSE_UNIVERSE = tuple(
     Market(name, symbol, "stock", *CLASS_COSTS["stock"], sector="armament") for name, symbol, _ in _DEFENSE
 )
 DEFENSE_CURRENCY = {name: currency for name, _, currency in _DEFENSE}
-DEFENSE_NAMES = tuple(name for name, _, _ in _DEFENSE)
+DEFENSE_NAMES = tuple(name for name, _, _ in _DEFENSE if name not in RETIRED)     # cele votate de consiliu
 STOCK_NAMES = tuple(m.name for m in STOCK_UNIVERSE)
 
 # Universul contului unic: piețele de reguli (ETF/forex), acțiuni (inclusiv apărare) + monedele din top 50 cripto. Memecoin-urile

@@ -404,6 +404,7 @@ def run_daily(engine: PaperEngine, data: dict, markets, factory, config: RunnerC
         if risk_actions:
             weights, report["risk_actions"] = _risk.apply_all(risk_actions, _current_weights(engine, weights),
                                                               weights)
+        weights, report["retired"] = close_retired(engine, weights)
         report.update(signals=signals, weights=weights,
                       orders=rebalance(engine, data, weights, config, now))
     # Current positions only: today's orders fill at the next open.
@@ -416,6 +417,14 @@ def run_daily(engine: PaperEngine, data: dict, markets, factory, config: RunnerC
                   currency=summary["currency"])
     engine.record("daily_run", report, now)
     return report
+
+
+def close_retired(engine: PaperEngine, weights: dict) -> tuple[dict, dict]:
+    """Piețele retrase (``universe.RETIRED``) au ținta 0: poziția veche se închide, una nouă nu se deschide."""
+    from .universe import RETIRED
+    held = {p["symbol"] for p in engine.positions()}
+    out = {name: (0.0 if name in RETIRED else w) for name, w in weights.items()}
+    return out, {name: RETIRED[name] for name in RETIRED if name in weights or name in held}
 
 
 def history(engine: PaperEngine) -> list[dict]:
