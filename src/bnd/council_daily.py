@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from . import audit_log, council_cascade, council_roles, data_quality, risk_actions
+from . import audit_log, council_cascade, council_roles, data_quality, risk_actions, role_rotation
 from .ai_budgets import BudgetSet
 from .ai_gateway import (
     AIGateway,
@@ -157,17 +157,23 @@ MAX_DATA_AGE_DAYS = data_quality.MAX_CALENDAR_DAYS
 def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegistry,
                 now: datetime, round_budget: Decimal, horizon_days: int = HORIZON_DAYS,
                 sleep=None, peers=None, cascade: bool = False, news: dict | None = None,
-                roles: dict | None = None, events=()) -> dict:
+                roles: dict | None = None, events=(), roles_state: str | None = None) -> dict:
     """O rundă pe piață; o piață deja decisă azi nu se mai plătește a doua oară.
 
     ``cascade``: fiecare AI cu rolul lui (``council_cascade``), nu toți pe toate piețele.
     ``roles``: consiliul cu roluri (``council_roles``): DeepSeek decide, ceilalți după ``config/roluri_ai.json``;
-    ``news`` = știrile de la ``news_feed``, ``events`` = calendarul economic."""
+    ``news`` = știrile de la ``news_feed``, ``events`` = calendarul economic, ``roles_state`` = starea rotației
+    rolurilor (``role_rotation``; fără ea se folosește atribuirea din config, fără rotație)."""
     staged = cascade or roles is not None
     runner = CouncilRunner(gateway, max_attempts=2, backoff_seconds=2.0,
                            **({"sleep": sleep} if sleep else {}))
     settled = registry.settle_from_candles(data, now)
     weights = registry.scorebook().weights()
+    assignment, rotation = None, None
+    if roles is not None and roles_state:
+        assignment, changes, values = role_rotation.step(registry.path, roles_state, roles, now.date())
+        rotation = {"assignment": assignment, "changes": changes, "values": values}
+    leverage_note = council_roles.leverage_text(roles) if roles is not None else None
     results = []
     for market in markets:
         candles = data[market]
@@ -181,7 +187,7 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
             continue
         others = data if peers is None else {k: v for k, v in data.items() if k in peers}
         try:
-            context = build_context(market, candles, others)
+            context = build_context(market, candles, others, extended=roles is not None)
         except ValueError as exc:               # prea puține zile de date: se sare piața, restul merge
             results.append({"market": market, "status": "date_insuficiente", "error": str(exc)})
             continue
@@ -189,7 +195,8 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
         if roles is not None:
             outcome = council_roles.run(runner, ASSET_CLASS.get(market, "market"), market, context,
                                         round_budget, ((news or {}).get("markets") or {}).get(market),
-                                        roles, events, now)
+                                        roles, events, now, rule_signal=rule, assignment=assignment,
+                                        decider_context=(context + "\n\n" + leverage_note) if leverage_note else None)
             council = outcome["council"]
             majority = weighted = outcome["decision"]
         elif cascade:
@@ -225,7 +232,7 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
                   "risk_action": risk_actions.from_review(outcome["review"]).value}
                  if staged else {})
         if roles is not None:
-            extra.update(signal=outcome["signal"], news=outcome["news"])
+            extra.update(signal=outcome["signal"], news=outcome["news"], leverage=outcome["leverage"])
         registry.record(decision_id, now, market, candles[-1].close, council, majority,
                         horizon_days, meta={"bot_signal": rule,
                                             "lean": lean,
@@ -243,6 +250,7 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
             "reasons": list(majority.reasons), "weighted": weighted.vote.value,
             "bot_signal": rule, "cost_usd": outcome["spent_usd"], "net": net,
             "roles": outcome.get("roles"), "review": outcome.get("review"), "news": outcome.get("news"),
+            "leverage": outcome.get("leverage"),
             "agents": {a: {"status": r.get("status"), "vote": (council.current_opinions().get(a).vote.value
                                                               if a in council.current_opinions() else None),
                            "confidence": (council.current_opinions().get(a).confidence
@@ -252,8 +260,18 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
                            "model": r.get("model"), "cost_usd": r.get("cost_usd")}
                        for a, r in outcome["agents"].items()},
         })
-    return {"time": now.isoformat(), "settled_today": settled, "markets": results,
+    return {"time": now.isoformat(), "settled_today": settled, "markets": results, "rotation": rotation,
             "comparison": registry.comparison(), "performance": registry.performance()}
+
+
+def _rotation_lines(rotation: dict | None) -> list:
+    if not rotation:
+        return []
+    out = ["Roluri azi: " + ", ".join(f"{a} = {council_roles.LABELS[r]}" for a, r in rotation["assignment"].items())
+           + "."]
+    for change in rotation["changes"]:
+        out.append(f"- Schimbare de rol (nu aducea randament): {change}")
+    return out + [""]
 
 
 def render(report: dict) -> str:
@@ -266,6 +284,7 @@ def render(report: dict) -> str:
         intro = ("Cei 5 agenți votează independent; **nu se tranzacționează nimic**, "
                  "doar notăm și comparăm după 5 zile.")
     lines = [f"# Consiliul AI în umbră, {when} UTC", "", intro, ""]
+    lines += _rotation_lines(report.get("rotation"))
     for m in report["markets"]:
         if m["status"] == "deja_facut":
             lines.append(f"- {m['market']}: decis deja azi (nu s-a plătit a doua oară).")
@@ -283,6 +302,8 @@ def render(report: dict) -> str:
             elif n.get("reduced_by"):
                 note += f"; poziție redusă la jumătate de {', '.join(n['reduced_by'])}"
             note += ")"
+            if (m.get("leverage") or 1) > 1:
+                note += f" (levier {m['leverage']:g}×)"
         elif m.get("review"):
             note += f" (verificarea riscului: {m['review']})"
         tilt = {1: "înclină spre cumpărare", -1: "înclină spre vânzare", 0: "fără înclinație"}[m["lean"]]
@@ -338,6 +359,7 @@ def render_short(report: dict) -> str:
     when = report["time"][:16].replace("T", " ")
     spent = sum(Decimal(m.get("cost_usd") or "0") for m in report["markets"])
     lines = [f"# Consiliul AI în umbră (scurt), {when} UTC", "",
+             *_rotation_lines(report.get("rotation")),
              "| Piață | Decizie | Înclinație | BUY | SELL | HOLD | Cost $ |", "|---|---|---|---:|---:|---:|---:|"]
     for m in report["markets"]:
         if m["status"] == "deja_facut":
@@ -347,7 +369,8 @@ def render_short(report: dict) -> str:
             lines.append(f"| {m['market']} | sărită (date insuficiente) | | | | | |")
             continue
         votes = [a["vote"] for a in m["agents"].values() if a["vote"]]
-        tilt = {1: "cumpără", -1: "vinde", 0: "–"}[m["lean"]]
+        tilt = {1: "cumpără", -1: "vinde", 0: "–"}[m["lean"]] + (
+            f" (levier {m['leverage']:g}×)" if (m.get("leverage") or 1) > 1 else "")
         lines.append(f"| {m['market']} | {LABEL[Vote(m['decision'])]} | {tilt} | {votes.count('BUY')} | "
                      f"{votes.count('SELL')} | {votes.count('HOLD')} | {Decimal(m['cost_usd']):.3f} |")
     if report.get("no_data"):
@@ -382,6 +405,7 @@ def main(argv=None) -> int:
     parser.add_argument("--news", help="fișierul JSON de la news_feed (pentru --council roluri)")
     parser.add_argument("--events", help="calendarul economic CSV (pentru --council roluri)")
     parser.add_argument("--roles-config", help="implicit config/roluri_ai.json")
+    parser.add_argument("--roles-state", help="starea rotației rolurilor (JSON, citit și rescris)")
     parser.add_argument("--report")
     parser.add_argument("--report-short", help="rezumat pe o linie per piață (pentru multe piețe)")
     parser.add_argument("--json")
@@ -426,7 +450,8 @@ def main(argv=None) -> int:
         registry = DecisionRegistry(args.registry)
         report = run_markets(data, markets, gateway, registry, now,
                              _decimal(args.round_budget, "round-budget"), peers=BASE_PEERS,
-                             cascade=args.council == "cascade", news=news, roles=roles, events=events)
+                             cascade=args.council == "cascade", news=news, roles=roles, events=events,
+                             roles_state=args.roles_state if args.council == "roluri" else None)
         report["no_data"] = no_data
     except (MarketDataError, ValueError, OSError) as exc:
         print("Error:", exc, file=sys.stderr)

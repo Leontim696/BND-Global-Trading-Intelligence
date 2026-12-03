@@ -672,8 +672,9 @@ def _read_signals(path) -> dict:
         values = {str(k): float(v) for k, v in signals.items()}
     except (OSError, KeyError, TypeError, ValueError) as exc:
         raise ValueError(f"Fișier de semnale invalid: {exc}") from exc
-    if any(not -1.0 <= v <= 1.0 for v in values.values()):
-        raise ValueError("Semnalele trebuie să fie între -1 și 1")
+    # Până la ±2: levierul cerut de AI-ul care decide; limitele contului (max_weight, max_leverage) rămân peste el.
+    if any(not -2.0 <= v <= 2.0 for v in values.values()):
+        raise ValueError("Semnalele trebuie să fie între -2 și 2")
     return values
 
 

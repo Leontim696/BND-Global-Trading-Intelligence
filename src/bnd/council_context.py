@@ -98,8 +98,12 @@ def _plain(value, suffix="", digits=0) -> str:
     return "n/a" if value is None else f"{value:.{digits}f}{suffix}"
 
 
-def build_context(name: str, candles: Sequence[Candle], others: dict | None = None) -> str:
-    """Textul trimis agenților pentru piața ``name``. ``others``: nume -> lumânări."""
+def build_context(name: str, candles: Sequence[Candle], others: dict | None = None, extended: bool = False,
+                  leverage: str | None = None) -> str:
+    """Textul trimis agenților pentru piața ``name``. ``others``: nume -> lumânări.
+
+    ``extended``: analiza tehnică completă (``technical``: Fibonacci, MACD, Bollinger, ATR, Stochastic, ADX, suport și
+    rezistență, volum), pentru consiliul cu roluri. ``leverage``: textul despre levier pentru AI-ul care decide."""
     if len(candles) < 60:
         raise ValueError(f"Prea puține zile pentru {name}: {len(candles)} (minimum 60)")
     last = candles[-1]
@@ -123,6 +127,9 @@ def build_context(name: str, candles: Sequence[Candle], others: dict | None = No
         "Regula contului (regime_switch: trend sau revenire la medie, după piață) spune acum: "
         + {1: "cumpără", -1: "vinde", 0: "nimic"}[signal] + ".",
     ]
+    if extended:
+        from .technical import describe
+        lines += describe(candles, price_text)
     if others:
         peers = []
         for other, series in sorted(others.items()):
@@ -136,4 +143,6 @@ def build_context(name: str, candles: Sequence[Candle], others: dict | None = No
         "Ai doar aceste prețuri: nu ai știri, rezultate sau date economice. Nu inventa. "
         "Scrie câmpul reasoning în română, în cel mult două propoziții.",
     ]
+    if leverage:
+        lines.append(leverage)
     return "\n".join(lines)

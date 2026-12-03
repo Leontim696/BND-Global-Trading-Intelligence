@@ -1,10 +1,14 @@
 {
-  "_despre": "Rolurile AI din testul de 2 săptămâni (din 4.12.2026). DeepSeek decide și nu se configurează aici. Pentru fiecare AI: activ (true/false), rol (stiri, avocatul_diavolului, evenimente, a_doua_opinie), efect (blocare, reducere, niciunul), declansare (contra = doar vot opus; diferit = vot opus sau HOLD), incredere_minima (0-1). oprit = true oprește testul: nu se mai plătește nimic și conturile nu mai rulează zilnic.",
+  "_despre": "Testul DeepSeek + roluri (4.12-17.12.2026). DeepSeek decide mereu și nu se configurează aici. roluri = regulile fiecărui rol (efect: blocare/reducere/niciunul; declansare: contra = doar vot opus, diferit = vot opus sau HOLD; incredere_minima 0-1). atribuire = ce AI are ce rol la pornire (schimbarea ei aici are prioritate față de rotația automată). inactivi = AI-uri scoase. rotatie = rolurile se schimbă automat între AI-urile care nu aduc randament în rolul lor. levier = cât de mult poate mări DeepSeek poziția când e foarte sigur. oprit = true oprește testul.",
   "oprit": false,
-  "agenti": {
-    "grok": {"activ": true, "rol": "stiri", "efect": "blocare", "declansare": "contra", "incredere_minima": 0.7},
-    "claude": {"activ": true, "rol": "avocatul_diavolului", "efect": "blocare", "declansare": "contra", "incredere_minima": 0.6},
-    "gpt": {"activ": true, "rol": "evenimente", "efect": "reducere", "declansare": "diferit", "incredere_minima": 0.6},
-    "gemini": {"activ": true, "rol": "a_doua_opinie", "efect": "niciunul", "declansare": "contra", "incredere_minima": 0.6}
-  }
+  "roluri": {
+    "stiri": {"efect": "blocare", "declansare": "contra", "incredere_minima": 0.7},
+    "avocatul_diavolului": {"efect": "blocare", "declansare": "contra", "incredere_minima": 0.6},
+    "evenimente": {"efect": "reducere", "declansare": "diferit", "incredere_minima": 0.6},
+    "a_doua_opinie": {"efect": "niciunul", "declansare": "contra", "incredere_minima": 0.6}
+  },
+  "atribuire": {"grok": "stiri", "claude": "avocatul_diavolului", "gpt": "evenimente", "gemini": "a_doua_opinie"},
+  "inactivi": [],
+  "rotatie": {"activ": true, "min_evenimente": 5, "pauza_zile": 3},
+  "levier": {"activ": true, "incredere_1_5x": 0.8, "incredere_2x": 0.9, "cere_regula_de_acord": true}
 }

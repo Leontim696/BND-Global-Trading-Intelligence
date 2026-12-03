@@ -96,7 +96,7 @@ jobs:
           fi
       - name: Restore the registry and the costs
         if: steps.mode.outputs.run == 'true' && steps.mode.outputs.live == 'true'
-        run: bash scripts/restore_branch.sh consiliu-umbra state "!registry.sqlite" "!costs.sqlite" "!audit.jsonl"
+        run: bash scripts/restore_branch.sh consiliu-umbra state "!registry.sqlite" "!costs.sqlite" "!audit.jsonl" roluri-stare.json
       - name: Restore yesterday's candles
         if: steps.mode.outputs.run == 'true'
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -152,7 +152,7 @@ jobs:
           NEWS: ${{ steps.mode.outputs.council == 'roluri' && 'state/stiri.json' || '' }}
         run: |
           python -m src.bnd.council_daily --mode mock --data-dir data --markets "$MARKETS" \
-            --council "$COUNCIL" ${NEWS:+--news "$NEWS" --events extra/economic.csv} \
+            --council "$COUNCIL" ${NEWS:+--news "$NEWS" --events extra/economic.csv --roles-state state/mock-roluri-stare.json} \
             --registry state/mock-registry.sqlite --report state/raport.md --json state/raport.json > /dev/null
           cat state/raport.md >> "$GITHUB_STEP_SUMMARY"
       - name: Real agents (paid, capped)
@@ -174,7 +174,7 @@ jobs:
           BND_MODEL_DEEPSEEK: ${{ vars.BND_MODEL_DEEPSEEK }}
         run: |
           python -m src.bnd.council_daily --mode live --data-dir data --markets "$MARKETS" \
-            --council "$COUNCIL" ${NEWS:+--news "$NEWS" --events extra/economic.csv} \
+            --council "$COUNCIL" ${NEWS:+--news "$NEWS" --events extra/economic.csv --roles-state state/roluri-stare.json} \
             --registry state/registry.sqlite --costs state/costs.sqlite \
             --round-budget 0.60 --daily-budget "${TEST_CAP:-${DAILY_CAP:-3.00}}" --monthly-budget "${MONTHLY_CAP:-75}" \
             --audit-log state/audit.jsonl --report state/raport.md --report-short state/raport-scurt.md \
@@ -230,6 +230,7 @@ jobs:
             if [ "$LIVE" = true ]; then
               cp ../state/registry.sqlite ../state/costs.sqlite .
               if [ -f ../state/audit.jsonl ]; then cp ../state/audit.jsonl .; fi
+              if [ -f ../state/roluri-stare.json ]; then cp ../state/roluri-stare.json .; fi
               if [ -s ../state/analiza.json ]; then cp ../state/analiza.json consiliu/analiza.json; fi
               if [ -f ../state/raport.json ]; then cp ../state/raport.json consiliu/LATEST.json; fi
               cp ../state/raport.md "consiliu/${day}.md"

@@ -62,7 +62,7 @@ def test_runner_trades_given_signals_and_leaves_undecided_alone(tmp_path):
 
 def test_signals_file_is_validated(tmp_path):
     bad = tmp_path / "s.json"
-    bad.write_text(json.dumps({"signals": {"BITCOIN": 2}}))
+    bad.write_text(json.dumps({"signals": {"BITCOIN": 2.5}}))
     with pytest.raises(ValueError):
         paper_runner._read_signals(bad)
     bad.write_text("nu e json")

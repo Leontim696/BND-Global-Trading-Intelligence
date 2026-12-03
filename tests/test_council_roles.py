@@ -50,9 +50,10 @@ def run(votes, news=NEWS, confidence=0.75, config=CONFIG, events=EVENTS):
 
 
 def test_the_shipped_config_gives_each_ai_its_own_role():
-    roles = {a: r["rol"] for a, r in CONFIG["agenti"].items()}
-    assert roles == {"grok": "stiri", "claude": "avocatul_diavolului", "gpt": "evenimente", "gemini": "a_doua_opinie"}
-    assert CONFIG["oprit"] is False and "deepseek" not in CONFIG["agenti"]
+    assert CONFIG["atribuire"] == {"grok": "stiri", "claude": "avocatul_diavolului", "gpt": "evenimente",
+                                   "gemini": "a_doua_opinie"}
+    assert CONFIG["oprit"] is False and "deepseek" not in CONFIG["atribuire"]
+    assert CONFIG["rotatie"]["activ"] and CONFIG["levier"]["activ"]
 
 
 def test_each_role_sees_only_its_own_material():
@@ -84,19 +85,23 @@ def test_who_is_asked_depends_on_the_role():
     assert "gpt" not in ctx and out["news"]["skipped"]["gpt"] == "fără evenimente cu impact mare"
 
 
+def _cfg(**over):
+    raw = json.loads(cr.CONFIG.read_text(encoding="utf-8"))
+    raw.update(over)
+    return raw
+
+
 def test_rules_change_from_the_config_but_deepseek_cannot_be_configured(tmp_path):
     path = tmp_path / "r.json"
-    cfg = {"oprit": False, "agenti": {"grok": {"activ": True, "rol": "evenimente", "efect": "blocare"},
-                                      "claude": {"activ": False, "rol": "stiri", "efect": "blocare"}}}
-    path.write_text(json.dumps(cfg))
+    raw = _cfg(atribuire={"grok": "evenimente", "claude": "stiri"}, inactivi=["claude"])
+    raw["roluri"]["evenimente"]["efect"] = "blocare"
+    path.write_text(json.dumps(raw))
     config = cr.load_config(path)
     out, ctx = run({"deepseek": Vote.BUY, "grok": Vote.SELL, "claude": Vote.SELL}, config=config)
     assert "CPI" in ctx["grok"] and "claude" not in ctx and out["news"]["blocked_by"] == ["grok"]
-    cfg["agenti"]["deepseek"] = {"activ": True, "rol": "stiri", "efect": "niciunul"}
-    path.write_text(json.dumps(cfg))
-    with pytest.raises(cr.ConfigError):
-        cr.load_config(path)
-    for bad in ({"oprit": "nu", "agenti": {}}, {"oprit": False, "agenti": {"gpt": {"rol": "ghicitor", "efect": "blocare"}}}):
+    for bad in (_cfg(atribuire={"deepseek": "stiri"}), _cfg(oprit="nu"), _cfg(atribuire={"gpt": "ghicitor"}),
+                _cfg(atribuire={"gpt": "stiri", "grok": "stiri"}), _cfg(inactivi=["deepseek"]),
+                _cfg(levier={"activ": True, "incredere_1_5x": 0.95, "incredere_2x": 0.9})):
         path.write_text(json.dumps(bad))
         with pytest.raises(cr.ConfigError):
             cr.load_config(path)
@@ -127,7 +132,8 @@ def test_end_to_end_signal_reaches_the_hybrid_account(tmp_path, capsys):
     report = cd.run_markets(data, ["SP500", "GOLD"], cd.simulated_gateway(), registry, now, Decimal("0.6"),
                             news={"markets": {"SP500": NEWS}}, roles=CONFIG, events=EVENTS)
     meta = registry.meta(f"{now.date()}:SP500")
-    assert meta["council_mode"] == "roluri" and meta["signal"] in (-1.0, -0.5, 0.0, 0.5, 1.0)
+    assert meta["council_mode"] == "roluri" and meta["signal"] in (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0)
+    assert meta["leverage"] in (1.0, 1.5, 2.0)
     assert build_signals(registry, ["SP500"], str(now.date()))["signals"]["SP500"] == meta["signal"]
     assert "rol" in cd.render(report)
     stopped = tmp_path / "stop.json"
@@ -165,3 +171,145 @@ def test_unreachable_or_hostile_feeds_are_reported_not_silenced():
     bomb = b'<?xml version="1.0"?><!DOCTYPE r [<!ENTITY a "aaaa">]><rss><channel><item><title>&a;</title></item></channel></rss>'
     with pytest.raises(ValueError):
         nf.parse_rss(bomb, NOW)
+
+
+# --- levierul, rotația, analiza tehnică (cerute pe 3.12.2026) ---------------------------------------------------
+
+def run_lev(confidence, rule_signal, votes=None, config=CONFIG):
+    seen = []
+    g = AIGateway(GatewayMode.MOCK)
+    for agent in AGENTS:
+        g.register(agent, Fixed(agent, (votes or {}).get(agent, Vote.HOLD), confidence, seen))
+    out = cr.run(CouncilRunner(g, sleep=lambda _: None), "stock", "AAPL", "PREȚURI", Decimal("0.6"),
+                 {"status": "nimic nou", "items": []}, config, [], NOW, rule_signal=rule_signal,
+                 decider_context="PREȚURI\n\nLEVIER")
+    return out, dict(seen)
+
+
+def test_leverage_needs_high_confidence_the_rule_agreeing_and_no_objection():
+    assert cr.leverage_factor(CONFIG, 0.95, 1, 1) == 2.0 and cr.leverage_factor(CONFIG, 0.85, -1, -1) == 1.5
+    assert cr.leverage_factor(CONFIG, 0.79, 1, 1) == 1.0
+    assert cr.leverage_factor(CONFIG, 0.95, 0, 1) == 1.0 and cr.leverage_factor(CONFIG, 0.95, -1, 1) == 1.0
+    out, ctx = run_lev(0.95, 1, {"deepseek": Vote.BUY, "claude": Vote.BUY})
+    assert out["signal"] == 2.0 and out["leverage"] == 2.0 and "levier 2×" in out["decision"].reasons[-1]
+    assert ctx["deepseek"].endswith("LEVIER") and "LEVIER" not in ctx["gemini"]
+    out, _ = run_lev(0.95, 1, {"deepseek": Vote.BUY, "claude": Vote.SELL})       # avocatul blochează
+    assert out["signal"] == 0.0 and out["leverage"] == 1.0
+    off = {**CONFIG, "levier": {**CONFIG["levier"], "activ": False}}
+    assert run_lev(0.95, 1, {"deepseek": Vote.BUY}, off)[0]["signal"] == 1.0 and cr.leverage_text(off) is None
+
+
+def test_signals_up_to_two_reach_the_account_but_not_beyond():
+    from src.bnd.crypto_signals import signal_from_meta
+    assert signal_from_meta({"signal": 2.0}) == 2.0 and signal_from_meta({"signal": -7}) == -2.0
+    assert signal_from_meta({"net": 5}) == 1.0                  # consiliul vechi rămâne la ±1
+
+
+def test_signal_file_accepts_leverage_up_to_two(tmp_path):
+    from src.bnd import paper_runner
+    path = tmp_path / "s.json"
+    path.write_text(json.dumps({"signals": {"GOLD": 2.0, "SP500": -1.5}}))
+    assert paper_runner._read_signals(path) == {"GOLD": 2.0, "SP500": -1.5}
+    path.write_text(json.dumps({"signals": {"GOLD": 2.5}}))
+    with pytest.raises(ValueError):
+        paper_runner._read_signals(path)
+
+
+def _registry_with(tmp_path, rows):
+    """rows: (zi, simbol, net DeepSeek, mișcare, {agent: eticheta rolului}, blocați, reduși, {agent: vot})."""
+    import sqlite3
+    reg = DecisionRegistry(tmp_path / "reg.sqlite")
+    db = sqlite3.connect(reg.path)
+    for day, symbol, side, move, roles, blocked, reduced, votes in rows:
+        did = f"{day}:{symbol}"
+        meta = {"council_mode": "roluri", "net_before_review": side, "roles": roles,
+                "news": {"blocked_by": blocked, "reduced_by": reduced}}
+        cols = [c[1] for c in db.execute("PRAGMA table_info(decisions)")]
+        values = {"id": did, "symbol": symbol, "vote": "HOLD", "uncertain": 0, "outcome_return": move,
+                  "meta": json.dumps(meta), "horizon_days": 5, "settled_at": day, "time": day + "T21:40:00+00:00",
+                  "price": 1.0, "rule": "majority", "outcome_price": 1.0 + move}
+        keep = {k: v for k, v in values.items() if k in cols}
+        db.execute(f"INSERT INTO decisions ({','.join(keep)}) VALUES ({','.join('?' * len(keep))})", list(keep.values()))
+        vcols = [c[1] for c in db.execute("PRAGMA table_info(votes)")]
+        for agent, vote in votes.items():
+            v = {"decision_id": did, "agent": agent, "stage": "initial", "vote": vote, "confidence": 0.7,
+                 "reasoning": "", "model": "x"}
+            v = {k: x for k, x in v.items() if k in vcols}
+            db.execute(f"INSERT INTO votes ({','.join(v)}) VALUES ({','.join('?' * len(v))})", list(v.values()))
+    db.commit()
+    db.close()
+    return reg.path
+
+
+ROLES_LBL = {"grok": "știri", "claude": "avocatul diavolului", "gpt": "evenimente economice",
+             "gemini": "a doua opinie", "deepseek": "decide"}
+
+
+def test_a_role_holder_who_cuts_winners_swaps_with_the_second_opinion(tmp_path):
+    from datetime import date
+    from src.bnd import role_rotation as rr
+    # Claude a blocat 6 cumpărări care apoi au crescut cu 2%: a tăiat câștiguri.
+    rows = [(f"2026-12-0{d}", f"M{d}", 1, 0.02, ROLES_LBL, ["claude"], [], {"gemini": "BUY"}) for d in range(4, 10)]
+    reg = _registry_with(tmp_path, rows)
+    state = tmp_path / "stare.json"
+    today = date(2026, 12, 15)
+    rr.save_state(state, {**rr.load_state(None, CONFIG, date(2026, 12, 4))})
+    assignment, changes, values = rr.step(reg, state, CONFIG, today)
+    assert values["claude"]["evenimente"] == 6 and values["claude"]["valoare"] < 0
+    assert values["gemini"]["valoare"] > 0                      # a doua opinie a votat corect BUY
+    assert assignment["claude"] == "a_doua_opinie" and assignment["gemini"] == "avocatul_diavolului"
+    assert len(changes) == 2 and json.loads(state.read_text())["din"]["claude"] == "2026-12-15"
+    # A doua zi: deciziile vechi nu mai contează pentru noul rol, deci nu se mai schimbă nimic.
+    assert rr.step(reg, state, CONFIG, date(2026, 12, 16))[1] == []
+
+
+def test_rotation_waits_for_enough_events_and_days_and_the_owner_wins(tmp_path):
+    from datetime import date
+    from src.bnd import role_rotation as rr
+    rows = [(f"2026-12-0{d}", f"M{d}", 1, 0.02, ROLES_LBL, ["claude"], [], {}) for d in range(4, 8)]   # doar 4
+    reg = _registry_with(tmp_path, rows)
+    state = tmp_path / "stare.json"
+    rr.save_state(state, rr.load_state(None, CONFIG, date(2026, 12, 4)))
+    assert rr.step(reg, state, CONFIG, date(2026, 12, 15))[1] == []
+    # Doi slabi: își rotesc rolurile între ei.
+    st = rr.load_state(None, CONFIG, date(2026, 12, 1))
+    vals = {"grok": {"valoare": -0.1, "evenimente": 9}, "gpt": {"valoare": -0.05, "evenimente": 9},
+            "claude": {"valoare": 0.2, "evenimente": 9}, "gemini": {"valoare": -0.3, "evenimente": 2}}
+    changes = rr.rotate(st, vals, CONFIG, date(2026, 12, 10))
+    assert st["atribuire"]["grok"] == "evenimente" and st["atribuire"]["gpt"] == "stiri" and len(changes) == 2
+    # Prea devreme după o schimbare (pauza de 3 zile): nimic.
+    assert rr.rotate(st, vals, CONFIG, date(2026, 12, 11)) == []
+    # Proprietarul schimbă atribuirea din config: starea pornește de la ea.
+    owner = {**CONFIG, "atribuire": {"grok": "a_doua_opinie", "claude": "avocatul_diavolului", "gpt": "evenimente",
+                                     "gemini": "stiri"}}
+    rr.save_state(state, st)
+    assert rr.load_state(state, owner, date(2026, 12, 12))["atribuire"] == owner["atribuire"]
+    off = {**CONFIG, "rotatie": {**CONFIG["rotatie"], "activ": False}}
+    assert rr.rotate(rr.load_state(None, CONFIG, date(2026, 12, 1)), vals, off, date(2026, 12, 10)) == []
+
+
+def test_the_decider_gets_fibonacci_and_the_other_indicators(tmp_path):
+    from src.bnd import technical
+    from src.bnd.council_context import build_context
+    write_markets(tmp_path, ["SP500"], days=300)
+    candles = load_csv(tmp_path / "SP500.csv")
+    fib = technical.fibonacci(candles)
+    assert fib and set(fib["levels"]) >= {"38.2%", "50.0%", "61.8%", "ext 161.8%"}
+    assert min(fib["low"], fib["high"]) <= fib["levels"]["50.0%"] <= max(fib["low"], fib["high"])
+    text = build_context("SP500", candles, extended=True, leverage="REGULA LEVIER")
+    for word in ("Fibonacci", "MACD", "Bollinger", "ATR", "Stochastic", "ADX", "suport", "pivot", "Volum"):
+        assert word in text, word
+    assert text.endswith("REGULA LEVIER") and "Fibonacci" not in build_context("SP500", candles)
+    assert technical.fibonacci(candles[:10]) is None and technical.macd([1.0] * 10) is None
+
+
+def test_daily_run_rotates_and_reports_roles(tmp_path):
+    write_markets(tmp_path, ["SP500", "GOLD"], days=300)
+    data = {m: load_csv(tmp_path / f"{m}.csv") for m in ("SP500", "GOLD")}
+    now = data["SP500"][-1].open_time + timedelta(days=1)
+    registry = DecisionRegistry(tmp_path / "r.sqlite")
+    state = tmp_path / "stare.json"
+    report = cd.run_markets(data, ["SP500"], cd.simulated_gateway(), registry, now, Decimal("0.6"),
+                            news={"markets": {}}, roles=CONFIG, events=[], roles_state=str(state))
+    assert report["rotation"]["assignment"] == CONFIG["atribuire"] and state.exists()
+    assert "Roluri azi:" in cd.render(report) and "Roluri azi:" in cd.render_short(report)

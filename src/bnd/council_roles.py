@@ -45,36 +45,97 @@ class ConfigError(ValueError):
     pass
 
 
+def _rule(name, rule) -> dict:
+    conf = rule.get("incredere_minima", 0.6) if isinstance(rule, dict) else None
+    if (not isinstance(rule, dict) or rule.get("efect") not in EFFECTS
+            or rule.get("declansare", "contra") not in TRIGGERS
+            or not isinstance(conf, (int, float)) or isinstance(conf, bool) or not 0 <= conf <= 1):
+        raise ConfigError(f"reguli invalide pentru rolul {name}: {rule}")
+    return {"efect": rule["efect"], "declansare": rule.get("declansare", "contra"), "incredere_minima": float(conf)}
+
+
 def load_config(path=None) -> dict:
     """Citește și verifică fișierul; orice greșeală = ConfigError (apelanții opresc apelurile plătite)."""
     try:
         raw = json.loads(Path(path or CONFIG).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise ConfigError(f"config/roluri_ai.json nu se poate citi: {exc}") from exc
-    if not isinstance(raw, dict) or not isinstance(raw.get("agenti"), dict) or not isinstance(raw.get("oprit"), bool):
-        raise ConfigError("config/roluri_ai.json: lipsesc „oprit” (true/false) sau „agenti”")
-    agents = {}
-    for name, rule in raw["agenti"].items():
-        if name == DECIDER:
-            raise ConfigError("DeepSeek decide și nu se configurează în roluri")
-        if name not in AGENTS or not isinstance(rule, dict):
-            raise ConfigError(f"agent necunoscut sau reguli invalide: {name}")
-        conf = rule.get("incredere_minima", 0.6)
-        if (rule.get("rol") not in ROLES or rule.get("efect") not in EFFECTS
-                or rule.get("declansare", "contra") not in TRIGGERS or not isinstance(rule.get("activ", True), bool)
-                or not isinstance(conf, (int, float)) or not 0 <= conf <= 1):
-            raise ConfigError(f"reguli invalide pentru {name}: {rule}")
-        agents[name] = {"activ": rule.get("activ", True), "rol": rule["rol"], "efect": rule["efect"],
-                        "declansare": rule.get("declansare", "contra"), "incredere_minima": float(conf)}
-    return {"oprit": raw["oprit"], "agenti": agents}
+    if not isinstance(raw, dict) or not isinstance(raw.get("oprit"), bool) \
+            or not isinstance(raw.get("roluri"), dict) or not isinstance(raw.get("atribuire"), dict):
+        raise ConfigError("config/roluri_ai.json: lipsesc „oprit”, „roluri” sau „atribuire”")
+    roles = {}
+    for name, rule in raw["roluri"].items():
+        if name not in ROLES:
+            raise ConfigError(f"rol necunoscut: {name}")
+        roles[name] = _rule(name, rule)
+    assignment = {}
+    for agent, role in raw["atribuire"].items():
+        if agent == DECIDER:
+            raise ConfigError("DeepSeek decide și nu primește alt rol")
+        if agent not in AGENTS or role not in roles:
+            raise ConfigError(f"atribuire invalidă: {agent} → {role}")
+        assignment[agent] = role
+    if len(set(assignment.values())) != len(assignment):
+        raise ConfigError("două AI-uri au același rol")
+    inactive = raw.get("inactivi", [])
+    if not isinstance(inactive, list) or any(a not in assignment for a in inactive):
+        raise ConfigError("„inactivi” trebuie să fie o listă de AI-uri din atribuire")
+    rot, lev = raw.get("rotatie", {}), raw.get("levier", {})
+    try:
+        rotation = {"activ": bool(rot.get("activ", False)), "min_evenimente": int(rot.get("min_evenimente", 5)),
+                    "pauza_zile": int(rot.get("pauza_zile", 3))}
+        leverage = {"activ": bool(lev.get("activ", False)), "incredere_1_5x": float(lev.get("incredere_1_5x", 0.8)),
+                    "incredere_2x": float(lev.get("incredere_2x", 0.9)),
+                    "cere_regula_de_acord": bool(lev.get("cere_regula_de_acord", True))}
+    except (TypeError, ValueError, AttributeError) as exc:
+        raise ConfigError(f"„rotatie” sau „levier” invalid: {exc}") from exc
+    if rotation["min_evenimente"] < 1 or rotation["pauza_zile"] < 0 or \
+            not 0 <= leverage["incredere_1_5x"] <= leverage["incredere_2x"] <= 1:
+        raise ConfigError("praguri invalide în „rotatie” sau „levier”")
+    return {"oprit": raw["oprit"], "roluri": roles, "atribuire": assignment, "inactivi": list(inactive),
+            "rotatie": rotation, "levier": leverage}
+
+
+def rules_for(config: dict, assignment: dict | None = None) -> dict:
+    """{agent: reguli + rol} pentru AI-urile active, după atribuirea curentă (rotația o poate schimba)."""
+    assignment = assignment or config["atribuire"]
+    return {a: {**config["roluri"][r], "rol": r} for a, r in assignment.items() if a not in config["inactivi"]}
 
 
 def stopped(path=None) -> tuple[bool, str]:
     """(oprit?, motiv) pentru poarta testului; un fișier greșit oprește tot ce se plătește."""
     try:
+        raw = json.loads(Path(path or CONFIG).read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and raw.get("oprit") is True:   # oprirea merge chiar dacă restul fișierului e greșit
+            return True, "oprit din config/roluri_ai.json"
+    except (OSError, ValueError):
+        pass
+    try:
         return (True, "oprit din config/roluri_ai.json") if load_config(path)["oprit"] else (False, "")
     except ConfigError as exc:
         return True, str(exc)
+
+
+# --- levierul ------------------------------------------------------------------------------------------------
+
+def leverage_factor(config: dict, confidence: float, rule_signal: int, side: int) -> float:
+    lev = config["levier"]
+    if not lev["activ"] or not side or (lev["cere_regula_de_acord"] and rule_signal != side):
+        return 1.0
+    if confidence >= lev["incredere_2x"]:
+        return 2.0
+    return 1.5 if confidence >= lev["incredere_1_5x"] else 1.0
+
+
+def leverage_text(config: dict) -> str | None:
+    lev = config["levier"]
+    if not lev["activ"]:
+        return None
+    return (f"Ești AI-ul care decide. Încrederea ta stabilește mărimea poziției: de la {lev['incredere_1_5x']:.2f} în sus "
+            f"poziția poate folosi levier 1,5×, de la {lev['incredere_2x']:.2f} în sus 2×"
+            + (", doar dacă regula contului indică același sens" if lev["cere_regula_de_acord"] else "")
+            + ". Dă încredere mare doar când indicatorii converg clar (trend, Fibonacci, MACD, suport/rezistență); "
+            "altfel rămâi sub prag. Limitele de risc ale contului se aplică oricum.")
 
 
 # --- calendarul economic -------------------------------------------------------------------------------------
@@ -149,7 +210,10 @@ def _decision(signal: float, vote, notes: list) -> CouncilDecision:
 
 
 def run(runner, asset_class: str, market: str, context: str, round_budget, news_entry: dict | None,
-        config: dict, events=(), now: datetime | None = None) -> dict:
+        config: dict, events=(), now: datetime | None = None, rule_signal: int = 0,
+        assignment: dict | None = None, decider_context: str | None = None) -> dict:
+    """``context`` = prețurile (cu analiza tehnică); ``decider_context`` = același text plus regula levierului
+    (doar pentru DeepSeek); ``assignment`` = atribuirea curentă după rotație."""
     budget = runner.new_budget(round_budget)
     records, opinions = {}, {}
 
@@ -159,10 +223,10 @@ def run(runner, asset_class: str, market: str, context: str, round_budget, news_
             if response is not None:
                 opinions[record["agent"]] = response.to_opinion()
 
-    ask(DECIDER, context)
+    ask(DECIDER, decider_context or context)
     decider = opinions.get(DECIDER)
     side = _side(getattr(decider, "vote", None))
-    rules = {a: r for a, r in config["agenti"].items() if r["activ"]}
+    rules = rules_for(config, assignment)
     skipped = {}
     coming = upcoming(events, market, asset_class, now) if now else []
     for agent, rule in rules.items():
@@ -186,9 +250,12 @@ def run(runner, asset_class: str, market: str, context: str, round_budget, news_
     effects = {a: rules[a]["efect"] for a in rules if triggered(rules[a], side, opinions.get(a))}
     blocked = sorted(a for a, e in effects.items() if e == "blocare")
     reduced = sorted(a for a, e in effects.items() if e == "reducere")
-    signal = 0.0 if blocked else (side * 0.5 if reduced else float(side))
+    factor = 1.0 if (blocked or reduced) else leverage_factor(config, getattr(decider, "confidence", 0.0),
+                                                              rule_signal, side)
+    signal = 0.0 if blocked else (side * 0.5 if reduced else side * factor)
     notes = ([f"blocat de: {', '.join(blocked)}"] if blocked else []) + (
-        [f"redus la jumătate de: {', '.join(reduced)}"] if reduced and not blocked else [])
+        [f"redus la jumătate de: {', '.join(reduced)}"] if reduced and not blocked else []) + (
+        [f"levier {factor:g}×"] if factor > 1 else [])
     for agent in AGENTS:
         records.setdefault(agent, {"agent": agent, "status": "neintrebat", "attempts": []})
     council = FusionCouncil()
@@ -205,7 +272,7 @@ def run(runner, asset_class: str, market: str, context: str, round_budget, news_
         "decision": _decision(signal, getattr(decider, "vote", None), notes),
         "net": (signal > 0) - (signal < 0), "net_before_review": side,
         "review": "blocat" if blocked else ("redus" if reduced else None),
-        "signal": signal,
+        "signal": signal, "leverage": factor,
         "news": {"status": (news_entry or {}).get("status", "lipsă"), "items": len((news_entry or {}).get("items", [])),
                  "blocked_by": blocked, "reduced_by": reduced, "skipped": skipped, "events": len(coming)},
         "roles": roles, "note": None,
