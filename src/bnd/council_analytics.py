@@ -62,10 +62,24 @@ def _stale_ids(db) -> set:
     return ids
 
 
+def _split_ids(db) -> set:
+    """Deciziile închise peste o divizare de acțiuni (de ex. ITA 3:1 pe 7.11.2026): prețul de închidere e pe altă
+    scară decât cel de intrare, deci „−66%” nu e o mișcare reală. La crypto nu se aplică (acolo saltul e posibil)."""
+    from .splits import OPEN_GAP_EXCLUDED, OPEN_GAP_RATIOS, OPEN_GAP_TOLERANCE, _match
+    ids = set()
+    for decision_id, symbol, outcome in db.execute(
+            "SELECT id, symbol, outcome_return FROM decisions WHERE outcome_return IS NOT NULL"):
+        if _asset_class(symbol) in OPEN_GAP_EXCLUDED or outcome <= -1:
+            continue
+        if _match(1 / (1 + outcome), OPEN_GAP_RATIOS, OPEN_GAP_TOLERANCE):
+            ids.add(decision_id)
+    return ids
+
+
 def _rows(path, include_incomplete: bool = False, since: str | None = None, until: str | None = None):
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
-        skip = _stale_ids(db) | (set() if include_incomplete else _incomplete_ids(db))
+        skip = _stale_ids(db) | _split_ids(db) | (set() if include_incomplete else _incomplete_ids(db))
         decisions = {r[0]: {"symbol": r[1], "vote": r[2], "uncertain": bool(r[3]),
                             "outcome": r[4], "meta": json.loads(r[5] or "{}"), "votes": {},
                             "day": r[0][:10], "horizon": r[6]}

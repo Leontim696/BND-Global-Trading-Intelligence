@@ -84,7 +84,7 @@ def run(runner, asset_class: str, market: str, context: str, round_budget, rule_
     if second:
         step(second)
     voters = {a: opinions[a].vote for a in VOTERS if a in opinions}
-    net = sum(_side(v) for v in voters.values())
+    net = before = sum(_side(v) for v in voters.values())
     note = None
     if abs(net) >= FULL_POSITION_NET:
         step(["claude"])
@@ -102,7 +102,7 @@ def run(runner, asset_class: str, market: str, context: str, round_budget, rule_
         "complete": all(a in opinions for a in asked),
         "agents": records, "spent_usd": str(budget.spent), "round_budget_usd": str(budget.round_usd),
         "council": council, "audit": council.audit_log(),
-        "decision": decision(net, voters, note), "net": net, "review": note,
+        "decision": decision(net, voters, note), "net": net, "net_before_review": before, "review": note,
         "roles": {a: (ROLES[a] if a in asked else "neîntrebat") for a in AGENTS},
         "note": None,
     }
