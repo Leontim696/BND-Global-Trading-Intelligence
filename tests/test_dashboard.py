@@ -1,5 +1,7 @@
 """Datele aplicației de pe telefon: doar citire, fără rețea."""
 
+import json
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -380,3 +382,37 @@ def test_comutator_de_limba_ro_de_en():
     assert 'id="lang"' in t and 'const LANGS = ["ro", "de", "en"]' in t and "translateTree(document.body)" in t
     assert t.index('id="lang"') < t.index('id="pal-btn"')          # lângă lupă
     assert '"Formații AI": ["KI-Formationen", "AI formations"]' in t
+
+
+def test_the_app_shows_deepseeks_daily_journal_and_the_roles(tmp_path):
+    # Cerut pe 3.12.2026: câștigul lui DeepSeek pe fiecare zi, tranzacțiile, rolurile AI și piețele scoase (ITA).
+    from src.bnd import dashboard
+    j = tmp_path / "jurnal"
+    j.mkdir()
+    (j / "zile.csv").write_text("zi,deepseek_pnl_usd,deepseek_cumulat_usd,pozitii,expunere_usd\n"
+                                "2026-12-04,0.00,0.00,10,1000\n2026-12-05,12.50,12.50,11,1100\n"
+                                "2026-12-06,-4.00,8.50,9,900\n", encoding="utf-8")
+    (j / "tranzactii.csv").write_text(
+        "piata,deschisa,inchisa,stare,directie,semnal,miza_usd,pret_intrare,pret_iesire,zile,rezultat_usd,"
+        "rezultat_pct,incredere,redusa_de,motiv,stiri\n"
+        "GOLD,2026-12-04,2026-12-06,închisă,cumpărare (long),2.0,200.00,100,104,2,8.00,4.00,0.92,,trend clar,Aurul urcă\n"
+        "SP500,2026-12-05,,deschisă,vânzare (short),-1.0,100.00,50,49,,2.00,2.00,0.7,gpt,,\n", encoding="utf-8")
+    out = dashboard.read_journal(j)
+    assert out["exists"] and out["total"] == 8.5 and (out["wins"], out["losses"]) == (1, 1)
+    assert out["closed"] == 1 and out["open_now"] == 1 and out["stake"] == 100.0
+    assert out["trades"][0]["market"] == "SP500" and out["trades"][0]["open"]       # cele deschise primele
+    assert out["trades"][1]["signal"] == 2.0 and out["trades"][1]["reason"] == "trend clar"
+    assert dashboard.read_journal(tmp_path / "lipsa") == {"exists": False}
+    state = tmp_path / "stare.json"
+    from src.bnd import council_roles
+    base = council_roles.load_config()["atribuire"]
+    swapped = {**base, "claude": "a_doua_opinie", "gemini": "avocatul_diavolului"}
+    state.write_text(json.dumps({"baza": base, "atribuire": swapped, "din": {"claude": "2026-12-10"},
+                                 "istoric": [{"zi": "2026-12-10", "schimbari": ["claude: ... → ..."]}]}))
+    roles = dashboard.read_roles(None, state)
+    assert roles["assignment"]["claude"] == "a doua opinie" and roles["history"][0]["zi"] == "2026-12-10"
+    assert "ITA" in roles["retired"] and roles["leverage"]["incredere_2x"] == 0.9 and roles["decider"] == "deepseek"
+    html = dashboard.render({"journal": out, "roles": roles}, "<script>const DATA = /*DATA*/null;</script>")
+    assert "trend clar" in html and "avocatul diavolului" in html
+    template = (Path(__file__).resolve().parents[1] / "src" / "bnd" / "dashboard_template.html").read_text(encoding="utf-8")
+    assert '["jurnal","Jurnal"]' in template and "function journalView()" in template and "rolesBlock()" in template
