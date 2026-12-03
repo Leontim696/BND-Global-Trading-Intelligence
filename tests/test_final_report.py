@@ -146,3 +146,22 @@ def test_unified_account_is_compared_with_the_rules_only_control_on_the_same_win
     assert fr.main(["--unic", str(unic), "--registry", str(registry), "--control", str(ctrl_path), "--out", str(tmp_path / "r")]) == 0
     md = (tmp_path / "r.md").read_text(encoding="utf-8")
     assert "Reguli matematice (doar reguli, control)" in md and "a adus un plus" in md
+
+
+def test_daily_ai_costs_per_day_and_per_agent(tmp_path):
+    import sqlite3
+    from datetime import date
+    from src.bnd.final_report import cost_blocks, daily_costs
+    path = tmp_path / "costs.sqlite"
+    db = sqlite3.connect(path)
+    db.execute("CREATE TABLE usage_records (id INTEGER, agent TEXT, model TEXT, input_tokens INT, output_tokens INT,"
+               " cost_usd TEXT, timestamp TEXT)")
+    db.executemany("INSERT INTO usage_records VALUES (NULL, ?, 'm', 0, 0, ?, ?)", [
+        ("deepseek", "0.10", "2026-12-04T21:40:00"), ("gpt", "0.50", "2026-12-04T21:41:00"),
+        ("deepseek", "0.30", "2026-12-05T21:40:00"), ("gpt", "9.99", "2026-11-30T21:40:00")])
+    db.commit()
+    db.close()
+    c = daily_costs(path, date(2026, 12, 4), date(2026, 12, 17))
+    assert c["count"] == 2 and round(c["mean"], 2) == 0.45 and round(c["max"], 2) == 0.60
+    assert list(c["agents"]) == ["gpt", "deepseek"] and round(c["agents"]["deepseek"]["per_call"], 2) == 0.20
+    assert "0.45 $ pe zi" in cost_blocks(c)[0] and daily_costs(tmp_path / "lipsa.sqlite") is None
