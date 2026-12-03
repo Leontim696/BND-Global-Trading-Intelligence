@@ -65,6 +65,7 @@ Generat cu `python -m src.bnd.instruments`. Nu e o recomandare de produs sau bro
 | RTX | stock | RTX | – | RTX (CFD pe acțiune) | 20.00% | 0.050% |
 | GENERAL_DYNAMICS | stock | GENERAL_DYNAMICS | – | GENERAL_DYNAMICS (CFD pe acțiune) | 20.00% | 0.050% |
 | L3HARRIS | stock | L3HARRIS | – | L3HARRIS (CFD pe acțiune) | 20.00% | 0.050% |
+| HUNTINGTON | stock | HUNTINGTON | – | HUNTINGTON (CFD pe acțiune) | 20.00% | 0.050% |
 | ITA | stock | ITA | – | ITA (CFD pe acțiune) | 20.00% | 0.050% |
 | TRX | crypto | TRX spot | – | TRXUSD | 50.00% | 0.150% |
 | DOGE | crypto | DOGE spot | – | DOGEUSD | 50.00% | 0.250% |

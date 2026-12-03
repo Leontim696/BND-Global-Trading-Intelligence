@@ -33,11 +33,12 @@ def split_markets(markets) -> dict:
     markets = list(markets)
     if not all(re.fullmatch(r"[A-Z0-9_]{1,20}", m) for m in markets):
         raise ValueError("Nume de piață invalid (doar litere mari, cifre și _)")
-    from .universe import DEFENSE_NAMES, STOCK_UNIVERSE
+    from .universe import DEFENSE_UNIVERSE, STOCK_UNIVERSE
     stock_names = {m.name for m in STOCK_UNIVERSE}
+    defense_names = {m.name for m in DEFENSE_UNIVERSE}     # și cele retrase, cât încă se descarcă prețul
     binance = [m for m in markets if m in EXTRA]
     yahoo = [m for m in markets if m in YAHOO_CRYPTO]
-    defense = [m for m in markets if m in DEFENSE_NAMES]
+    defense = [m for m in markets if m in defense_names]
     stocks = [m for m in markets if m in stock_names and m not in defense]
     return {"etf": [m for m in markets if m not in binance and m not in yahoo and m not in defense
                     and m not in stocks],

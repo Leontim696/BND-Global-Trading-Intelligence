@@ -182,3 +182,35 @@ def test_a_block_entry_in_the_signals_file_keeps_the_hybrid_account_flat_on_that
     assert all(last["weights"][n] == 0.0 for n in blocked)
     assert set(last["risk_actions"]) == set(blocked)
     assert not any(o["market"] in blocked for o in last["orders"])
+
+
+def test_a_retired_market_is_never_opened_and_an_old_position_is_closed(tmp_path, monkeypatch):
+    # ITA a fost scos pe 3.12.2026 (divizarea 3:1 dădea rezultate false); a intrat HUNTINGTON.
+    from src.bnd import universe
+    assert "ITA" in universe.RETIRED and "HUNTINGTON" in universe.DEFENSE_NAMES
+    monkeypatch.setitem(universe.RETIRED, "UP", "test")
+    data = make_data()
+    engine = PaperEngine.create(tmp_path / "paper.sqlite", 10_000.0, currency="USD",
+                                limits=EngineLimits(), now=START)
+    config = RunnerConfig(portfolio=PortfolioConfig(vol_lookback=20))
+    report = run_daily(engine, data, MARKETS, lambda: None, config, "ai_council",
+                       now_after(data), given_signals={"UP": 1.0, "DOWN": -1.0})
+    sides = {o["market"]: o["side"] for o in report["orders"]}
+    assert "UP" not in sides and sides["DOWN"] == "SELL" and report["retired"] == {"UP": "test"}
+
+    class Held:
+        def positions(self):
+            return [{"symbol": "UP", "quantity": 3.0}]
+    weights, retired = paper_runner.close_retired(Held(), {"UP": 0.4, "DOWN": -0.2})
+    assert weights == {"UP": 0.0, "DOWN": -0.2} and "UP" in retired
+
+
+def test_the_council_skips_retired_markets(tmp_path, capsys):
+    from tests.test_multi_market_cli import write_markets
+    from src.bnd import council_daily
+    write_markets(tmp_path, ["SP500", "ITA"], days=300)
+    assert council_daily.main(["--data-dir", str(tmp_path), "--registry", str(tmp_path / "r.sqlite"),
+                               "--markets", "SP500,ITA", "--json", str(tmp_path / "r.json")]) == 0
+    assert "ITA" in capsys.readouterr().err
+    report = json.loads((tmp_path / "r.json").read_text())
+    assert [m["market"] for m in report["markets"]] == ["SP500"]
