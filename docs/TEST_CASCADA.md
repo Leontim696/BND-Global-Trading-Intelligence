@@ -16,6 +16,12 @@ motorul; AI-urile filtrează și verifică, fiecare cu rolul lui (`src/bnd/counc
 - **Conturile:** contul unic (reguli + consiliu în cascadă) și contul de control „Reguli matematice” (doar reguli)
   continuă de unde au rămas; comparația se face pe fereastra testului (`final_report --start`).
   Cele 42 de formații stau pe pauză: au nevoie de votul tuturor celor 5 agenți.
+- **Vetoul lui Claude** (opus): decizia primește `risk_action = BLOCK_ENTRY`, iar contul unic nu deschide, nu întoarce
+  și nu mărește poziția pe acea piață, nici din partea regulii (`src/bnd/risk_actions.py`).
+- **Calitatea datelor:** o piață cu preț vechi (pe zile de bursă), înghețat sau cu salt suspect e sărită cu motivul scris,
+  fără vot și fără cost (`src/bnd/data_quality.py`).
+- **Evaluarea:** `python -m src.bnd.ai_evaluation --since <start> --until <end>` (sau workflow-ul manual „Comparația
+  cu regula reală”): reușită, MAE/MFE, degradare, cost pe vot corect, rolurile, vetourile și oportunitățile respinse.
 - **Cost:** plafon 1,50 $/zi (înainte 3,00 $); estimat ~1 $/zi, față de ~2,3 $/zi cu toți 5 pe toate piețele.
 - **Fereastra:** `src/bnd/test_window.py`. Până la activare `start` e gol și nu rulează nimic plătit. Activarea = un
   PR care completează `start` și `end` (14 zile), după confirmarea proprietarului.
