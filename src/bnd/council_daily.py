@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from . import audit_log, council_cascade, data_quality
+from . import audit_log, council_cascade, data_quality, risk_actions
 from .ai_budgets import BudgetSet
 from .ai_gateway import (
     AIGateway,
@@ -209,7 +209,8 @@ def run_markets(data: dict, markets, gateway: AIGateway, registry: DecisionRegis
         else:
             net = sum(o.vote == Vote.BUY for o in opinions) - sum(o.vote == Vote.SELL for o in opinions)
         lean = (net > 0) - (net < 0)                  # +1 / -1 / 0, HOLD votes ignored
-        extra = ({"council_mode": "cascade", "roles": outcome["roles"], "review": outcome["review"]}
+        extra = ({"council_mode": "cascade", "roles": outcome["roles"], "review": outcome["review"],
+                  "risk_action": risk_actions.from_review(outcome["review"]).value}
                  if cascade else {})
         registry.record(decision_id, now, market, candles[-1].close, council, majority,
                         horizon_days, meta={"bot_signal": rule,

@@ -155,3 +155,30 @@ def test_missing_council_votes_are_loudly_visible_in_the_log(tmp_path, capsys):
     crypto_signals.main(["--registry", str(tmp_path / "lipsa.sqlite"), "--out", str(out), "--day", "2026-11-02",
                          "--coins", "BITCOIN,ETHEREUM,SOLANA"])
     assert "::warning::" in capsys.readouterr().out
+
+
+def test_a_block_entry_in_the_signals_file_keeps_the_hybrid_account_flat_on_that_market(tmp_path, capsys):
+    from tests.test_end_to_end import prepare
+    from src.bnd.universe import UNIVERSES
+    names = [m.name for m in UNIVERSES["unic"]]
+    data_dir = prepare(tmp_path, markets=names, days=300)
+    signals = tmp_path / "semnale.json"
+    payload = {"signals": {n: (1.0 if i % 2 else -1.0) for i, n in enumerate(names[:30])}}
+    args = ["--state", str(tmp_path / "paper.sqlite"), "--data-dir", str(data_dir), "--signals", str(signals),
+            "--json", str(tmp_path / "last.json"), "--capital", "11183", "--universe", "unic",
+            "--strategy", "hibrid", "--max-leverage", "2", "--max-weight", "0.25"]
+    signals.write_text(json.dumps(payload))
+    assert paper_runner.main(args) == 0
+    capsys.readouterr()
+    free = json.loads((tmp_path / "last.json").read_text())
+    blocked = [n for n, w in free["weights"].items() if w][:2]
+    assert blocked                                           # fără restricție ar avea poziție
+
+    (tmp_path / "paper.sqlite").unlink()
+    signals.write_text(json.dumps({**payload, "actions": {n: "BLOCK_ENTRY" for n in blocked}}))
+    assert paper_runner.main(args) == 0
+    capsys.readouterr()
+    last = json.loads((tmp_path / "last.json").read_text())
+    assert all(last["weights"][n] == 0.0 for n in blocked)
+    assert set(last["risk_actions"]) == set(blocked)
+    assert not any(o["market"] in blocked for o in last["orders"])
