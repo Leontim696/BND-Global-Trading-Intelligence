@@ -1,8 +1,8 @@
 # BND paper trading (virtual money)
 
-- Run: 2026-12-03T21:38:22.783222+00:00 | strategy `hibrid`
+- Run: 2026-12-03T21:56:06.802883+00:00 | strategy `hibrid`
 - Equity: 12,058.04 USD (start 11,183.00, +7.82%)
-- Gross leverage: 1.10x | candles processed: 301
+- Gross leverage: 1.10x | candles processed: 0
 - Kill switch: off
 
 ## Positions
@@ -92,29 +92,31 @@
 
 | Market | Side | Weight now -> target | Status | Note |
 |---|---|---|---|---|
-| SP500 | SELL | +0.0% -> -2.1% | PENDING |  |
-| NASDAQ100 | SELL | +0.9% -> +0.0% | PENDING |  |
+| SP500 | SELL | +0.0% -> -1.9% | PENDING |  |
+| NASDAQ100 | SELL | +0.9% -> -0.4% | PENDING |  |
 | JAPAN | SELL | +2.3% -> +0.0% | PENDING |  |
 | UK | SELL | +3.0% -> +0.0% | PENDING |  |
 | EMERGING | SELL | +1.8% -> +0.0% | PENDING |  |
-| EURUSD | SELL | +5.7% -> -9.1% | PENDING |  |
+| US10Y_NOTE | SELL | +0.0% -> -1.9% | PENDING |  |
+| EURUSD | SELL | +5.7% -> -8.2% | PENDING |  |
 | WMT | SELL | +0.7% -> +0.0% | PENDING |  |
 | KO | SELL | +1.2% -> +0.0% | PENDING |  |
 | JNJ | SELL | +0.4% -> +0.0% | PENDING |  |
 | CVX | SELL | +0.5% -> +0.0% | PENDING |  |
-| GS | BUY | +0.0% -> +1.2% | PENDING |  |
-| BA | SELL | +0.0% -> -1.1% | PENDING |  |
-| BAE | SELL | +0.0% -> -1.4% | PENDING |  |
-| THALES | SELL | +0.0% -> -1.7% | PENDING |  |
-| LEONARDO | SELL | +0.4% -> -1.4% | PENDING |  |
-| SAAB | SELL | +0.0% -> -1.3% | PENDING |  |
+| GS | BUY | +0.0% -> +0.7% | PENDING |  |
+| BA | SELL | +0.0% -> -0.7% | PENDING |  |
+| BAE | SELL | +0.0% -> -0.8% | PENDING |  |
+| THALES | SELL | +0.0% -> -1.0% | PENDING |  |
+| LEONARDO | SELL | +0.4% -> -0.8% | PENDING |  |
+| SAAB | SELL | +0.0% -> -0.8% | PENDING |  |
 | LOCKHEED | SELL | +0.8% -> +0.0% | PENDING |  |
 | NORTHROP | SELL | +0.5% -> +0.0% | PENDING |  |
-| ICP | BUY | +0.0% -> +0.5% | PENDING |  |
-| POL | BUY | +0.0% -> +0.8% | PENDING |  |
-| ALGO | BUY | -0.6% -> +0.0% | PENDING |  |
+| LINK | SELL | +0.0% -> -0.2% | PENDING |  |
+| ICP | BUY | +0.0% -> +0.4% | PENDING |  |
+| POL | BUY | +0.0% -> +0.7% | PENDING |  |
 | RENDER | BUY | +0.0% -> +0.5% | PENDING |  |
 | STX | SELL | +0.1% -> +0.0% | PENDING |  |
+| JUP | SELL | +0.0% -> -0.3% | PENDING |  |
 
 ## Stress scenarios (instant shock to current positions)
 
@@ -131,7 +133,6 @@
 
 | Run | Equity |
 |---|---:|
-| 2026-11-03 | 11,203.63 |
 | 2026-11-04 | 11,195.74 |
 | 2026-11-05 | 11,241.60 |
 | 2026-11-06 | 11,377.15 |
@@ -160,6 +161,7 @@
 | 2026-11-28 | 12,028.40 |
 | 2026-11-29 | 12,118.20 |
 | 2026-11-30 | 12,117.14 |
+| 2026-12-03 | 12,058.04 |
 | 2026-12-03 | 12,058.04 |
 
 _Virtual money only. Backtests found no proven edge; this record is the forward test, not proof of profit._
