@@ -41,6 +41,20 @@ Sursa: [`DUPA_30_11.md`](DUPA_30_11.md) și raportul final din 1.12.
 9. **Prima versiune reală**: doar cerințele din E.7 („obligatoriu înainte de LIVE”), raportul din E.8 și activarea
    explicită de către proprietar. Mutarea pe Proxmox (7 din DUPA_30_11) e o decizie separată.
 
+### Stadiu la 3.12.2026
+
+| Pas | Stadiu |
+|---|---|
+| 1 | făcut (#365, #366) |
+| 2 | făcut: `data_quality.py` (#370) |
+| 3 | făcut: `risk_actions.py`, legat de vetoul lui Claude din cascadă (#371) |
+| 4 | făcut: `ai_evaluation.py`; deciziile închise peste un split sunt excluse din statistici (#372) |
+| 5 | parțial: filtrul de avantaj și numerarul cu motiv, ca opțiune de cont `--edge-filter` (#373); de validat într-un cont paralel. Detectorul de condiții nefavorabile, invalidarea explicită și optimizatorul de ieșire rămân |
+| 6 | parțial: Time Machine și Chart Screener, informative (#374). News Agent rămâne (surse externe noi) |
+| 7 | nefăcut: copierea walleturilor Smart-Money și lumânările pe minute (cere acces la data-api.binance.vision) |
+| 8 | nefăcut: botul autonom (mandat, alocator, adaptor broker, reconciliere) |
+| 9 | doar cu activarea explicită a proprietarului |
+
 ## 4. Cum se validează fiecare pas
 
 Teste pentru cazurile cerute, apoi rulare în umbră sau în cont paralel pe aceleași date și costuri ca versiunea de
