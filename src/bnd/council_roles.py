@@ -116,6 +116,16 @@ def stopped(path=None) -> tuple[bool, str]:
         return True, str(exc)
 
 
+def decided(meta: dict) -> bool:
+    """O decizie a consiliului cu roluri contează doar dacă DeepSeek a răspuns. Pe 3.12.2026 plafonul zilnic s-a
+    terminat după 47 de piețe și la 28 s-a înregistrat „HOLD” fără niciun vot de la DeepSeek; acelea nu sunt decizii
+    (semnalele și jurnalul le ignoră, poziția rămâne cum e)."""
+    if meta.get("council_mode") != "roluri":
+        return True
+    status = (((meta.get("trace") or {}).get("agents") or {}).get(DECIDER) or {}).get("status")
+    return status in (None, "ok")
+
+
 # --- levierul ------------------------------------------------------------------------------------------------
 
 def leverage_factor(config: dict, confidence: float, rule_signal: int, side: int) -> float:

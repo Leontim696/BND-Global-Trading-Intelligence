@@ -18,6 +18,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import council_roles
 from .decision_registry import DecisionRegistry
 
 DEFAULT_COINS = ("BITCOIN", "ETHEREUM", "SOLANA", "BNB", "XRP")
@@ -43,7 +44,7 @@ def build_signals(registry: DecisionRegistry, coins, day: str) -> dict:
     signals, missing, actions = {}, [], {}
     for coin in coins:
         meta = registry.meta(f"{day}:{coin}")
-        if meta is None:
+        if meta is None or not council_roles.decided(meta):     # fără vot de la DeepSeek: nu e o decizie
             missing.append(coin)
         else:
             if "net" not in meta and "lean" not in meta:   # decizii făcute înainte de aceste câmpuri
