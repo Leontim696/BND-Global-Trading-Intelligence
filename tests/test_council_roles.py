@@ -118,10 +118,10 @@ def test_the_back_door_stops_the_test_and_a_broken_file_stops_spending(tmp_path)
     assert tw.gate(day, path)["active"] == "false" and "nu se poate citi" in tw.gate(day, path)["stopped"]
 
 
-def test_the_new_test_runs_14_days_from_4_december_with_a_2_dollar_cap():
+def test_the_new_test_runs_15_days_from_3_december_with_a_2_dollar_cap():
     t = tw.TESTS[-1]
     assert (t.start.isoformat(), t.end.isoformat(), t.days, t.daily_cap, t.formations) == \
-        ("2026-12-04", "2026-12-17", 14, "2.00", False)
+        ("2026-12-03", "2026-12-17", 15, "2.00", False)
 
 
 def test_end_to_end_signal_reaches_the_hybrid_account(tmp_path, capsys):

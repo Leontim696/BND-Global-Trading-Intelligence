@@ -39,8 +39,9 @@ class Window:
 TESTS = (
     Window("testul oficial de 30 de zile", date(2026, 10, 31), date(2026, 11, 30), nominal_days=30),
     # Pornit de proprietar pe 3.12.2026: DeepSeek decide, ceilalți patru au fiecare un rol (config/roluri_ai.json),
-    # 14 zile. Se poate opri oricând cu „oprit”: true în config/roluri_ai.json sau BND_COUNCIL_DAILY = off.
-    Window("testul DeepSeek + roluri de 2 săptămâni", date(2026, 12, 4), date(2026, 12, 17), council="roluri",
+    # Tot pe 3.12, proprietarul a cerut să pornească chiar din seara aceea (nu pe 4.12): 3.12–17.12, 15 zile.
+    # Se poate opri oricând cu „oprit”: true în config/roluri_ai.json sau BND_COUNCIL_DAILY = off.
+    Window("testul DeepSeek + roluri de 2 săptămâni", date(2026, 12, 3), date(2026, 12, 17), council="roluri",
            daily_cap="2.00", formations=False),
 )
 CASCADE_DAYS = 14

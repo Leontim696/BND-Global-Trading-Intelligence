@@ -13,7 +13,7 @@ Două măsurători, separate cinstit:
    fiecare execuție, cu semnalul lui DeepSeek pe piața respectivă.
 
     python -m src.bnd.jurnal_zilnic --registry registry.sqlite --data-dir data [--account paper.sqlite] \
-        --start 2026-12-04 --end 2026-12-17 --out-dir jurnal
+        --start 2026-12-03 --end 2026-12-17 --out-dir jurnal
 """
 
 import argparse
