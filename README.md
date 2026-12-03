@@ -1,8 +1,8 @@
 # BND paper trading (virtual money)
 
-- Run: 2026-12-03T21:44:19.729747+00:00 | strategy `regime_switch`
+- Run: 2026-12-03T21:55:46.844113+00:00 | strategy `regime_switch`
 - Equity: 11,678.03 USD (start 11,183.00, +4.43%)
-- Gross leverage: 1.28x | candles processed: 301
+- Gross leverage: 1.28x | candles processed: 0
 - Kill switch: off
 
 ## Positions
@@ -124,7 +124,6 @@
 
 | Run | Equity |
 |---|---:|
-| 2026-11-03 | 11,183.00 |
 | 2026-11-04 | 11,166.46 |
 | 2026-11-05 | 11,213.84 |
 | 2026-11-06 | 11,270.06 |
@@ -153,6 +152,7 @@
 | 2026-11-28 | 11,673.06 |
 | 2026-11-29 | 11,748.83 |
 | 2026-11-30 | 11,749.43 |
+| 2026-12-03 | 11,678.03 |
 | 2026-12-03 | 11,678.03 |
 
 _Virtual money only. Backtests found no proven edge; this record is the forward test, not proof of profit._
