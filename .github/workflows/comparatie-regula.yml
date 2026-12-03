@@ -44,9 +44,14 @@ jobs:
         env:
           SINCE: ${{ inputs.since }}
           UNTIL: ${{ inputs.until }}
+      - name: Chart Screener + Time Machine
+        run: |
+          python -m src.bnd.chart_screener --data-dir data --limit 10 --out screener.md
+          cat screener.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: comparatie-regula
           path: |
             comparatie.*
             evaluare.*
+            screener.md
