@@ -1,95 +1,95 @@
-# Consiliul AI în umbră (scurt), 2026-12-03 21:11 UTC
+# Consiliul AI în umbră (scurt), 2026-12-03 23:05 UTC
 
 Roluri azi: grok = știri, claude = avocatul diavolului, gpt = evenimente economice, gemini = a doua opinie.
 
 | Piață | Decizie | Înclinație | BUY | SELL | HOLD | Cost $ |
 |---|---|---|---:|---:|---:|---:|
-| SP500 | VINDE | vinde | 0 | 1 | 4 | 0.050 |
-| NASDAQ100 | VINDE | vinde | 0 | 1 | 4 | 0.049 |
-| GOLD | VINDE | vinde | 0 | 1 | 4 | 0.041 |
-| SILVER | VINDE | vinde | 0 | 1 | 4 | 0.043 |
-| CRUDE_OIL | NU TRANZACȚIONA | – | 0 | 0 | 3 | 0.017 |
-| BITCOIN | VINDE | vinde | 0 | 4 | 1 | 0.050 |
-| ETHEREUM | VINDE | vinde | 0 | 4 | 1 | 0.049 |
-| EURUSD | VINDE | vinde | 0 | 2 | 3 | 0.050 |
-| USDJPY | VINDE | vinde | 0 | 3 | 2 | 0.053 |
-| US10Y_NOTE | VINDE | vinde | 0 | 1 | 3 | 0.036 |
-| SOLANA | VINDE | vinde | 0 | 3 | 2 | 0.053 |
-| BNB | VINDE | vinde | 0 | 2 | 3 | 0.045 |
-| XRP | VINDE | vinde | 0 | 4 | 1 | 0.051 |
-| TRX | VINDE | vinde | 0 | 1 | 4 | 0.048 |
-| DOGE | VINDE | vinde | 0 | 3 | 2 | 0.050 |
-| ADA | VINDE | vinde | 0 | 2 | 2 | 0.036 |
-| LINK | VINDE | vinde | 0 | 1 | 3 | 0.040 |
-| AVAX | VINDE | vinde | 0 | 2 | 2 | 0.040 |
-| XLM | VINDE | vinde | 0 | 1 | 3 | 0.038 |
-| SUI | VINDE | vinde | 0 | 2 | 2 | 0.035 |
-| SHIB | VINDE | vinde | 0 | 2 | 3 | 0.045 |
-| BCH | VINDE | vinde | 0 | 2 | 2 | 0.035 |
-| LTC | VINDE | vinde | 0 | 2 | 2 | 0.035 |
-| DOT | VINDE | vinde | 0 | 2 | 2 | 0.038 |
-| HBAR | VINDE | vinde | 0 | 2 | 2 | 0.037 |
-| UNI | VINDE | vinde | 0 | 2 | 2 | 0.037 |
-| PEPE | VINDE | vinde | 0 | 1 | 3 | 0.041 |
-| AAVE | VINDE | vinde | 0 | 1 | 3 | 0.039 |
-| NEAR | VINDE | vinde | 0 | 1 | 4 | 0.046 |
-| ICP | CUMPĂRĂ | cumpără | 2 | 0 | 2 | 0.037 |
-| ETC | VINDE | vinde | 0 | 2 | 2 | 0.039 |
-| APT | VINDE | vinde | 0 | 2 | 2 | 0.034 |
-| ONDO | VINDE | vinde | 0 | 2 | 2 | 0.041 |
-| ATOM | VINDE | vinde | 0 | 2 | 2 | 0.039 |
-| POL | CUMPĂRĂ | cumpără | 2 | 0 | 2 | 0.036 |
-| ARB | VINDE | vinde | 0 | 1 | 3 | 0.040 |
-| FIL | VINDE | vinde | 0 | 2 | 2 | 0.036 |
-| ALGO | VINDE | vinde | 0 | 1 | 4 | 0.052 |
-| VET | VINDE | vinde | 0 | 2 | 2 | 0.036 |
-| OP | VINDE | vinde | 0 | 2 | 2 | 0.037 |
-| INJ | CUMPĂRĂ | cumpără | 2 | 0 | 2 | 0.038 |
-| RENDER | CUMPĂRĂ | cumpără | 1 | 0 | 3 | 0.036 |
-| TAO | VINDE | vinde | 0 | 2 | 2 | 0.040 |
-| FET | VINDE | vinde | 0 | 2 | 2 | 0.042 |
-| SEI | VINDE | vinde | 0 | 2 | 2 | 0.037 |
-| STX | NU TRANZACȚIONA | – | 0 | 0 | 2 | 0.012 |
-| BONK | VINDE | vinde | 0 | 2 | 2 | 0.041 |
-| WIF | VINDE | vinde | 0 | 2 | 1 | 0.027 |
-| FLOKI | VINDE | vinde (levier 1.5×) | 0 | 2 | 1 | 0.027 |
-| TRUMP | VINDE | vinde | 0 | 1 | 0 | 0.005 |
-| PENGU | VINDE | vinde (levier 1.5×) | 0 | 1 | 0 | 0.005 |
-| ENA | VINDE | vinde | 0 | 1 | 0 | 0.005 |
-| WLD | VINDE | vinde | 0 | 1 | 0 | 0.002 |
-| JUP | VINDE | vinde | 0 | 1 | 0 | 0.005 |
-| LDO | VINDE | vinde | 0 | 1 | 0 | 0.005 |
-| CRV | VINDE | vinde | 0 | 1 | 0 | 0.007 |
-| TIA | VINDE | vinde | 0 | 1 | 0 | 0.003 |
-| RHEINMETALL | VINDE | vinde | 0 | 1 | 0 | 0.006 |
-| HENSOLDT | VINDE | vinde | 0 | 1 | 0 | 0.004 |
-| RENK | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| BAE | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| THALES | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| LEONARDO | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| SAAB | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| KONGSBERG | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| LOCKHEED | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| NORTHROP | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| RTX | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| GENERAL_DYNAMICS | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| L3HARRIS | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| HUNTINGTON | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| AAPL | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| MSFT | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| NVDA | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| GOOGL | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| AMZN | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| WMT | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| KO | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| PG | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| JNJ | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| UNH | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| XOM | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| CVX | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| JPM | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| GS | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| CAT | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
-| BA | NU TRANZACȚIONA | – | 0 | 0 | 0 | 0.000 |
+| SP500 | deja decis azi | | | | | |
+| NASDAQ100 | deja decis azi | | | | | |
+| GOLD | deja decis azi | | | | | |
+| SILVER | deja decis azi | | | | | |
+| CRUDE_OIL | deja decis azi | | | | | |
+| BITCOIN | deja decis azi | | | | | |
+| ETHEREUM | deja decis azi | | | | | |
+| EURUSD | deja decis azi | | | | | |
+| USDJPY | deja decis azi | | | | | |
+| US10Y_NOTE | deja decis azi | | | | | |
+| SOLANA | deja decis azi | | | | | |
+| BNB | deja decis azi | | | | | |
+| XRP | deja decis azi | | | | | |
+| TRX | deja decis azi | | | | | |
+| DOGE | deja decis azi | | | | | |
+| ADA | deja decis azi | | | | | |
+| LINK | deja decis azi | | | | | |
+| AVAX | deja decis azi | | | | | |
+| XLM | deja decis azi | | | | | |
+| SUI | deja decis azi | | | | | |
+| SHIB | deja decis azi | | | | | |
+| BCH | deja decis azi | | | | | |
+| LTC | deja decis azi | | | | | |
+| DOT | deja decis azi | | | | | |
+| HBAR | deja decis azi | | | | | |
+| UNI | deja decis azi | | | | | |
+| PEPE | deja decis azi | | | | | |
+| AAVE | deja decis azi | | | | | |
+| NEAR | deja decis azi | | | | | |
+| ICP | deja decis azi | | | | | |
+| ETC | deja decis azi | | | | | |
+| APT | deja decis azi | | | | | |
+| ONDO | deja decis azi | | | | | |
+| ATOM | deja decis azi | | | | | |
+| POL | deja decis azi | | | | | |
+| ARB | deja decis azi | | | | | |
+| FIL | deja decis azi | | | | | |
+| ALGO | deja decis azi | | | | | |
+| VET | deja decis azi | | | | | |
+| OP | deja decis azi | | | | | |
+| INJ | deja decis azi | | | | | |
+| RENDER | deja decis azi | | | | | |
+| TAO | deja decis azi | | | | | |
+| FET | deja decis azi | | | | | |
+| SEI | deja decis azi | | | | | |
+| STX | deja decis azi | | | | | |
+| BONK | deja decis azi | | | | | |
+| WIF | deja decis azi | | | | | |
+| FLOKI | deja decis azi | | | | | |
+| TRUMP | deja decis azi | | | | | |
+| PENGU | deja decis azi | | | | | |
+| ENA | deja decis azi | | | | | |
+| WLD | deja decis azi | | | | | |
+| JUP | deja decis azi | | | | | |
+| LDO | deja decis azi | | | | | |
+| CRV | deja decis azi | | | | | |
+| TIA | deja decis azi | | | | | |
+| RHEINMETALL | deja decis azi | | | | | |
+| HENSOLDT | deja decis azi | | | | | |
+| RENK | deja decis azi | | | | | |
+| BAE | deja decis azi | | | | | |
+| THALES | deja decis azi | | | | | |
+| LEONARDO | deja decis azi | | | | | |
+| SAAB | deja decis azi | | | | | |
+| KONGSBERG | deja decis azi | | | | | |
+| LOCKHEED | deja decis azi | | | | | |
+| NORTHROP | deja decis azi | | | | | |
+| RTX | deja decis azi | | | | | |
+| GENERAL_DYNAMICS | deja decis azi | | | | | |
+| L3HARRIS | deja decis azi | | | | | |
+| HUNTINGTON | deja decis azi | | | | | |
+| AAPL | deja decis azi | | | | | |
+| MSFT | deja decis azi | | | | | |
+| NVDA | deja decis azi | | | | | |
+| GOOGL | deja decis azi | | | | | |
+| AMZN | deja decis azi | | | | | |
+| WMT | deja decis azi | | | | | |
+| KO | deja decis azi | | | | | |
+| PG | deja decis azi | | | | | |
+| JNJ | deja decis azi | | | | | |
+| UNH | deja decis azi | | | | | |
+| XOM | deja decis azi | | | | | |
+| CVX | deja decis azi | | | | | |
+| JPM | deja decis azi | | | | | |
+| GS | deja decis azi | | | | | |
+| CAT | deja decis azi | | | | | |
+| BA | deja decis azi | | | | | |
 
-Cost total: **1.998 $**. Motivele fiecărui agent sunt în raportul complet.
+Cost total: **0.000 $**. Motivele fiecărui agent sunt în raportul complet.
