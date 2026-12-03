@@ -288,6 +288,8 @@ def render(book: dict, decisions: dict, acc: dict | None, start: date, end: date
              f"**Total DeepSeek: {_usd(days and book['daily'][days[-1]]['cumulative'])}**; zile pe plus {wins}, "
              f"pe minus {losses}; tranzacții închise {len(closed)} (câștigătoare "
              f"{sum(t['pnl'] > 0 for t in closed)}), deschise acum {len(book['trades']) - len(closed)}.", "",
+             *(["Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată, deci mișcările lui apar de "
+                "obicei cu o zi după cele ale lui DeepSeek din tabel.", ""] if acc else []),
              "## Pe zile", "",
              "| Zi | DeepSeek azi | DeepSeek cumulat | Poziții | Deschise | Închise | Blocate | Levier |"
              + (" Contul unic | Schimbare cont |" if acc else ""),
