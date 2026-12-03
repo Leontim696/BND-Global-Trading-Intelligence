@@ -72,7 +72,11 @@ jobs:
             python -m src.bnd.test_window --gate > gate-test.txt
             if ! grep -q '^active=true' gate-test.txt; then
               run=false
-              echo "Nu e niciun test activ azi (src/bnd/test_window.py): nu rulează nimic zilnic." >> "$GITHUB_STEP_SUMMARY"
+              if grep -q '^stopped=' gate-test.txt; then
+                echo "Testul e oprit: $(sed -n 's/^stopped=//p' gate-test.txt). Nu rulează nimic zilnic." >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "Nu e niciun test activ azi (src/bnd/test_window.py): nu rulează nimic zilnic." >> "$GITHUB_STEP_SUMMARY"
+              fi
             elif [ "$DAILY_SWITCH" = on ]; then live=true; else run=false; fi
           elif [ "$MODE_INPUT" = live ]; then
             GITHUB_OUTPUT=gate.txt python scripts/confirm_paid_test.py > /dev/null
@@ -83,7 +87,7 @@ jobs:
             echo "run=$run"; echo "live=$live"; echo "daily=$daily"; echo "day=$(date -u +%Y-%m-%d)"
             # Felul consiliului și plafonul zilei vin din testul activ; fără test: toți 5, plafonul vechi.
             council="$(sed -n 's/^council=//p' gate-test.txt)"; cap="$(sed -n 's/^daily_cap=//p' gate-test.txt)"
-            echo "council=$(case "$council" in cascade|stiri) echo "$council";; *) echo full;; esac)"
+            echo "council=$(case "$council" in cascade|roluri) echo "$council";; *) echo full;; esac)"
             echo "cap=$([ "$council" = none ] || echo "$cap")"
             echo "formations=$(sed -n 's/^formations=//p' gate-test.txt)"
           } >> "$GITHUB_OUTPUT"
@@ -135,18 +139,20 @@ jobs:
         with:
           path: data
           key: council-candles-${{ github.run_id }}
-      - name: Collect the news (free; only for the DeepSeek + news council)
-        if: steps.mode.outputs.run == 'true' && steps.mode.outputs.council == 'stiri'
+      - name: Collect the news and the economic calendar (free; only for the council with roles)
+        if: steps.mode.outputs.run == 'true' && steps.mode.outputs.council == 'roluri'
         run: |
           python -m src.bnd.news_feed --markets "$MARKETS" --out state/stiri.json || echo '{"markets": {}}' > state/stiri.json
+          bash scripts/restore_branch.sh date-piete extra calendar/economic.csv \
+            || echo "::warning::calendarul economic lipsește: rolul de evenimente nu va fi întrebat azi"
       - name: Simulated agents (free)
         if: steps.mode.outputs.run == 'true' && steps.mode.outputs.live != 'true'
         env:
           COUNCIL: ${{ steps.mode.outputs.council }}
-          NEWS: ${{ steps.mode.outputs.council == 'stiri' && 'state/stiri.json' || '' }}
+          NEWS: ${{ steps.mode.outputs.council == 'roluri' && 'state/stiri.json' || '' }}
         run: |
           python -m src.bnd.council_daily --mode mock --data-dir data --markets "$MARKETS" \
-            --council "$COUNCIL" ${NEWS:+--news "$NEWS"} \
+            --council "$COUNCIL" ${NEWS:+--news "$NEWS" --events extra/economic.csv} \
             --registry state/mock-registry.sqlite --report state/raport.md --json state/raport.json > /dev/null
           cat state/raport.md >> "$GITHUB_STEP_SUMMARY"
       - name: Real agents (paid, capped)
@@ -159,7 +165,7 @@ jobs:
           DAILY_CAP: ${{ vars.BND_COUNCIL_DAILY_CAP }}
           MONTHLY_CAP: ${{ vars.BND_COUNCIL_MONTHLY_CAP }}
           COUNCIL: ${{ steps.mode.outputs.council }}
-          NEWS: ${{ steps.mode.outputs.council == 'stiri' && 'state/stiri.json' || '' }}
+          NEWS: ${{ steps.mode.outputs.council == 'roluri' && 'state/stiri.json' || '' }}
           TEST_CAP: ${{ steps.mode.outputs.cap }}
           BND_MODEL_GPT: ${{ vars.BND_MODEL_GPT }}
           BND_MODEL_CLAUDE: ${{ vars.BND_MODEL_CLAUDE }}
@@ -168,7 +174,7 @@ jobs:
           BND_MODEL_DEEPSEEK: ${{ vars.BND_MODEL_DEEPSEEK }}
         run: |
           python -m src.bnd.council_daily --mode live --data-dir data --markets "$MARKETS" \
-            --council "$COUNCIL" ${NEWS:+--news "$NEWS"} \
+            --council "$COUNCIL" ${NEWS:+--news "$NEWS" --events extra/economic.csv} \
             --registry state/registry.sqlite --costs state/costs.sqlite \
             --round-budget 0.60 --daily-budget "${TEST_CAP:-${DAILY_CAP:-3.00}}" --monthly-budget "${MONTHLY_CAP:-75}" \
             --audit-log state/audit.jsonl --report state/raport.md --report-short state/raport-scurt.md \

@@ -1,0 +1,10 @@
+{
+  "_despre": "Rolurile AI din testul de 2 săptămâni (din 4.12.2026). DeepSeek decide și nu se configurează aici. Pentru fiecare AI: activ (true/false), rol (stiri, avocatul_diavolului, evenimente, a_doua_opinie), efect (blocare, reducere, niciunul), declansare (contra = doar vot opus; diferit = vot opus sau HOLD), incredere_minima (0-1). oprit = true oprește testul: nu se mai plătește nimic și conturile nu mai rulează zilnic.",
+  "oprit": false,
+  "agenti": {
+    "grok": {"activ": true, "rol": "stiri", "efect": "blocare", "declansare": "contra", "incredere_minima": 0.7},
+    "claude": {"activ": true, "rol": "avocatul_diavolului", "efect": "blocare", "declansare": "contra", "incredere_minima": 0.6},
+    "gpt": {"activ": true, "rol": "evenimente", "efect": "reducere", "declansare": "diferit", "incredere_minima": 0.6},
+    "gemini": {"activ": true, "rol": "a_doua_opinie", "efect": "niciunul", "declansare": "contra", "incredere_minima": 0.6}
+  }
+}
