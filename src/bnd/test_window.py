@@ -42,7 +42,7 @@ TESTS = (
     # Tot pe 3.12, proprietarul a cerut să pornească chiar din seara aceea (nu pe 4.12): 3.12–17.12, 15 zile.
     # Se poate opri oricând cu „oprit”: true în config/roluri_ai.json sau BND_COUNCIL_DAILY = off.
     Window("testul DeepSeek + roluri de 2 săptămâni", date(2026, 12, 3), date(2026, 12, 17), council="roluri",
-           daily_cap="2.00", formations=False),
+           daily_cap="3.20", formations=False),
 )
 CASCADE_DAYS = 14
 
