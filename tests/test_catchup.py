@@ -28,6 +28,18 @@ def test_council_is_started_after_its_time_plus_grace_and_only_once():
     assert "consiliu-umbra.yml" not in names(cu.plan(runs, at("2026-11-16T23:40:00")))
 
 
+def test_an_early_scheduled_run_counts_and_nothing_starts_twice():
+    # 3.12.2026: consiliul programat a pornit la 21:10 (ora lui e 21:40), conturile la 21:54 (ora lor e 22:25+).
+    runs = dict(EMPTY, **{"consiliu-umbra.yml": [run("2026-12-03T21:10:34Z")],
+                          "cont-unic.yml": [run("2026-12-03T21:54:17Z")],
+                          "cont-control.yml": [run("2026-12-03T21:54:19Z")]})
+    out = names(cu.plan(runs, at("2026-12-03T23:04:00")))
+    assert not {"consiliu-umbra.yml", "cont-unic.yml", "cont-control.yml"} & set(out)
+    # o rulare de la 19:30 (ignorată de consiliu, înainte de 20:00) nu contează
+    runs = dict(EMPTY, **{"consiliu-umbra.yml": [run("2026-12-03T19:30:00Z")]})
+    assert "consiliu-umbra.yml" in names(cu.plan(runs, at("2026-12-03T23:04:00")))
+
+
 def test_a_run_from_last_night_does_not_count_for_today():
     runs = dict(EMPTY, **{"consiliu-umbra.yml": [run("2026-11-16T01:20:00Z")]})
     assert "consiliu-umbra.yml" in names(cu.plan(runs, at("2026-11-16T22:40:00")))
@@ -106,3 +118,9 @@ def test_daily_council_starts_the_accounts_right_after_its_votes():
     assert "workflows/formatii-ai.yml/dispatches" in job
     assert '-f "inputs[day]=$DAY"' in job
     assert 'echo "daily=$daily"; echo "day=$(date -u +%Y-%m-%d)"' in council
+
+
+def test_a_second_council_run_does_not_overwrite_the_days_report():
+    council = Path(".github/workflows/consiliu-umbra.yml").read_text(encoding="utf-8")
+    check = 'all(.markets[]; .status == "deja_facut")'
+    assert council.count(check) == 2 and 'if [ "$fresh" = true ]; then' in council

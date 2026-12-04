@@ -7,7 +7,8 @@ fișierele .yml rămân ca rezervă.
 
 Reguli (fixe, fără rețea; bucla dă listele de rulări):
 - o rulare zilnică e „întârziată” dacă a trecut ora ei + GRACE și azi (UTC) nu există nicio rulare creată după acea
-  oră (programată sau manuală, în orice stare) — deci nu se pornește de două ori;
+  oră − EARLY (programată sau manuală, în orice stare; GitHub pornește uneori și mai devreme) — deci nu se pornește
+  de două ori;
 - conturile pornesc doar după un consiliu reușit azi (aceleași voturi ca la rularea programată);
 - consiliul și conturile își păstrează propria protecție la dublare (consiliul nu plătește a doua oară o piață
   decisă azi; ordinele au id-ul zilei).
@@ -23,6 +24,10 @@ from pathlib import Path
 from . import test_window
 
 GRACE = timedelta(minutes=30)
+# 3.12.2026: GitHub a pornit consiliul programat la 21:10 UTC (cu 30 de minute ÎNAINTE de 21:40); plasa nu l-a văzut
+# și a mai pornit unul la 23:05, care a suprascris raportul zilei. Contează și rulările create cu până la 90 de
+# minute înainte de oră (consiliul ignoră oricum rulările programate de dinainte de 20:00 UTC).
+EARLY = timedelta(minutes=90)
 STATUS_EVERY = timedelta(minutes=90)
 # Consiliul și conturile zilnice rulează doar în zilele unui test activ (test_window; din 3.12.2026).
 
@@ -62,11 +67,11 @@ def plan(runs: dict, now: datetime) -> list:
         due = _at(now, hhmm)
         if now < due + GRACE:
             continue
-        if any(_time(r["createdAt"]) >= due for r in runs.get(name, [])):
+        if any(_time(r["createdAt"]) >= due - EARLY for r in runs.get(name, [])):
             continue                                       # a pornit deja azi (programat sau manual)
         if dep:
             dep_due = _at(now, next(h for n, h, *_ in DAILY if n == dep))
-            if not any(_time(r["createdAt"]) >= dep_due and r.get("status") == "completed"
+            if not any(_time(r["createdAt"]) >= dep_due - EARLY and r.get("status") == "completed"
                        and r.get("conclusion") == "success" for r in runs.get(dep, [])):
                 continue                                   # fără consiliu reușit azi, contul așteaptă
         if name == "formatii-ai.yml":
