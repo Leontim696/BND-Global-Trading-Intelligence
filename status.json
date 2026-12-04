@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T08:05+00:00",
+  "generated": "2026-12-04T10:05+00:00",
   "ok": false,
   "alerts": [
     "Agentul deepseek a eșuat la 22 piețe în ultima rundă",
@@ -54,10 +54,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12207.61,
+      "equity": 12214.43,
       "currency": "USD",
-      "return_pct": 9.162,
-      "drawdown_pct": 0.286,
+      "return_pct": 9.223,
+      "drawdown_pct": 0.23,
       "positions": 78,
       "orders": 26,
       "kill_switch": false,
