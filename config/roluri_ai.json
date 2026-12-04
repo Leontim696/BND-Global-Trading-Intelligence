@@ -4,7 +4,7 @@
   "roluri": {
     "stiri": {"efect": "blocare", "declansare": "contra", "incredere_minima": 0.7},
     "avocatul_diavolului": {"efect": "blocare", "declansare": "contra", "incredere_minima": 0.6},
-    "evenimente": {"efect": "reducere", "declansare": "diferit", "incredere_minima": 0.6},
+    "evenimente": {"efect": "reducere", "declansare": "contra", "incredere_minima": 0.6},
     "a_doua_opinie": {"efect": "niciunul", "declansare": "contra", "incredere_minima": 0.6}
   },
   "atribuire": {"grok": "stiri", "claude": "avocatul_diavolului", "gpt": "evenimente", "gemini": "a_doua_opinie"},

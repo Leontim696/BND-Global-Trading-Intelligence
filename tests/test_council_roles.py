@@ -69,7 +69,9 @@ def test_block_beats_reduce_and_only_strong_votes_count():
     out, _ = run({"deepseek": Vote.BUY, "claude": Vote.SELL, "gpt": Vote.HOLD, "grok": Vote.BUY})
     assert out["signal"] == 0.0 and out["review"] == "blocat" and out["news"]["blocked_by"] == ["claude"]
     out, _ = run({"deepseek": Vote.SELL, "claude": Vote.SELL, "gpt": Vote.HOLD, "grok": Vote.SELL})
-    assert out["signal"] == -0.5 and out["news"]["reduced_by"] == ["gpt"]        # GPT: „diferit” = și HOLD
+    assert out["signal"] == -1.0 and out["news"]["reduced_by"] == []             # 4.12: HOLD-ul lui GPT nu mai reduce
+    out, _ = run({"deepseek": Vote.SELL, "claude": Vote.SELL, "gpt": Vote.BUY, "grok": Vote.SELL})
+    assert out["signal"] == -0.5 and out["news"]["reduced_by"] == ["gpt"]        # doar votul opus reduce
     out, _ = run({"deepseek": Vote.SELL, "grok": Vote.BUY, "claude": Vote.SELL, "gpt": Vote.SELL}, confidence=0.65)
     assert out["signal"] == -1.0                       # Grok are pragul 0,7
     out, _ = run({"deepseek": Vote.BUY, "gemini": Vote.SELL, "claude": Vote.BUY, "gpt": Vote.BUY, "grok": Vote.BUY})
@@ -121,7 +123,7 @@ def test_the_back_door_stops_the_test_and_a_broken_file_stops_spending(tmp_path)
 def test_the_new_test_runs_15_days_from_3_december_with_a_2_dollar_cap():
     t = tw.TESTS[-1]
     assert (t.start.isoformat(), t.end.isoformat(), t.days, t.daily_cap, t.formations) == \
-        ("2026-12-03", "2026-12-17", 15, "2.00", False)
+        ("2026-12-03", "2026-12-17", 15, "3.20", False)
 
 
 def test_end_to_end_signal_reaches_the_hybrid_account(tmp_path, capsys):
@@ -349,3 +351,18 @@ def test_a_market_where_deepseek_did_not_answer_is_not_a_decision(tmp_path):
     assert out["signals"] == {} and out["missing"] == ["SP500"]
     from src.bnd import jurnal_zilnic
     assert jurnal_zilnic.load_decisions(registry.path, now.date(), now.date()) == {}
+
+
+def test_only_relevant_events_count_for_each_market():
+    # 4.12.2026: pe 3.12 toate evenimentele din SUA erau puse pe toate piețele (GPT a redus 45 de poziții).
+    events = [{"time_utc": "2026-12-08T13:30+00:00", "country": "USD", "title": t, "impact": "High"}
+              for t in ("CPI m/m", "Non-Farm Employment Change", "FOMC Statement", "Fed Chairman Warsh Speaks")]
+    events.append({"time_utc": "2026-12-08T10:00+00:00", "country": "EUR", "title": "ECB Rate", "impact": "High"})
+    titles = lambda market, cls: [e["title"] for e in cr.upcoming(events, market, cls, NOW)]
+    assert titles("BITCOIN", "crypto") == ["CPI m/m", "FOMC Statement", "Fed Chairman Warsh Speaks"]
+    assert "Non-Farm Employment Change" not in titles("PEPE", "memecoin")
+    assert len(titles("AAPL", "stock")) == 4 and "ECB Rate" not in titles("AAPL", "stock")
+    assert titles("RHEINMETALL", "armament") == ["ECB Rate"]
+    assert set(titles("EURUSD", "forex")) == {"ECB Rate", "CPI m/m", "Non-Farm Employment Change", "FOMC Statement",
+                                               "Fed Chairman Warsh Speaks"}
+    assert CONFIG["roluri"]["evenimente"]["declansare"] == "contra"

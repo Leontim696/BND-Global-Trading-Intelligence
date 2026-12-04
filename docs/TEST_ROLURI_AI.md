@@ -27,7 +27,7 @@ ar fi adus +5,22% pe decizie, mai mult decât oricare AI; o lună nu e o dovadă
 | **DeepSeek** | decide (fix, nu se configurează) | toate piețele, cu prețurile și analiza tehnică extinsă | semnalul: BUY = +1, SELL = −1, HOLD = 0; cu levier până la ±2 (mai jos) |
 | Grok | știri | piețele cu știri noi; vede doar știrile | blochează intrarea la vot opus cu încredere ≥ 0,7 |
 | Claude | avocatul diavolului | unde DeepSeek a dat BUY/SELL; vede prețurile, știrile și motivul lui DeepSeek | blochează intrarea la vot opus cu încredere ≥ 0,6 |
-| GPT | evenimente economice | unde DeepSeek a dat BUY/SELL și urmează un eveniment cu impact mare în 5 zile (calendarul din arhivă) | reduce poziția la jumătate la vot opus sau HOLD cu încredere ≥ 0,6 |
+| GPT | evenimente economice | unde DeepSeek a dat BUY/SELL și urmează un eveniment **relevant** cu impact mare în 5 zile (calendarul din arhivă): țara/moneda pieței; bursele europene doar moneda lor; la cripto doar Fed și inflația din SUA (CPI, PCE, PPI) | reduce poziția la jumătate doar la vot opus cu încredere ≥ 0,6 (din 4.12; până atunci și la HOLD) |
 | Gemini | a doua opinie | toate piețele, aceleași prețuri ca DeepSeek | nimic: doar se măsoară (posibil înlocuitor) |
 
 Niciunul nu poate deschide sau mări o poziție; blocarea câștigă în fața reducerii. Toate voturile se măsoară la 5 zile.
@@ -115,7 +115,8 @@ comisioane. Contul unic (jumătate regulă, jumătate DeepSeek, cu comisioane) a
 - **Conturile:** contul unic (regulă + DeepSeek, cu blocările din știri) și contul de control (doar regula). Cele
   42 de formații stau pe pauză (au nevoie de toți 5 la vot).
 - **Calitatea datelor:** piețele cu preț vechi, înghețat sau cu salt suspect sunt sărite, fără cost.
-- **Cost:** plafon 2,00 $/zi; estimat ~1,7 $/zi (DeepSeek ~0,16, Grok ~0,20, Claude ~0,44, GPT ~0,69,
+- **Cost:** plafon **3,20 $/zi din 4.12** (pe 3.12 a fost 2,00 $ și a ajuns doar pentru 47 din 87 de piețe; costul
+  real măsurat pe 3.12 e ~2,9 $/zi pentru toate piețele, ~45 $ pe tot testul); estimarea inițială fusese ~1,7 $/zi (DeepSeek ~0,16, Grok ~0,20, Claude ~0,44, GPT ~0,69,
   Gemini ~0,22), ~27 $ pe 15 zile. Analiza tehnică lungește contextul cu ~10 rânduri, deci DeepSeek, Gemini și
   Claude costă puțin mai mult (estimat sub +0,1 $/zi în total); rotația și levierul nu costă nimic.
 - **Fereastra:** `src/bnd/test_window.py`: 3.12–17.12.2026; primul vot pe 3.12 la 21:40 UTC (22:40 în Germania), pornit cu o zi mai devreme la cererea proprietarului;

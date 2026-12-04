@@ -22,6 +22,7 @@ Un fișier de configurare greșit oprește apelurile plătite (siguranță), nu 
 """
 
 import csv
+import re
 import json
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -150,14 +151,28 @@ def leverage_text(config: dict) -> str | None:
 
 # --- calendarul economic -------------------------------------------------------------------------------------
 
+# 4.12.2026 (cerut de proprietar): pe 3.12 GPT a redus 45 de poziții pentru că toate evenimentele din SUA erau puse
+# pe toate piețele. Acum contează doar evenimentele relevante: țara/moneda pieței (bursele europene și cele listate
+# local doar moneda lor, nu și SUA); la cripto doar Fed și inflația din SUA.
+CRYPTO_EVENTS = re.compile(r"\bFOMC\b|\bFed\b|Federal Funds|Warsh|\bCPI\b|\bPCE\b|\bPPI\b", re.IGNORECASE)
+CRYPTO_CLASSES = ("crypto", "memecoin")
+
+
 def countries(market: str, asset_class: str) -> set:
     if asset_class == "forex" and len(market) == 6:
         return {market[:3], market[3:]}
     from .calendars import SPECIAL
-    europe = {"xetra": "EUR", "lse": "GBP", "tse": "JPY"}.get(SPECIAL.get(market, ""))
+    local = {"xetra": "EUR", "lse": "GBP", "tse": "JPY"}.get(SPECIAL.get(market, ""))
     defense_eu = {"RHEINMETALL": "EUR", "HENSOLDT": "EUR", "RENK": "EUR", "THALES": "EUR", "LEONARDO": "EUR",
                   "SAAB": "EUR", "KONGSBERG": "EUR", "BAE": "GBP"}.get(market)
-    return {"USD"} | ({europe} if europe else set()) | ({defense_eu} if defense_eu else set())
+    own = defense_eu or local
+    return {own} if own else {"USD"}
+
+
+def relevant(event: dict, market: str, asset_class: str) -> bool:
+    if event.get("country") not in countries(market, asset_class):
+        return False
+    return asset_class not in CRYPTO_CLASSES or bool(CRYPTO_EVENTS.search(event.get("title") or ""))
 
 
 def load_events(path) -> list:
@@ -168,14 +183,14 @@ def load_events(path) -> list:
 
 
 def upcoming(events, market: str, asset_class: str, now: datetime) -> list:
-    wanted, end = countries(market, asset_class), now + timedelta(days=EVENT_DAYS)
+    end = now + timedelta(days=EVENT_DAYS)
     out = []
     for e in events:
         try:
             when = datetime.fromisoformat(e["time_utc"])
         except ValueError:
             continue
-        if e.get("country") in wanted and now <= when <= end:
+        if relevant(e, market, asset_class) and now <= when <= end:
             out.append({**e, "when": when})
     return sorted(out, key=lambda e: e["when"])
 
@@ -187,8 +202,8 @@ def _events_text(market, side, events) -> str:
               + (f", prognoză {e['forecast']}" if e.get("forecast") else "")
               + (f", anterior {e['previous']}" if e.get("previous") else "") + ")" for e in events[:12]]
     lines.append(f"DeepSeek a decis {'BUY' if side > 0 else 'SELL'} pe {market} pentru următoarele 5 zile. Rolul tău: "
-                 "spune dacă aceste evenimente fac poziția prea riscantă. Votează la fel ca DeepSeek dacă nu, HOLD dacă "
-                 "un eveniment poate zgudui puternic prețul, sau sens opus dacă evenimentele lucrează clar împotrivă. "
+                 "spune dacă aceste evenimente fac poziția prea riscantă. Votează la fel ca DeepSeek dacă nu, iar sens opus "
+                 "doar dacă un eveniment anume lucrează clar împotriva poziției (doar votul opus reduce poziția). "
                  "În motivare: evenimentul și de ce.")
     return "\n".join(lines)
 
