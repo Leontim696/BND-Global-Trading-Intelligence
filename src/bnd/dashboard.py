@@ -293,25 +293,33 @@ def analysis_summary(path) -> dict:
 
 
 def last_round(path) -> dict:
-    """Starea fiecărui agent în ultima zi analizată: ok/failed și latența, din urma analizelor."""
+    """Starea fiecărui agent în ultima zi analizată, din urma analizelor.
+
+    4.12.2026: în consiliul cu roluri un AI nu e întrebat pe piețele unde rolul lui nu are material („neintrebat”) și
+    pe 3.12 plafonul zilei a oprit apelurile pe 40 de piețe („skipped_budget”). Ambele se numărau ca „eșecuri”, iar
+    aplicația arăta toți cei cinci AI ca stricați. Acum: ``failed`` = doar apelurile care chiar au eșuat,
+    ``skipped`` = sărite pentru plafon, „neintrebat” nu se numără. Se citesc toate piețele zilei (nu doar 60)."""
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
-        rows = db.execute("SELECT id, meta FROM decisions ORDER BY id DESC LIMIT 60").fetchall()
+        last = db.execute("SELECT id FROM decisions ORDER BY id DESC LIMIT 1").fetchone()
+        rows = db.execute("SELECT id, meta FROM decisions WHERE substr(id, 1, 10) = ?",
+                          (last[0][:10],)).fetchall() if last else []
     finally:
         db.close()
     if not rows:
         return {}
     day = rows[0][0][:10]
     state: dict = {}
-    for decision_id, meta in rows:
-        if decision_id[:10] != day:
-            continue
+    for _, meta in rows:
         for agent, a in (json.loads(meta or "{}").get("trace") or {}).get("agents", {}).items():
-            cell = state.setdefault(agent, {"ok": 0, "failed": 0, "latency": []})
-            cell["ok" if a.get("status") == "ok" else "failed"] += 1
+            status = a.get("status")
+            if status == "neintrebat":
+                continue
+            cell = state.setdefault(agent, {"ok": 0, "failed": 0, "skipped": 0, "latency": []})
+            cell["ok" if status == "ok" else "skipped" if status == "skipped_budget" else "failed"] += 1
             if a.get("latency_s") is not None:
                 cell["latency"].append(a["latency_s"])
-    return {"day": day, "agents": {k: {"ok": v["ok"], "failed": v["failed"],
+    return {"day": day, "agents": {k: {"ok": v["ok"], "failed": v["failed"], "skipped": v["skipped"],
                                          "mean_latency_s": sum(v["latency"]) / len(v["latency"]) if v["latency"] else None}
                                    for k, v in state.items()}}
 
@@ -401,6 +409,10 @@ def collect(paper=None, crypto=None, ai=None, council=None, now: datetime | None
     for agent, cell in (council.get("last_round") or {}).get("agents", {}).items() if council.get("exists") else []:
         if cell["failed"]:
             alerts.append(f"Agentul {agent} a eșuat la {cell['failed']} piețe în ultima rundă")
+    skipped = max((c.get("skipped", 0) for c in ((council.get("last_round") or {}).get("agents") or {}).values()),
+                  default=0) if council.get("exists") else 0
+    if skipped:
+        alerts.append(f"Plafonul zilnic de cost a fost atins în ultima rundă: apeluri sărite pe până la {skipped} piețe")
     costs = council.get("costs") if council.get("exists") else None
     if costs and costs["remaining"] < LOW_BALANCE_USD:
         alerts.append(f"Soldul cheii AI e mic: au mai rămas {costs['remaining']:.2f} $. Reîncarc-o.")

@@ -138,6 +138,11 @@ def test_accounting_mismatch_and_failed_agent_raise_alerts(tmp_path, series_for_
     assert any("discrepanță contabilă" in a for a in data["alerts"])
     assert any("Agentul grok a eșuat" in a for a in data["alerts"])
     assert data["council"]["last_round"]["agents"]["grok"]["failed"] == 1
+    # 4.12.2026: „neîntrebat” (rolul nu avea material) nu e eșec; „sărit pentru plafon” e alertă separată
+    agents = data["council"]["last_round"]["agents"]
+    assert "claude" not in agents and agents["gemini"] == {**agents["gemini"], "failed": 0, "skipped": 1}
+    assert not any("Agentul claude" in a or "Agentul gemini" in a for a in data["alerts"])
+    assert any("Plafonul zilnic de cost a fost atins" in a for a in data["alerts"])
     assert data["council"]["models"]["gpt"]["model"]
 
 
@@ -151,7 +156,8 @@ def series_for_alerts(tmp_path):
     PaperEngine.create(tmp_path / "paper.sqlite", 5_000.0, currency="USD", now=NOW).close()
     registry = DecisionRegistry(tmp_path / "registry.sqlite")
     trace = {"agents": {"grok": {"status": "failed", "latency_s": None},
-                        "gpt": {"status": "ok", "latency_s": 3.0}}}
+                        "gpt": {"status": "ok", "latency_s": 3.0},
+                        "claude": {"status": "neintrebat"}, "gemini": {"status": "skipped_budget"}}}
     registry.record("2026-10-31:X", NOW, "X", 10.0, FusionCouncil(),
                     CouncilDecision(Vote.HOLD, DecisionRule.MAJORITY, {}, (), (), True, ()),
                     meta={"trace": trace})
