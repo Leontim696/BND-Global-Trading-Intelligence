@@ -37,7 +37,8 @@ concurrency:
 jobs:
   council:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 4.12.2026: cu plafonul de 3,20 $ votul pe 87 de piețe a trecut de 45 de minute și a fost oprit fără să salveze nimic.
+    timeout-minutes: 100
     outputs:
       run: ${{ steps.mode.outputs.run }}
       live: ${{ steps.mode.outputs.live }}

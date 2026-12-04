@@ -202,7 +202,7 @@ def test_workflow_default_is_the_base_markets_plus_the_extra_coins_and_the_defen
     expected = ",".join(cd.BASE_PEERS + EXTRA + DEFENSE_NAMES + STOCK_NAMES)
     assert text.count(expected) == 2                    # intrarea manuală și valoarea implicită
     # Plafonul testului activ (1,50 $ în cascadă) are prioritate față de variabila de depozit; fără test: 3,00 $.
-    assert '--daily-budget "${TEST_CAP:-${DAILY_CAP:-3.00}}" --monthly-budget "${MONTHLY_CAP:-75}"' in text and "timeout-minutes: 45" in text
+    assert '--daily-budget "${TEST_CAP:-${DAILY_CAP:-3.00}}" --monthly-budget "${MONTHLY_CAP:-75}"' in text and "timeout-minutes: 100" in text
 
 
 def test_new_coins_get_a_class_and_a_label_and_old_markets_keep_the_same_context(tmp_path, series):
