@@ -1421,7 +1421,8 @@ function analysisNote(a) {
 function agentsPanel(c) {
   const rows = Object.entries(c.models || {}).map(([name, m]) => {
     const r = ((c.last_round || {}).agents || {})[name];
-    const state = !r ? "–" : r.failed ? `<span class="loss">${r.failed} eșecuri</span>` : `<span class="gain">ok</span>`;
+    const state = !r ? "–" : r.failed ? `<span class="loss">${r.failed} eșecuri</span>`
+      : r.skipped ? `<span class="loss">${r.skipped} sărite (plafon)</span>` : `<span class="gain">ok</span>`;
     const lat = r && r.mean_latency_s != null ? r.mean_latency_s.toFixed(1) + " s" : "–";
     return `<tr><td>${esc(name)}</td><td>${state}</td><td>${lat}</td><td>${money2(m.total_cost_usd)}</td></tr>`;
   }).join("");
