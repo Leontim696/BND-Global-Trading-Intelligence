@@ -1,14 +1,14 @@
 {
   "outcome": "partial",
-  "tokens_checked": 99,
+  "tokens_checked": 100,
   "wallets_with_hits": 26,
   "candidates": 26,
   "validated": 0,
   "insufficient": 2,
-  "rate_limited": 2,
+  "rate_limited": 0,
   "aborted": false,
   "errors": [
-    "first-buyers: HTTP 500"
+    "pnl orcACR…: HTTP 504"
   ],
   "added": 26
 }
