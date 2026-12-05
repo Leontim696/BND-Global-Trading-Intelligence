@@ -1,59 +1,59 @@
 {
   "incomplete_excluded": 40,
   "stale_excluded": 1,
-  "settled": 2178,
+  "settled": 2350,
   "enough_data": true,
   "note": null,
   "agents": {
     "gpt": {
-      "calls": 773,
-      "hit_rate": 0.777490297542044,
-      "mean_net_return_pct": 6.223018310319396,
-      "holds": 1405,
-      "hold_correct_rate": 0.13380782918149467,
-      "minority_calls": 334,
-      "minority_right": 231,
-      "calibration_gap": 0.1764812419146131,
+      "calls": 788,
+      "hit_rate": 0.7728426395939086,
+      "mean_net_return_pct": 6.198666321376181,
+      "holds": 1562,
+      "hold_correct_rate": 0.1293213828425096,
+      "minority_calls": 340,
+      "minority_right": 235,
+      "calibration_gap": 0.17192893401014683,
       "calibration": [
         {
           "confidence_bucket": "0.5-0.6",
-          "calls": 138,
-          "hit_rate": 0.7971014492753623,
-          "declared": 0.5855797101449283
+          "calls": 142,
+          "hit_rate": 0.7816901408450704,
+          "declared": 0.5855633802816909
         },
         {
           "confidence_bucket": "0.6-0.7",
-          "calls": 635,
-          "hit_rate": 0.7732283464566929,
-          "declared": 0.6043622047244157
+          "calls": 646,
+          "hit_rate": 0.7708978328173375,
+          "declared": 0.604287925696601
         }
       ],
-      "overconfidence": -0.17648124191461134,
-      "mean_brier": 0.2042209573091844,
+      "overconfidence": -0.1719289340101452,
+      "mean_brier": 0.20509111675126848,
       "by_class": {
         "forex": {
           "calls": 17,
           "hit_rate": 0.8823529411764706
         },
         "crypto": {
-          "calls": 590,
-          "hit_rate": 0.7915254237288135
+          "calls": 598,
+          "hit_rate": 0.794314381270903
         },
         "memecoin": {
           "calls": 91,
           "hit_rate": 0.9010989010989011
         },
         "stock": {
-          "calls": 23,
-          "hit_rate": 0.34782608695652173
+          "calls": 27,
+          "hit_rate": 0.2962962962962963
         },
         "commodity": {
-          "calls": 30,
-          "hit_rate": 0.6333333333333333
+          "calls": 31,
+          "hit_rate": 0.6129032258064516
         },
         "index": {
-          "calls": 15,
-          "hit_rate": 0.3333333333333333
+          "calls": 17,
+          "hit_rate": 0.29411764705882354
         },
         "armament": {
           "calls": 7,
@@ -74,8 +74,8 @@
           "hit_rate": 1.0
         },
         "TRX": {
-          "calls": 6,
-          "hit_rate": 0.6666666666666666
+          "calls": 7,
+          "hit_rate": 0.7142857142857143
         },
         "DOGE": {
           "calls": 15,
@@ -110,16 +110,16 @@
           "hit_rate": 0.6666666666666666
         },
         "AAVE": {
-          "calls": 15,
-          "hit_rate": 0.8666666666666667
+          "calls": 16,
+          "hit_rate": 0.875
         },
         "ICP": {
-          "calls": 17,
-          "hit_rate": 0.8235294117647058
+          "calls": 18,
+          "hit_rate": 0.8333333333333334
         },
         "ETC": {
-          "calls": 20,
-          "hit_rate": 0.85
+          "calls": 21,
+          "hit_rate": 0.8571428571428571
         },
         "APT": {
           "calls": 15,
@@ -130,8 +130,8 @@
           "hit_rate": 0.8421052631578947
         },
         "ATOM": {
-          "calls": 21,
-          "hit_rate": 0.8095238095238095
+          "calls": 22,
+          "hit_rate": 0.8181818181818182
         },
         "ARB": {
           "calls": 14,
@@ -150,8 +150,8 @@
           "hit_rate": 0.9
         },
         "RENDER": {
-          "calls": 17,
-          "hit_rate": 0.5294117647058824
+          "calls": 18,
+          "hit_rate": 0.5555555555555556
         },
         "TAO": {
           "calls": 17,
@@ -202,7 +202,7 @@
           "hit_rate": 0.8
         },
         "XLM": {
-          "calls": 18,
+          "calls": 20,
           "hit_rate": 1.0
         },
         "PENGU": {
@@ -238,16 +238,16 @@
           "hit_rate": 0.9375
         },
         "SILVER": {
-          "calls": 13,
-          "hit_rate": 0.6923076923076923
+          "calls": 14,
+          "hit_rate": 0.6428571428571429
         },
         "NEAR": {
           "calls": 14,
           "hit_rate": 0.7142857142857143
         },
         "NASDAQ100": {
-          "calls": 12,
-          "hit_rate": 0.4166666666666667
+          "calls": 13,
+          "hit_rate": 0.38461538461538464
         },
         "NVDA": {
           "calls": 2,
@@ -266,11 +266,11 @@
           "hit_rate": 0.0
         },
         "GOOGL": {
-          "calls": 5,
-          "hit_rate": 0.2
+          "calls": 6,
+          "hit_rate": 0.16666666666666666
         },
         "SP500": {
-          "calls": 3,
+          "calls": 4,
           "hit_rate": 0.0
         },
         "TIA": {
@@ -306,28 +306,28 @@
           "hit_rate": 0.0
         },
         "GS": {
-          "calls": 2,
-          "hit_rate": 0.5
+          "calls": 4,
+          "hit_rate": 0.25
         },
         "CRUDE_OIL": {
           "calls": 2,
           "hit_rate": 0.5
         },
         "XOM": {
-          "calls": 1,
+          "calls": 2,
           "hit_rate": 0.0
         }
       }
     },
     "claude": {
-      "calls": 77,
-      "hit_rate": 0.9090909090909091,
-      "mean_net_return_pct": 8.168060683012257,
-      "holds": 2101,
-      "hold_correct_rate": 0.1185149928605426,
+      "calls": 78,
+      "hit_rate": 0.9102564102564102,
+      "mean_net_return_pct": 8.077551597678227,
+      "holds": 2272,
+      "hold_correct_rate": 0.11619718309859155,
       "minority_calls": 5,
       "minority_right": 3,
-      "calibration_gap": 0.3698701298701299,
+      "calibration_gap": 0.37089743589743596,
       "calibration": [
         {
           "confidence_bucket": "0.4-0.5",
@@ -337,20 +337,20 @@
         },
         {
           "confidence_bucket": "0.5-0.6",
-          "calls": 72,
-          "hit_rate": 0.9027777777777778,
-          "declared": 0.5488888888888889
+          "calls": 73,
+          "hit_rate": 0.9041095890410958,
+          "declared": 0.548904109589041
         }
       ],
-      "overconfidence": -0.3698701298701301,
-      "mean_brier": 0.22226233766233786,
+      "overconfidence": -0.3708974358974362,
+      "mean_brier": 0.22200897435897454,
       "by_class": {
         "memecoin": {
           "calls": 27,
           "hit_rate": 0.9629629629629629
         },
         "stock": {
-          "calls": 3,
+          "calls": 4,
           "hit_rate": 1.0
         },
         "crypto": {
@@ -504,68 +504,68 @@
           "hit_rate": 0.0
         },
         "PG": {
-          "calls": 1,
+          "calls": 2,
           "hit_rate": 1.0
         }
       }
     },
     "gemini": {
-      "calls": 470,
-      "hit_rate": 0.7723404255319148,
-      "mean_net_return_pct": 5.35687617167945,
-      "holds": 1708,
-      "hold_correct_rate": 0.12704918032786885,
-      "minority_calls": 156,
-      "minority_right": 89,
-      "calibration_gap": 0.1392765957446795,
+      "calls": 492,
+      "hit_rate": 0.7642276422764228,
+      "mean_net_return_pct": 5.358192765566033,
+      "holds": 1858,
+      "hold_correct_rate": 0.12378902045209902,
+      "minority_calls": 168,
+      "minority_right": 97,
+      "calibration_gap": 0.13432926829268216,
       "calibration": [
         {
           "confidence_bucket": "0.6-0.7",
-          "calls": 452,
-          "hit_rate": 0.7853982300884956,
-          "declared": 0.6517035398230103
+          "calls": 471,
+          "hit_rate": 0.7791932059447984,
+          "declared": 0.6520169851380051
         },
         {
           "confidence_bucket": "0.7-0.8",
-          "calls": 18,
-          "hit_rate": 0.4444444444444444,
-          "declared": 0.7238888888888889
+          "calls": 21,
+          "hit_rate": 0.42857142857142855,
+          "declared": 0.7233333333333335
         }
       ],
-      "overconfidence": -0.11787234042553041,
-      "mean_brier": 0.19112297872340522,
+      "overconfidence": -0.10916666666666563,
+      "mean_brier": 0.1942071138211392,
       "by_class": {
         "bond": {
-          "calls": 13,
-          "hit_rate": 0.3076923076923077
+          "calls": 15,
+          "hit_rate": 0.26666666666666666
         },
         "crypto": {
-          "calls": 237,
-          "hit_rate": 0.8565400843881856
+          "calls": 243,
+          "hit_rate": 0.8600823045267489
         },
         "memecoin": {
-          "calls": 62,
+          "calls": 63,
           "hit_rate": 1.0
         },
         "armament": {
-          "calls": 47,
-          "hit_rate": 0.6595744680851063
+          "calls": 51,
+          "hit_rate": 0.6862745098039216
         },
         "index": {
-          "calls": 14,
-          "hit_rate": 0.42857142857142855
+          "calls": 16,
+          "hit_rate": 0.375
         },
         "stock": {
-          "calls": 77,
-          "hit_rate": 0.6103896103896104
+          "calls": 83,
+          "hit_rate": 0.5783132530120482
         },
         "alta": {
           "calls": 1,
           "hit_rate": 0.0
         },
         "forex": {
-          "calls": 7,
-          "hit_rate": 0.2857142857142857
+          "calls": 8,
+          "hit_rate": 0.375
         },
         "commodity": {
           "calls": 12,
@@ -574,19 +574,19 @@
       },
       "by_market": {
         "US10Y_NOTE": {
-          "calls": 13,
-          "hit_rate": 0.3076923076923077
+          "calls": 15,
+          "hit_rate": 0.26666666666666666
         },
         "BNB": {
           "calls": 8,
           "hit_rate": 1.0
         },
         "XRP": {
-          "calls": 4,
+          "calls": 6,
           "hit_rate": 1.0
         },
         "DOGE": {
-          "calls": 5,
+          "calls": 6,
           "hit_rate": 1.0
         },
         "XLM": {
@@ -598,7 +598,7 @@
           "hit_rate": 1.0
         },
         "ETC": {
-          "calls": 11,
+          "calls": 12,
           "hit_rate": 1.0
         },
         "ONDO": {
@@ -646,8 +646,8 @@
           "hit_rate": 1.0
         },
         "THALES": {
-          "calls": 3,
-          "hit_rate": 0.3333333333333333
+          "calls": 4,
+          "hit_rate": 0.5
         },
         "LEONARDO": {
           "calls": 7,
@@ -662,20 +662,20 @@
           "hit_rate": 1.0
         },
         "GENERAL_DYNAMICS": {
-          "calls": 10,
-          "hit_rate": 0.5
+          "calls": 11,
+          "hit_rate": 0.5454545454545454
         },
         "L3HARRIS": {
           "calls": 4,
           "hit_rate": 1.0
         },
         "NASDAQ100": {
-          "calls": 8,
-          "hit_rate": 0.375
+          "calls": 9,
+          "hit_rate": 0.3333333333333333
         },
         "TRX": {
-          "calls": 14,
-          "hit_rate": 0.8571428571428571
+          "calls": 15,
+          "hit_rate": 0.8666666666666667
         },
         "LINK": {
           "calls": 7,
@@ -694,15 +694,15 @@
           "hit_rate": 1.0
         },
         "KO": {
-          "calls": 14,
-          "hit_rate": 0.7857142857142857
+          "calls": 15,
+          "hit_rate": 0.7333333333333333
         },
         "SP500": {
-          "calls": 6,
-          "hit_rate": 0.5
+          "calls": 7,
+          "hit_rate": 0.42857142857142855
         },
         "BCH": {
-          "calls": 6,
+          "calls": 7,
           "hit_rate": 1.0
         },
         "UNI": {
@@ -738,8 +738,8 @@
           "hit_rate": 1.0
         },
         "WMT": {
-          "calls": 11,
-          "hit_rate": 0.8181818181818182
+          "calls": 12,
+          "hit_rate": 0.75
         },
         "BA": {
           "calls": 5,
@@ -778,8 +778,8 @@
           "hit_rate": 0.3333333333333333
         },
         "PG": {
-          "calls": 10,
-          "hit_rate": 0.9
+          "calls": 11,
+          "hit_rate": 0.9090909090909091
         },
         "UNH": {
           "calls": 8,
@@ -814,20 +814,20 @@
           "hit_rate": 0.0
         },
         "GS": {
-          "calls": 9,
-          "hit_rate": 0.4444444444444444
+          "calls": 11,
+          "hit_rate": 0.36363636363636365
         },
         "USDJPY": {
-          "calls": 5,
-          "hit_rate": 0.0
+          "calls": 6,
+          "hit_rate": 0.16666666666666666
         },
         "RENDER": {
           "calls": 11,
           "hit_rate": 1.0
         },
         "TAO": {
-          "calls": 7,
-          "hit_rate": 0.8571428571428571
+          "calls": 8,
+          "hit_rate": 0.875
         },
         "SEI": {
           "calls": 4,
@@ -842,16 +842,16 @@
           "hit_rate": 1.0
         },
         "LOCKHEED": {
-          "calls": 7,
-          "hit_rate": 0.7142857142857143
+          "calls": 8,
+          "hit_rate": 0.75
         },
         "AVAX": {
           "calls": 6,
           "hit_rate": 1.0
         },
         "RTX": {
-          "calls": 3,
-          "hit_rate": 0.0
+          "calls": 4,
+          "hit_rate": 0.25
         },
         "GOLD": {
           "calls": 7,
@@ -870,8 +870,8 @@
           "hit_rate": 0.8333333333333334
         },
         "GOOGL": {
-          "calls": 7,
-          "hit_rate": 0.2857142857142857
+          "calls": 8,
+          "hit_rate": 0.25
         },
         "NEAR": {
           "calls": 1,
@@ -896,40 +896,40 @@
       }
     },
     "grok": {
-      "calls": 577,
-      "hit_rate": 0.7972270363951474,
-      "mean_net_return_pct": 6.3703656915497415,
-      "holds": 1601,
-      "hold_correct_rate": 0.127420362273579,
-      "minority_calls": 114,
-      "minority_right": 76,
-      "calibration_gap": 0.21324090121316797,
+      "calls": 602,
+      "hit_rate": 0.7906976744186046,
+      "mean_net_return_pct": 6.367489029527815,
+      "holds": 1748,
+      "hold_correct_rate": 0.12356979405034325,
+      "minority_calls": 128,
+      "minority_right": 86,
+      "calibration_gap": 0.2065780730896972,
       "calibration": [
         {
           "confidence_bucket": "0.4-0.5",
-          "calls": 19,
-          "hit_rate": 0.8947368421052632,
-          "declared": 0.43473684210526314
+          "calls": 20,
+          "hit_rate": 0.85,
+          "declared": 0.434
         },
         {
           "confidence_bucket": "0.5-0.6",
-          "calls": 413,
-          "hit_rate": 0.8087167070217918,
-          "declared": 0.5781598062954044
+          "calls": 429,
+          "hit_rate": 0.8041958041958042,
+          "declared": 0.5782284382284434
         },
         {
           "confidence_bucket": "0.6-0.7",
-          "calls": 145,
-          "hit_rate": 0.7517241379310344,
-          "declared": 0.6201379310344831
+          "calls": 153,
+          "hit_rate": 0.7450980392156863,
+          "declared": 0.6202614379084972
         }
       ],
-      "overconfidence": -0.2132409012131704,
-      "mean_brier": 0.21008214904679393,
+      "overconfidence": -0.2065780730897001,
+      "mean_brier": 0.2108249169435218,
       "by_class": {
         "crypto": {
-          "calls": 381,
-          "hit_rate": 0.847769028871391
+          "calls": 397,
+          "hit_rate": 0.853904282115869
         },
         "memecoin": {
           "calls": 62,
@@ -940,20 +940,20 @@
           "hit_rate": 0.6785714285714286
         },
         "stock": {
-          "calls": 64,
-          "hit_rate": 0.4375
+          "calls": 70,
+          "hit_rate": 0.4
         },
         "forex": {
           "calls": 11,
           "hit_rate": 0.8181818181818182
         },
         "commodity": {
-          "calls": 16,
-          "hit_rate": 0.9375
+          "calls": 17,
+          "hit_rate": 0.8823529411764706
         },
         "index": {
-          "calls": 13,
-          "hit_rate": 0.38461538461538464
+          "calls": 15,
+          "hit_rate": 0.3333333333333333
         },
         "alta": {
           "calls": 2,
@@ -970,19 +970,19 @@
           "hit_rate": 1.0
         },
         "XRP": {
-          "calls": 10,
-          "hit_rate": 0.6
+          "calls": 12,
+          "hit_rate": 0.6666666666666666
         },
         "TRX": {
-          "calls": 7,
-          "hit_rate": 0.7142857142857143
+          "calls": 8,
+          "hit_rate": 0.75
         },
         "DOGE": {
           "calls": 10,
           "hit_rate": 0.9
         },
         "XLM": {
-          "calls": 16,
+          "calls": 18,
           "hit_rate": 1.0
         },
         "SUI": {
@@ -998,12 +998,12 @@
           "hit_rate": 1.0
         },
         "UNI": {
-          "calls": 8,
-          "hit_rate": 0.75
+          "calls": 9,
+          "hit_rate": 0.7777777777777778
         },
         "ETC": {
-          "calls": 15,
-          "hit_rate": 0.8666666666666667
+          "calls": 16,
+          "hit_rate": 0.875
         },
         "APT": {
           "calls": 8,
@@ -1038,8 +1038,8 @@
           "hit_rate": 0.5625
         },
         "TAO": {
-          "calls": 13,
-          "hit_rate": 0.9230769230769231
+          "calls": 14,
+          "hit_rate": 0.9285714285714286
         },
         "WIF": {
           "calls": 7,
@@ -1090,8 +1090,8 @@
           "hit_rate": 0.8333333333333334
         },
         "AAVE": {
-          "calls": 9,
-          "hit_rate": 0.8888888888888888
+          "calls": 10,
+          "hit_rate": 0.9
         },
         "BONK": {
           "calls": 11,
@@ -1110,7 +1110,7 @@
           "hit_rate": 0.9
         },
         "ADA": {
-          "calls": 4,
+          "calls": 5,
           "hit_rate": 1.0
         },
         "LTC": {
@@ -1118,16 +1118,16 @@
           "hit_rate": 0.875
         },
         "NEAR": {
-          "calls": 9,
-          "hit_rate": 0.7777777777777778
+          "calls": 10,
+          "hit_rate": 0.8
         },
         "ICP": {
-          "calls": 17,
-          "hit_rate": 0.8235294117647058
+          "calls": 18,
+          "hit_rate": 0.8333333333333334
         },
         "POL": {
-          "calls": 12,
-          "hit_rate": 0.9166666666666666
+          "calls": 14,
+          "hit_rate": 0.9285714285714286
         },
         "FET": {
           "calls": 6,
@@ -1150,8 +1150,8 @@
           "hit_rate": 0.5
         },
         "CAT": {
-          "calls": 8,
-          "hit_rate": 0.375
+          "calls": 9,
+          "hit_rate": 0.3333333333333333
         },
         "GOLD": {
           "calls": 9,
@@ -1162,16 +1162,16 @@
           "hit_rate": 0.5
         },
         "NVDA": {
-          "calls": 6,
-          "hit_rate": 0.6666666666666666
+          "calls": 7,
+          "hit_rate": 0.5714285714285714
         },
         "GOOGL": {
-          "calls": 11,
-          "hit_rate": 0.36363636363636365
+          "calls": 12,
+          "hit_rate": 0.3333333333333333
         },
         "SP500": {
-          "calls": 5,
-          "hit_rate": 0.2
+          "calls": 6,
+          "hit_rate": 0.16666666666666666
         },
         "AVAX": {
           "calls": 12,
@@ -1186,8 +1186,8 @@
           "hit_rate": 0.5
         },
         "GS": {
-          "calls": 12,
-          "hit_rate": 0.25
+          "calls": 14,
+          "hit_rate": 0.21428571428571427
         },
         "BCH": {
           "calls": 4,
@@ -1202,7 +1202,7 @@
           "hit_rate": 1.0
         },
         "STX": {
-          "calls": 6,
+          "calls": 7,
           "hit_rate": 1.0
         },
         "TIA": {
@@ -1214,8 +1214,8 @@
           "hit_rate": 0.7777777777777778
         },
         "NASDAQ100": {
-          "calls": 8,
-          "hit_rate": 0.5
+          "calls": 9,
+          "hit_rate": 0.4444444444444444
         },
         "INJ": {
           "calls": 9,
@@ -1234,11 +1234,11 @@
           "hit_rate": 0.0
         },
         "SOLANA": {
-          "calls": 2,
-          "hit_rate": 0.5
+          "calls": 3,
+          "hit_rate": 0.6666666666666666
         },
         "JPM": {
-          "calls": 4,
+          "calls": 5,
           "hit_rate": 0.0
         },
         "HENSOLDT": {
@@ -1260,18 +1260,22 @@
         "XOM": {
           "calls": 1,
           "hit_rate": 0.0
+        },
+        "CRUDE_OIL": {
+          "calls": 1,
+          "hit_rate": 0.0
         }
       }
     },
     "deepseek": {
-      "calls": 1595,
-      "hit_rate": 0.6789968652037618,
-      "mean_net_return_pct": 3.8591876129030487,
-      "holds": 583,
-      "hold_correct_rate": 0.13379073756432247,
-      "minority_calls": 1093,
-      "minority_right": 663,
-      "calibration_gap": 0.050489028213166406,
+      "calls": 1730,
+      "hit_rate": 0.6809248554913295,
+      "mean_net_return_pct": 4.039685798471904,
+      "holds": 620,
+      "hold_correct_rate": 0.13709677419354838,
+      "minority_calls": 1217,
+      "minority_right": 752,
+      "calibration_gap": 0.05036416184971121,
       "calibration": [
         {
           "confidence_bucket": "0.2-0.3",
@@ -1281,33 +1285,33 @@
         },
         {
           "confidence_bucket": "0.3-0.4",
-          "calls": 11,
-          "hit_rate": 0.6363636363636364,
-          "declared": 0.3318181818181818
+          "calls": 12,
+          "hit_rate": 0.5833333333333334,
+          "declared": 0.3333333333333333
         },
         {
           "confidence_bucket": "0.4-0.5",
-          "calls": 25,
-          "hit_rate": 0.28,
-          "declared": 0.40000000000000013
+          "calls": 30,
+          "hit_rate": 0.36666666666666664,
+          "declared": 0.4000000000000002
         },
         {
           "confidence_bucket": "0.5-0.6",
-          "calls": 86,
-          "hit_rate": 0.5930232558139535,
-          "declared": 0.5516279069767436
+          "calls": 89,
+          "hit_rate": 0.5955056179775281,
+          "declared": 0.5515730337078645
         },
         {
           "confidence_bucket": "0.6-0.7",
-          "calls": 888,
-          "hit_rate": 0.6452702702702703,
-          "declared": 0.6185585585585625
+          "calls": 989,
+          "hit_rate": 0.6531850353892821,
+          "declared": 0.6189383215369098
         },
         {
           "confidence_bucket": "0.7-0.8",
-          "calls": 555,
-          "hit_rate": 0.772972972972973,
-          "declared": 0.7010810810810743
+          "calls": 580,
+          "hit_rate": 0.7672413793103449,
+          "declared": 0.7011206896551654
         },
         {
           "confidence_bucket": "0.8-0.9",
@@ -1316,40 +1320,40 @@
           "declared": 0.8053571428571432
         }
       ],
-      "overconfidence": -0.03794984326018114,
-      "mean_brier": 0.2149072727272758,
+      "overconfidence": -0.0411156069364097,
+      "mean_brier": 0.21508791907514802,
       "by_class": {
         "commodity": {
-          "calls": 66,
-          "hit_rate": 0.6212121212121212
+          "calls": 68,
+          "hit_rate": 0.6029411764705882
         },
         "index": {
-          "calls": 46,
-          "hit_rate": 0.43478260869565216
+          "calls": 49,
+          "hit_rate": 0.42857142857142855
         },
         "crypto": {
-          "calls": 825,
-          "hit_rate": 0.7587878787878788
+          "calls": 893,
+          "hit_rate": 0.7681970884658454
         },
         "forex": {
-          "calls": 36,
-          "hit_rate": 0.7222222222222222
+          "calls": 38,
+          "hit_rate": 0.7368421052631579
         },
         "bond": {
-          "calls": 23,
-          "hit_rate": 0.43478260869565216
+          "calls": 25,
+          "hit_rate": 0.4
         },
         "memecoin": {
-          "calls": 142,
-          "hit_rate": 0.795774647887324
+          "calls": 151,
+          "hit_rate": 0.8079470198675497
         },
         "armament": {
-          "calls": 182,
-          "hit_rate": 0.5494505494505495
+          "calls": 204,
+          "hit_rate": 0.5686274509803921
         },
         "stock": {
-          "calls": 268,
-          "hit_rate": 0.5373134328358209
+          "calls": 295,
+          "hit_rate": 0.511864406779661
         },
         "alta": {
           "calls": 7,
@@ -1362,167 +1366,167 @@
           "hit_rate": 0.6666666666666666
         },
         "NASDAQ100": {
-          "calls": 25,
-          "hit_rate": 0.44
+          "calls": 26,
+          "hit_rate": 0.4230769230769231
         },
         "CRUDE_OIL": {
-          "calls": 19,
-          "hit_rate": 0.42105263157894735
+          "calls": 20,
+          "hit_rate": 0.4
         },
         "BITCOIN": {
-          "calls": 17,
-          "hit_rate": 0.8235294117647058
-        },
-        "EURUSD": {
-          "calls": 25,
-          "hit_rate": 0.88
-        },
-        "US10Y_NOTE": {
-          "calls": 23,
-          "hit_rate": 0.43478260869565216
-        },
-        "SOLANA": {
-          "calls": 16,
-          "hit_rate": 0.5625
-        },
-        "BNB": {
-          "calls": 21,
-          "hit_rate": 0.6666666666666666
-        },
-        "XRP": {
-          "calls": 20,
-          "hit_rate": 0.7
-        },
-        "SILVER": {
-          "calls": 23,
-          "hit_rate": 0.7391304347826086
-        },
-        "TRX": {
-          "calls": 23,
-          "hit_rate": 0.782608695652174
-        },
-        "DOGE": {
           "calls": 19,
           "hit_rate": 0.7894736842105263
         },
-        "ADA": {
-          "calls": 20,
-          "hit_rate": 0.85
+        "EURUSD": {
+          "calls": 27,
+          "hit_rate": 0.8888888888888888
         },
-        "XLM": {
+        "US10Y_NOTE": {
+          "calls": 25,
+          "hit_rate": 0.4
+        },
+        "SOLANA": {
+          "calls": 18,
+          "hit_rate": 0.6111111111111112
+        },
+        "BNB": {
+          "calls": 23,
+          "hit_rate": 0.6956521739130435
+        },
+        "XRP": {
+          "calls": 22,
+          "hit_rate": 0.7272727272727273
+        },
+        "SILVER": {
           "calls": 24,
-          "hit_rate": 1.0
+          "hit_rate": 0.7083333333333334
         },
-        "SUI": {
+        "TRX": {
+          "calls": 25,
+          "hit_rate": 0.8
+        },
+        "DOGE": {
+          "calls": 21,
+          "hit_rate": 0.8095238095238095
+        },
+        "ADA": {
           "calls": 21,
           "hit_rate": 0.8571428571428571
         },
-        "SHIB": {
+        "XLM": {
+          "calls": 26,
+          "hit_rate": 1.0
+        },
+        "SUI": {
           "calls": 23,
           "hit_rate": 0.8695652173913043
         },
+        "SHIB": {
+          "calls": 25,
+          "hit_rate": 0.88
+        },
         "LTC": {
-          "calls": 17,
-          "hit_rate": 0.7647058823529411
+          "calls": 19,
+          "hit_rate": 0.7894736842105263
         },
         "DOT": {
-          "calls": 12,
-          "hit_rate": 0.75
+          "calls": 14,
+          "hit_rate": 0.7142857142857143
         },
         "HBAR": {
-          "calls": 23,
-          "hit_rate": 0.7391304347826086
+          "calls": 25,
+          "hit_rate": 0.76
         },
         "UNI": {
-          "calls": 20,
-          "hit_rate": 0.85
+          "calls": 21,
+          "hit_rate": 0.8571428571428571
         },
         "PEPE": {
           "calls": 16,
           "hit_rate": 0.125
         },
         "AAVE": {
-          "calls": 22,
-          "hit_rate": 0.9090909090909091
+          "calls": 24,
+          "hit_rate": 0.9166666666666666
         },
         "NEAR": {
-          "calls": 17,
-          "hit_rate": 0.6470588235294118
+          "calls": 19,
+          "hit_rate": 0.631578947368421
         },
         "ICP": {
-          "calls": 20,
-          "hit_rate": 0.8
+          "calls": 22,
+          "hit_rate": 0.8181818181818182
         },
         "ETC": {
-          "calls": 24,
-          "hit_rate": 0.7916666666666666
-        },
-        "APT": {
-          "calls": 17,
-          "hit_rate": 0.7058823529411765
-        },
-        "ONDO": {
-          "calls": 23,
-          "hit_rate": 0.8260869565217391
-        },
-        "ATOM": {
-          "calls": 20,
+          "calls": 25,
           "hit_rate": 0.8
         },
-        "POL": {
-          "calls": 19,
-          "hit_rate": 0.8421052631578947
-        },
-        "ARB": {
-          "calls": 20,
-          "hit_rate": 0.75
-        },
-        "ALGO": {
-          "calls": 23,
-          "hit_rate": 0.5652173913043478
-        },
-        "VET": {
-          "calls": 20,
-          "hit_rate": 0.6
-        },
-        "OP": {
-          "calls": 20,
-          "hit_rate": 0.95
-        },
-        "INJ": {
-          "calls": 21,
+        "APT": {
+          "calls": 18,
           "hit_rate": 0.6666666666666666
         },
-        "RENDER": {
-          "calls": 23,
-          "hit_rate": 0.6956521739130435
+        "ONDO": {
+          "calls": 24,
+          "hit_rate": 0.8333333333333334
         },
-        "TAO": {
+        "ATOM": {
+          "calls": 22,
+          "hit_rate": 0.8181818181818182
+        },
+        "POL": {
           "calls": 21,
           "hit_rate": 0.8571428571428571
         },
+        "ARB": {
+          "calls": 21,
+          "hit_rate": 0.7619047619047619
+        },
+        "ALGO": {
+          "calls": 25,
+          "hit_rate": 0.52
+        },
+        "VET": {
+          "calls": 22,
+          "hit_rate": 0.6363636363636364
+        },
+        "OP": {
+          "calls": 21,
+          "hit_rate": 0.9523809523809523
+        },
+        "INJ": {
+          "calls": 23,
+          "hit_rate": 0.6521739130434783
+        },
+        "RENDER": {
+          "calls": 25,
+          "hit_rate": 0.72
+        },
+        "TAO": {
+          "calls": 23,
+          "hit_rate": 0.8695652173913043
+        },
         "FET": {
-          "calls": 20,
-          "hit_rate": 0.7
+          "calls": 22,
+          "hit_rate": 0.7272727272727273
         },
         "STX": {
-          "calls": 19,
-          "hit_rate": 0.7894736842105263
+          "calls": 21,
+          "hit_rate": 0.8095238095238095
         },
         "BONK": {
-          "calls": 24,
-          "hit_rate": 0.875
+          "calls": 25,
+          "hit_rate": 0.88
         },
         "WIF": {
-          "calls": 15,
-          "hit_rate": 0.8
+          "calls": 17,
+          "hit_rate": 0.8235294117647058
         },
         "FLOKI": {
-          "calls": 20,
-          "hit_rate": 0.95
+          "calls": 21,
+          "hit_rate": 0.9523809523809523
         },
         "TRUMP": {
-          "calls": 12,
+          "calls": 13,
           "hit_rate": 1.0
         },
         "PENGU": {
@@ -1534,152 +1538,152 @@
           "hit_rate": 0.7222222222222222
         },
         "WLD": {
-          "calls": 22,
-          "hit_rate": 0.7272727272727273
-        },
-        "JUP": {
-          "calls": 19,
-          "hit_rate": 0.5263157894736842
-        },
-        "LDO": {
-          "calls": 23,
-          "hit_rate": 0.9130434782608695
-        },
-        "CRV": {
-          "calls": 21,
-          "hit_rate": 0.8571428571428571
-        },
-        "TIA": {
-          "calls": 22,
-          "hit_rate": 0.5909090909090909
-        },
-        "HENSOLDT": {
-          "calls": 12,
-          "hit_rate": 0.3333333333333333
-        },
-        "BAE": {
-          "calls": 18,
-          "hit_rate": 0.5
-        },
-        "THALES": {
-          "calls": 12,
-          "hit_rate": 0.25
-        },
-        "LEONARDO": {
-          "calls": 14,
-          "hit_rate": 0.35714285714285715
-        },
-        "SAAB": {
-          "calls": 7,
-          "hit_rate": 0.7142857142857143
-        },
-        "KONGSBERG": {
-          "calls": 16,
-          "hit_rate": 0.6875
-        },
-        "LOCKHEED": {
-          "calls": 14,
-          "hit_rate": 0.7142857142857143
-        },
-        "NORTHROP": {
-          "calls": 14,
-          "hit_rate": 0.5
-        },
-        "GENERAL_DYNAMICS": {
-          "calls": 22,
-          "hit_rate": 0.6818181818181818
-        },
-        "L3HARRIS": {
-          "calls": 15,
-          "hit_rate": 0.6666666666666666
-        },
-        "NVDA": {
-          "calls": 17,
-          "hit_rate": 0.7647058823529411
-        },
-        "AMZN": {
-          "calls": 12,
-          "hit_rate": 0.3333333333333333
-        },
-        "WMT": {
-          "calls": 18,
-          "hit_rate": 0.7222222222222222
-        },
-        "KO": {
-          "calls": 20,
+          "calls": 24,
           "hit_rate": 0.75
         },
-        "PG": {
-          "calls": 17,
-          "hit_rate": 0.8823529411764706
+        "JUP": {
+          "calls": 20,
+          "hit_rate": 0.55
         },
-        "UNH": {
-          "calls": 15,
-          "hit_rate": 0.4
+        "LDO": {
+          "calls": 24,
+          "hit_rate": 0.9166666666666666
         },
-        "CAT": {
-          "calls": 21,
-          "hit_rate": 0.47619047619047616
+        "CRV": {
+          "calls": 23,
+          "hit_rate": 0.8260869565217391
         },
-        "BA": {
+        "TIA": {
           "calls": 24,
           "hit_rate": 0.625
         },
-        "ETHEREUM": {
+        "HENSOLDT": {
+          "calls": 14,
+          "hit_rate": 0.2857142857142857
+        },
+        "BAE": {
           "calls": 19,
-          "hit_rate": 0.8421052631578947
+          "hit_rate": 0.47368421052631576
         },
-        "LINK": {
-          "calls": 21,
-          "hit_rate": 0.7142857142857143
+        "THALES": {
+          "calls": 14,
+          "hit_rate": 0.35714285714285715
         },
-        "SEI": {
-          "calls": 21,
-          "hit_rate": 0.6666666666666666
-        },
-        "GOOGL": {
-          "calls": 20,
-          "hit_rate": 0.5
-        },
-        "JPM": {
+        "LEONARDO": {
           "calls": 16,
-          "hit_rate": 0.25
+          "hit_rate": 0.4375
         },
-        "GS": {
-          "calls": 21,
-          "hit_rate": 0.38095238095238093
-        },
-        "SP500": {
-          "calls": 21,
-          "hit_rate": 0.42857142857142855
-        },
-        "BCH": {
-          "calls": 19,
-          "hit_rate": 0.5789473684210527
-        },
-        "RHEINMETALL": {
-          "calls": 12,
-          "hit_rate": 0.5833333333333334
-        },
-        "RENK": {
-          "calls": 16,
-          "hit_rate": 0.625
-        },
-        "RTX": {
-          "calls": 10,
-          "hit_rate": 0.4
-        },
-        "MSFT": {
+        "SAAB": {
           "calls": 9,
-          "hit_rate": 0.5555555555555556
+          "hit_rate": 0.7777777777777778
         },
-        "JNJ": {
+        "KONGSBERG": {
+          "calls": 18,
+          "hit_rate": 0.7222222222222222
+        },
+        "LOCKHEED": {
+          "calls": 16,
+          "hit_rate": 0.75
+        },
+        "NORTHROP": {
+          "calls": 15,
+          "hit_rate": 0.5333333333333333
+        },
+        "GENERAL_DYNAMICS": {
+          "calls": 23,
+          "hit_rate": 0.6956521739130435
+        },
+        "L3HARRIS": {
+          "calls": 17,
+          "hit_rate": 0.7058823529411765
+        },
+        "NVDA": {
+          "calls": 19,
+          "hit_rate": 0.7368421052631579
+        },
+        "AMZN": {
           "calls": 13,
           "hit_rate": 0.3076923076923077
         },
-        "XOM": {
+        "WMT": {
+          "calls": 20,
+          "hit_rate": 0.7
+        },
+        "KO": {
+          "calls": 22,
+          "hit_rate": 0.6818181818181818
+        },
+        "PG": {
+          "calls": 19,
+          "hit_rate": 0.8947368421052632
+        },
+        "UNH": {
+          "calls": 17,
+          "hit_rate": 0.35294117647058826
+        },
+        "CAT": {
+          "calls": 23,
+          "hit_rate": 0.43478260869565216
+        },
+        "BA": {
+          "calls": 26,
+          "hit_rate": 0.5769230769230769
+        },
+        "ETHEREUM": {
+          "calls": 21,
+          "hit_rate": 0.8571428571428571
+        },
+        "LINK": {
+          "calls": 23,
+          "hit_rate": 0.7391304347826086
+        },
+        "SEI": {
+          "calls": 23,
+          "hit_rate": 0.6956521739130435
+        },
+        "GOOGL": {
+          "calls": 22,
+          "hit_rate": 0.45454545454545453
+        },
+        "JPM": {
+          "calls": 18,
+          "hit_rate": 0.2777777777777778
+        },
+        "GS": {
+          "calls": 23,
+          "hit_rate": 0.34782608695652173
+        },
+        "SP500": {
+          "calls": 23,
+          "hit_rate": 0.43478260869565216
+        },
+        "BCH": {
+          "calls": 21,
+          "hit_rate": 0.6190476190476191
+        },
+        "RHEINMETALL": {
+          "calls": 14,
+          "hit_rate": 0.5714285714285714
+        },
+        "RENK": {
           "calls": 18,
           "hit_rate": 0.5555555555555556
+        },
+        "RTX": {
+          "calls": 11,
+          "hit_rate": 0.45454545454545453
+        },
+        "MSFT": {
+          "calls": 10,
+          "hit_rate": 0.6
+        },
+        "JNJ": {
+          "calls": 15,
+          "hit_rate": 0.26666666666666666
+        },
+        "XOM": {
+          "calls": 20,
+          "hit_rate": 0.5
         },
         "CVX": {
           "calls": 14,
@@ -1690,16 +1694,16 @@
           "hit_rate": 0.36363636363636365
         },
         "AVAX": {
-          "calls": 19,
-          "hit_rate": 0.8421052631578947
+          "calls": 20,
+          "hit_rate": 0.85
         },
         "FIL": {
           "calls": 18,
           "hit_rate": 0.7777777777777778
         },
         "AAPL": {
-          "calls": 13,
-          "hit_rate": 0.38461538461538464
+          "calls": 14,
+          "hit_rate": 0.42857142857142855
         },
         "ITA": {
           "calls": 7,
@@ -1710,14 +1714,14 @@
   },
   "disagreement": {
     "scazut": {
-      "decisions": 1429,
-      "mean_abs_move_pct": 6.308121921454508,
-      "share_big_moves": 0.655703289013296
+      "decisions": 1566,
+      "mean_abs_move_pct": 6.602008761197976,
+      "share_big_moves": 0.6647509578544061
     },
     "mediu": {
-      "decisions": 745,
-      "mean_abs_move_pct": 6.9787886650221065,
-      "share_big_moves": 0.6818791946308724
+      "decisions": 780,
+      "mean_abs_move_pct": 7.078532477569596,
+      "share_big_moves": 0.6833333333333333
     },
     "ridicat": {
       "decisions": 4,
@@ -1727,39 +1731,39 @@
   },
   "strategies": {
     "bot": {
-      "calls": 2172,
-      "hit_rate": 0.6869244935543278,
-      "mean_return_pct": 3.815732881293437
+      "calls": 2344,
+      "hit_rate": 0.6885665529010239,
+      "mean_return_pct": 4.020265254041051
     },
     "council": {
-      "calls": 499,
-      "hit_rate": 0.843687374749499,
-      "mean_return_pct": 7.132670380088069
+      "calls": 511,
+      "hit_rate": 0.837573385518591,
+      "mean_return_pct": 7.109980598127589
     },
     "lean": {
-      "calls": 1681,
-      "hit_rate": 0.6888756692444973,
-      "mean_return_pct": 4.070144941607488
+      "calls": 1820,
+      "hit_rate": 0.6901098901098901,
+      "mean_return_pct": 4.229623907354458
     },
     "hybrid": {
-      "calls": 1567,
-      "hit_rate": 0.7109125717932355,
-      "mean_return_pct": 4.451101440212308
+      "calls": 1698,
+      "hit_rate": 0.7120141342756183,
+      "mean_return_pct": 4.644414681901192
     }
   },
   "vs_rule": {
-    "comparable": 2172,
-    "same": 497,
+    "comparable": 2344,
+    "same": 509,
     "opposite": 2,
-    "abstain": 1673,
-    "agreement_rate": 0.22882136279926335,
+    "abstain": 1833,
+    "agreement_rate": 0.21715017064846417,
     "opposite_council_wins": 2,
     "opposite_rule_wins": 0,
     "opposite_council_mean_pct": 3.1608562724552147,
     "opposite_sign_test_p": 0.5,
-    "abstain_rule_mean_pct": 2.833958591509396,
-    "differ_mean_pct": -2.8268006036121256,
-    "differ_calls": 1675,
+    "abstain_rule_mean_pct": 3.1658183823888946,
+    "differ_mean_pct": -3.1589228241819804,
+    "differ_calls": 1835,
     "council_only_calls": 0,
     "council_only_mean_pct": null,
     "verdict": "Abaterile consiliului de la regulă nu au adus bani în această perioadă."
@@ -1773,9 +1777,9 @@
         "gpt",
         "grok"
       ],
-      "calls": 1681,
-      "hit_rate": 0.6888756692444973,
-      "mean_return_pct": 4.070144941607488,
+      "calls": 1820,
+      "hit_rate": 0.6901098901098901,
+      "mean_return_pct": 4.229623907354458,
       "cost_per_decision_usd": 0.0
     },
     "primii 3": {
@@ -1784,54 +1788,54 @@
         "grok",
         "gpt"
       ],
-      "calls": 930,
-      "hit_rate": 0.7666666666666667,
-      "mean_return_pct": 5.865496199092388,
+      "calls": 962,
+      "hit_rate": 0.762993762993763,
+      "mean_return_pct": 5.870211683292553,
       "cost_per_decision_usd": 0.0
     },
     "doar claude": {
       "agents": [
         "claude"
       ],
-      "calls": 76,
-      "hit_rate": 0.9210526315789473,
-      "mean_return_pct": 8.275535165683474,
+      "calls": 77,
+      "hit_rate": 0.922077922077922,
+      "mean_return_pct": 8.182454865180546,
       "cost_per_decision_usd": 0.0
     },
     "doar deepseek": {
       "agents": [
         "deepseek"
       ],
-      "calls": 1589,
-      "hit_rate": 0.6815607300188798,
-      "mean_return_pct": 3.873759749893235,
+      "calls": 1724,
+      "hit_rate": 0.6832946635730859,
+      "mean_return_pct": 4.0537450297890825,
       "cost_per_decision_usd": 0.0
     },
     "doar gemini": {
       "agents": [
         "gemini"
       ],
-      "calls": 468,
-      "hit_rate": 0.7756410256410257,
-      "mean_return_pct": 5.379768804891757,
+      "calls": 490,
+      "hit_rate": 0.7673469387755102,
+      "mean_return_pct": 5.380062940119363,
       "cost_per_decision_usd": 0.0
     },
     "doar gpt": {
       "agents": [
         "gpt"
       ],
-      "calls": 769,
-      "hit_rate": 0.7815344603381015,
-      "mean_return_pct": 6.255387716354862,
+      "calls": 784,
+      "hit_rate": 0.7767857142857143,
+      "mean_return_pct": 6.230292169954627,
       "cost_per_decision_usd": 0.0
     },
     "doar grok": {
       "agents": [
         "grok"
       ],
-      "calls": 573,
-      "hit_rate": 0.8027923211169284,
-      "mean_return_pct": 6.414835958157421,
+      "calls": 598,
+      "hit_rate": 0.7959866220735786,
+      "mean_return_pct": 6.410080929390882,
       "cost_per_decision_usd": 0.0
     }
   },
@@ -1843,23 +1847,23 @@
         "reliable": true
       },
       "urcare calmă": {
-        "calls": 146,
-        "hit_rate": 0.636986301369863,
+        "calls": 154,
+        "hit_rate": 0.6493506493506493,
         "reliable": true
       },
       "scădere calmă": {
-        "calls": 531,
-        "hit_rate": 0.7401129943502824,
+        "calls": 589,
+        "hit_rate": 0.7521222410865874,
         "reliable": true
       },
       "urcare agitată": {
-        "calls": 305,
-        "hit_rate": 0.659016393442623,
+        "calls": 327,
+        "hit_rate": 0.6513761467889908,
         "reliable": true
       },
       "scădere agitată": {
-        "calls": 553,
-        "hit_rate": 0.6455696202531646,
+        "calls": 600,
+        "hit_rate": 0.6383333333333333,
         "reliable": true
       }
     },
@@ -1870,23 +1874,23 @@
         "reliable": true
       },
       "urcare agitată": {
-        "calls": 62,
-        "hit_rate": 0.9032258064516129,
+        "calls": 64,
+        "hit_rate": 0.890625,
         "reliable": true
       },
       "scădere agitată": {
-        "calls": 213,
-        "hit_rate": 0.6901408450704225,
+        "calls": 226,
+        "hit_rate": 0.672566371681416,
         "reliable": true
       },
       "urcare calmă": {
-        "calls": 40,
-        "hit_rate": 0.9,
+        "calls": 41,
+        "hit_rate": 0.9024390243902439,
         "reliable": true
       },
       "scădere calmă": {
-        "calls": 233,
-        "hit_rate": 0.8583690987124464,
+        "calls": 242,
+        "hit_rate": 0.8636363636363636,
         "reliable": true
       }
     },
@@ -1897,13 +1901,13 @@
         "reliable": true
       },
       "scădere agitată": {
-        "calls": 277,
-        "hit_rate": 0.7472924187725631,
+        "calls": 286,
+        "hit_rate": 0.7342657342657343,
         "reliable": true
       },
       "scădere calmă": {
-        "calls": 355,
-        "hit_rate": 0.7830985915492957,
+        "calls": 360,
+        "hit_rate": 0.7861111111111111,
         "reliable": true
       },
       "urcare calmă": {
@@ -1912,8 +1916,8 @@
         "reliable": true
       },
       "urcare agitată": {
-        "calls": 54,
-        "hit_rate": 0.8333333333333334,
+        "calls": 55,
+        "hit_rate": 0.8181818181818182,
         "reliable": true
       }
     },
@@ -1924,23 +1928,23 @@
         "reliable": true
       },
       "urcare calmă": {
-        "calls": 53,
-        "hit_rate": 0.6415094339622641,
+        "calls": 55,
+        "hit_rate": 0.6545454545454545,
         "reliable": true
       },
       "scădere calmă": {
-        "calls": 151,
-        "hit_rate": 0.8807947019867549,
+        "calls": 155,
+        "hit_rate": 0.8838709677419355,
         "reliable": true
       },
       "urcare agitată": {
-        "calls": 95,
-        "hit_rate": 0.7052631578947368,
+        "calls": 101,
+        "hit_rate": 0.7029702970297029,
         "reliable": true
       },
       "scădere agitată": {
-        "calls": 149,
-        "hit_rate": 0.7583892617449665,
+        "calls": 159,
+        "hit_rate": 0.7295597484276729,
         "reliable": true
       }
     },
@@ -1951,8 +1955,8 @@
         "reliable": false
       },
       "urcare agitată": {
-        "calls": 7,
-        "hit_rate": 0.7142857142857143,
+        "calls": 8,
+        "hit_rate": 0.75,
         "reliable": false
       },
       "scădere calmă": {
@@ -1974,35 +1978,35 @@
   },
   "by_horizon": {
     "5 zile": {
-      "calls": 1681,
-      "hit_rate": 0.6888756692444973,
-      "mean_return_pct": 4.070144941607493,
+      "calls": 1820,
+      "hit_rate": 0.6901098901098901,
+      "mean_return_pct": 4.229623907354464,
       "reliable": true
     }
   },
   "alpha": {
     "raw": {
-      "calls": 1687,
-      "hit_rate": 0.6864256075874333,
-      "mean_return_pct": 4.055669025988255,
+      "calls": 1826,
+      "hit_rate": 0.687842278203724,
+      "mean_return_pct": 4.21572590984946,
       "reliable": true
     },
     "entry_next": {
-      "calls": 1687,
-      "hit_rate": 0.6733847065797274,
-      "mean_return_pct": 3.171802968952263,
+      "calls": 1826,
+      "hit_rate": 0.6796276013143483,
+      "mean_return_pct": 3.349204483139795,
       "reliable": true
     },
     "alpha_next": {
-      "calls": 1521,
-      "hit_rate": 0.556870479947403,
-      "mean_return_pct": 0.5903558457589967,
+      "calls": 1656,
+      "hit_rate": 0.5356280193236715,
+      "mean_return_pct": 0.21745128183050944,
       "reliable": true
     },
     "alpha_raw": {
-      "calls": 1521,
-      "hit_rate": 0.5437212360289283,
-      "mean_return_pct": 0.560639524600229,
+      "calls": 1656,
+      "hit_rate": 0.5193236714975845,
+      "mean_return_pct": 0.23391883319209997,
       "reliable": true
     },
     "note": null
@@ -2015,14 +2019,14 @@
   },
   "before_after": {
     "initial": {
-      "calls": 1681,
-      "hit_rate": 0.6888756692444973,
-      "mean_return_pct": 4.070144941607488
+      "calls": 1820,
+      "hit_rate": 0.6901098901098901,
+      "mean_return_pct": 4.229623907354458
     },
     "final": {
-      "calls": 1681,
-      "hit_rate": 0.6888756692444973,
-      "mean_return_pct": 4.070144941607488
+      "calls": 1820,
+      "hit_rate": 0.6901098901098901,
+      "mean_return_pct": 4.229623907354458
     },
     "lean_changed": 0,
     "improved": 0,
@@ -2031,41 +2035,41 @@
   },
   "weights": {
     "base": {
-      "gpt": 0.1997262767747808,
-      "claude": 0.1997262767747808,
-      "gemini": 0.20109489290087687,
-      "grok": 0.1997262767747808,
-      "deepseek": 0.1997262767747808
+      "gpt": 0.2,
+      "claude": 0.2,
+      "gemini": 0.2,
+      "grok": 0.2,
+      "deepseek": 0.2
     },
     "penalized": {
-      "gpt": 0.1997262767747808,
-      "claude": 0.1997262767747808,
-      "gemini": 0.20109489290087687,
-      "grok": 0.1997262767747808,
-      "deepseek": 0.1997262767747808
+      "gpt": 0.2,
+      "claude": 0.2,
+      "gemini": 0.2,
+      "grok": 0.2,
+      "deepseek": 0.2
     }
   },
   "out_of_sample": {
     "evaluated": true,
-    "train_days": 15,
-    "test_days": 6,
+    "train_days": 16,
+    "test_days": 7,
     "embargo_days": 5,
     "weights_from_train": {
-      "gpt": 0.21945675571298545,
-      "claude": 0.18034987938840055,
-      "gemini": 0.2234750178100862,
-      "grok": 0.18034987938840055,
-      "deepseek": 0.1963684677001273
+      "gpt": 0.22277593901077375,
+      "claude": 0.1824956016387543,
+      "gemini": 0.21645848557216033,
+      "grok": 0.1824956016387543,
+      "deepseek": 0.19577437213955737
     },
     "equal": {
-      "calls": 412,
-      "hit_rate": 0.4029126213592233,
-      "mean_return_pct": -1.4927625983505697
+      "calls": 482,
+      "hit_rate": 0.5062240663900415,
+      "mean_return_pct": 1.0042898792042043
     },
     "weighted": {
-      "calls": 413,
-      "hit_rate": 0.4019370460048426,
-      "mean_return_pct": -1.4902635037199699
+      "calls": 483,
+      "hit_rate": 0.505175983436853,
+      "mean_return_pct": 1.00125690530127
     },
     "disagreements": 0,
     "weighted_right": 0,
