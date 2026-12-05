@@ -1,14 +1,21 @@
 {
-  "time": "2026-12-04T15:01+00:00",
+  "time": "2026-12-05T07:06+00:00",
   "sources": {
     "polymarket": {
       "ok": true,
-      "markets": 13,
-      "added": 13
+      "markets": 16,
+      "added": 16
     },
     "fred": {
-      "ok": false,
-      "error": "https://api.stlouisfed.org/fred/series/observations a răspuns HTTP 500"
+      "ok": true,
+      "rows": 1138
+    },
+    "edgar": {
+      "ok": true,
+      "tickers": 22,
+      "missing": [
+        "ITA"
+      ]
     }
   }
 }
