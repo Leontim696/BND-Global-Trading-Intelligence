@@ -431,7 +431,7 @@ def collect(paper=None, crypto=None, ai=None, council=None, now: datetime | None
             "top50": crypto50.summary(top50) if top50 and Path(top50).exists() else [],
             "quotes_time": quotes_time, "system": system_status(runs),
             "schedule": SCHEDULE, "test": test_info(now),
-            "journal": read_journal(journal_dir), "roles": read_roles(roles_config, roles_state),
+            "journal": read_journal(journal_dir, prices=prices, prices_time=quotes_time, closes=_day_closes(chart_series)), "roles": read_roles(roles_config, roles_state),
             "accounts": accounts, "council": council, "alerts": alerts,
             "independenta_ai": _read_json(Path(formations_dir) / "ortogonalitate.json") if formations_dir else None,
             "formations": read_formations(formations_dir, prices,
@@ -462,8 +462,27 @@ def test_info(now: datetime | None = None) -> dict:
             "days": test.days}
 
 
-def read_journal(folder, limit_trades: int = 400) -> dict:
-    """Jurnalul zilnic al lui DeepSeek (``jurnal_zilnic``, ramura cont-unic): câștigul pe zi și tranzacțiile."""
+def _day_closes(series: dict) -> dict:
+    """{piață: {zi: închidere}} din seriile graficelor (chart_data: s = prima zi, d = zile de la s, c = închideri)."""
+    out = {}
+    for market, s in (series or {}).items():
+        try:
+            start = date.fromisoformat(s["s"])
+            out[market] = {(start + timedelta(days=d)).isoformat(): c for d, c in zip(s["d"], s["c"])}
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def read_journal(folder, limit_trades: int = 400, prices: dict | None = None, prices_time: str | None = None,
+                 closes: dict | None = None) -> dict:
+    """Jurnalul zilnic al lui DeepSeek (``jurnal_zilnic``, ramura cont-unic): câștigul pe zi și tranzacțiile.
+
+    5.12.2026: jurnalul se scrie doar după rularea de seară a contului (pe închiderile zilnice), așa că între rulări
+    pozițiile deschise apar cu 0. Cu ``prices`` ({piață: [preț, oră]}, quotes.json) se adaugă și valoarea de acum.
+    Votul e seara, deci jurnalul scris imediat după vot pune intrarea la închiderea zilei anterioare (lumânarea zilei nu
+    e gata); la rularea următoare intrarea devine închiderea zilei votului. ``closes`` ({piață: {zi: închidere}}) face
+    aceeași corecție aici, ca valoarea de acum să nu includă mișcarea de dinaintea votului."""
     import csv
     base = Path(folder) if folder else None
     if not base or not (base / "zile.csv").exists():
@@ -486,13 +505,28 @@ def read_journal(folder, limit_trades: int = 400) -> dict:
                                    "reduced": r["redusa_de"], "reason": r["motiv"][:220], "news": r["stiri"][:160]})
     except (OSError, KeyError, ValueError) as exc:
         return {"exists": False, "error": f"jurnalul nu se poate citi: {exc}"}
+    live_total, live_n = 0.0, 0
+    for t in trades:
+        quote = (prices or {}).get(t["market"]) if t["open"] else None
+        if quote and t["entry"]:
+            entry, mark, base = t["entry"], t["exit"] or t["entry"], t["pnl"]   # ultimul preț din jurnal
+            fixed = (closes or {}).get(t["market"], {}).get(t["opened"])
+            if fixed and days and t["opened"] == days[-1]["day"]:
+                entry, mark, base = fixed, fixed, 0.0               # intrarea reală: închiderea zilei votului
+                t["entry"] = fixed
+            t["now"] = base + t["side"] * t["stake"] / entry * (quote[0] - mark)   # miza = |semnal| × 100 $
+            t["now_pct"] = 100 * t["now"] / t["stake"] if t["stake"] else 0.0
+            live_total += t["now"] - t["pnl"]
+            live_n += 1
     trades.sort(key=lambda t: (t["closed"] or "9999", t["opened"]), reverse=True)
     closed = [t for t in trades if not t["open"]]
     return {"exists": bool(days), "days": days, "trades": trades[:limit_trades], "trades_total": len(trades),
             "total": days[-1]["cum"] if days else 0.0, "wins": sum(d["pnl"] > 0 for d in days),
             "losses": sum(d["pnl"] < 0 for d in days), "closed": len(closed),
             "closed_wins": sum(t["pnl"] > 0 for t in closed), "open_now": len(trades) - len(closed),
-            "stake": max((t["stake"] / abs(t["signal"]) for t in trades if t["signal"]), default=100.0)}
+            "stake": max((t["stake"] / abs(t["signal"]) for t in trades if t["signal"]), default=100.0),
+            "live": {"change": live_total, "total": (days[-1]["cum"] if days else 0.0) + live_total,
+                     "priced": live_n, "time": prices_time} if live_n else None}
 
 
 def read_roles(config_path=None, state_path=None) -> dict:
