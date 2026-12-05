@@ -408,7 +408,20 @@ def test_the_app_shows_deepseeks_daily_journal_and_the_roles(tmp_path):
     assert out["closed"] == 1 and out["open_now"] == 1 and out["stake"] == 100.0
     assert out["trades"][0]["market"] == "SP500" and out["trades"][0]["open"]       # cele deschise primele
     assert out["trades"][1]["signal"] == 2.0 and out["trades"][1]["reason"] == "trend clar"
-    assert dashboard.read_journal(tmp_path / "lipsa") == {"exists": False}
+    assert dashboard.read_journal(tmp_path / "lipsa") == {"exists": False} and out["live"] is None
+    # 5.12.2026: între rulările de seară pozițiile deschise se evaluează la prețurile de acum (short SP500 de la 49 la 47).
+    live = dashboard.read_journal(j, prices={"SP500": [47, "t"], "GOLD": [999, "t"]}, prices_time="2026-12-07T09:05+00:00")
+    sp = live["trades"][0]
+    assert sp["market"] == "SP500" and round(sp["now"], 4) == round(2.0 + 100 / 50 * 2, 4) and round(sp["now_pct"], 4) == 6.0
+    assert "now" not in live["trades"][1]                                         # cea închisă rămâne cum e
+    assert live["live"]["priced"] == 1 and round(live["live"]["total"], 4) == 12.5 and live["total"] == 8.5
+    # Deschisă în ultima zi a jurnalului: intrarea devine închiderea zilei votului (40), nu cea din jurnal (50).
+    (j / "zile.csv").write_text("zi,deepseek_pnl_usd,deepseek_cumulat_usd,pozitii,expunere_usd\n"
+                                "2026-12-05,0.00,0.00,1,100\n", encoding="utf-8")
+    fixed = dashboard.read_journal(j, prices={"SP500": [38, "t"]}, closes={"SP500": {"2026-12-05": 40.0}})
+    assert round(fixed["trades"][0]["now"], 4) == round(100 / 40 * 2, 4)
+    series = {"SP500": {"s": "2026-12-01", "d": [0, 4], "c": [1.0, 40.0]}}
+    assert dashboard._day_closes(series) == {"SP500": {"2026-12-01": 1.0, "2026-12-05": 40.0}}
     state = tmp_path / "stare.json"
     from src.bnd import council_roles
     base = council_roles.load_config()["atribuire"]
