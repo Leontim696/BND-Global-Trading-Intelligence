@@ -1,13 +1,11 @@
 {
-  "generated": "2026-12-05T23:07+00:00",
-  "ok": false,
-  "alerts": [
-    "Cont unic: ultima rulare e mai veche de 36 de ore",
-    "Plafonul zilnic de cost a fost atins în ultima rundă: apeluri sărite pe până la 38 piețe"
-  ],
+  "generated": "2026-12-06T01:07+00:00",
+  "ok": true,
+  "alerts": [],
   "events": [
-    "Cont unic: s-au executat primele ordine (78 poziții deschise)",
-    "Consiliul AI 2026-12-03: 87 piețe votate, cost 2.00 $"
+    "Cont unic: s-au executat primele ordine (71 poziții deschise)",
+    "Cont unic: variație zilnică +3.8% (valoare 12,517 USD) la 2026-12-05",
+    "Consiliul AI 2026-12-05: 87 piețe votate, cost 2.27 $"
   ],
   "accounts": {
     "paper": {
@@ -51,16 +49,16 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12565.67,
+      "equity": 12507.66,
       "currency": "USD",
-      "return_pct": 12.364,
-      "drawdown_pct": 0.0,
-      "positions": 78,
-      "orders": 26,
+      "return_pct": 11.845,
+      "drawdown_pct": 0.073,
+      "positions": 71,
+      "orders": 21,
       "kill_switch": false,
       "reconciled": true
     }
   },
-  "ai_balance_usd": 16.1322,
+  "ai_balance_usd": 13.8174,
   "ai_spent_today_usd": 0.0
 }
