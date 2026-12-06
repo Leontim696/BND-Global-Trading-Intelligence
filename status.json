@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T11:07+00:00",
+  "generated": "2026-12-06T13:07+00:00",
   "ok": true,
   "alerts": [],
   "events": [
@@ -49,10 +49,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12427.18,
+      "equity": 12343.25,
       "currency": "USD",
-      "return_pct": 11.126,
-      "drawdown_pct": 0.716,
+      "return_pct": 10.375,
+      "drawdown_pct": 1.386,
       "positions": 71,
       "orders": 21,
       "kill_switch": false,
