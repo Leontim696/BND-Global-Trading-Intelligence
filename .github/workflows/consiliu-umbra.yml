@@ -205,6 +205,8 @@ jobs:
       REPO: ${{ github.repository }}
       RUN_ID: ${{ github.run_id }}
       LIVE: ${{ needs.council.outputs.live }}
+      # 7.12.2026: votul pornit la 23:07 UTC s-a terminat după miezul nopții; ziua se ia de la pornirea votului.
+      DAY: ${{ needs.council.outputs.day }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         continue-on-error: true
@@ -215,7 +217,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ ! -f state/raport.md ]; then echo "::warning::No report"; exit 0; fi
-          day=$(date -u +%Y-%m-%d)
+          day="${DAY:-$(date -u +%Y-%m-%d)}"
           # 3.12.2026: o a doua rulare în aceeași zi (toate piețele „deja decis azi”) suprascria raportul votului.
           # Fără nicio piață nouă se salvează doar registrul/costurile/auditul, nu și rapoartele zilei.
           fresh=true
@@ -271,7 +273,7 @@ jobs:
           [ -f state/raport.md ] || exit 0
           if [ -f state/raport.json ] && jq -e '(.markets | length) > 0 and all(.markets[]; .status == "deja_facut")' \
               state/raport.json > /dev/null; then exit 0; fi
-          title="Rapoarte bot virtual $(date -u +%Y-%m-%d)"
+          title="Rapoarte bot virtual ${DAY:-$(date -u +%Y-%m-%d)}"
           number=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
             -q "[.[] | select(.title == \"$title\") | .number][0] // empty")
           if [ -z "$number" ]; then
@@ -303,7 +305,7 @@ jobs:
       - name: Start the accounts with today's votes
         run: |
           for wf in cont-unic.yml cont-control.yml; do
-            gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main \
+            gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main -f "inputs[day]=$DAY" \
               || echo "::warning::$wf nu a pornit acum; îl pornește bucla de prețuri"
           done
           if [ "$FORMATIONS" = true ]; then
