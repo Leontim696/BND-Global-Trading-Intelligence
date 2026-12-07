@@ -23,7 +23,9 @@ from pathlib import Path
 
 from . import test_window
 
-GRACE = timedelta(minutes=30)
+# 7.12.2026: cu 30 de minute, bucla orară (pe la :05) prindea consiliul de 21:40 abia la 23:05, iar votul (45–75 de
+# minute) se termina după miezul nopții UTC. Cu 20 de minute îl pornește la 22:05.
+GRACE = timedelta(minutes=20)
 # 3.12.2026: GitHub a pornit consiliul programat la 21:10 UTC (cu 30 de minute ÎNAINTE de 21:40); plasa nu l-a văzut
 # și a mai pornit unul la 23:05, care a suprascris raportul zilei. Contează și rulările create cu până la 90 de
 # minute înainte de oră (consiliul ignoră oricum rulările programate de dinainte de 20:00 UTC).

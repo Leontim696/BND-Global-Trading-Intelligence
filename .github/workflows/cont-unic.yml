@@ -21,6 +21,10 @@ on:
         description: 'Scrie RESET-KILL-SWITCH ca să repornești după o oprire de siguranță'
         default: ''
         type: string
+      day:
+        description: 'Ziua votului (AAAA-LL-ZZ, UTC); o pune consiliul când votul se termină după miezul nopții'
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -78,11 +82,17 @@ jobs:
           bash scripts/restore_account.sh cont-unic "Încă nu există contul unic. Pornește-l dintr-o rulare manuală cu capitalul virtual."
       - name: Take the council's votes
         if: steps.restore.outputs.account != 'none'
+        env:
+          DAY_INPUT: ${{ inputs.day }}
         run: |
           # Votul consiliului e obligatoriu: fără el contul hibrid ar deveni pe tăcute doar pe reguli.
           bash scripts/restore_branch.sh consiliu-umbra state "!registry.sqlite"
           coins="$(python -c "from src.bnd.council_daily import BASE_PEERS; from src.bnd.crypto50 import EXTRA; from src.bnd.universe import DEFENSE_NAMES, STOCK_NAMES; print(','.join(BASE_PEERS + EXTRA + DEFENSE_NAMES + STOCK_NAMES))")"
-          python -m src.bnd.crypto_signals --registry state/registry.sqlite --coins "$coins" --out state/semnale.json
+          [[ "$DAY_INPUT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || DAY_INPUT=""
+          # 7.12.2026: votul din 6.12 s-a terminat după miezul nopții și contul a căutat voturile din 7.12 (n-a găsit
+          # niciunul și a mers doar pe reguli). Ziua votului vine de la consiliu.
+          python -m src.bnd.crypto_signals --registry state/registry.sqlite --coins "$coins" \
+            ${DAY_INPUT:+--day "$DAY_INPUT"} --out state/semnale.json
       - name: Download the candles (ETF/forex and Yahoo crypto, then Binance coins)
         if: steps.restore.outputs.account != 'none'
         run: |
@@ -193,10 +203,13 @@ jobs:
       - name: Verify the checkpoint marker (hashes only, no project code)
         run: bash scripts/verify_marker.sh state
       - name: Commit the account to the cont-unic branch
+        env:
+          DAY_INPUT: ${{ inputs.day }}
         run: |
           set -euo pipefail
           if [ ! -f state/paper.sqlite ]; then echo "::error::No account file"; exit 1; fi
-          day=$(date -u +%Y-%m-%d)
+          [[ "$DAY_INPUT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || DAY_INPUT=""
+          day="${DAY_INPUT:-$(date -u +%Y-%m-%d)}"
           git init -q account
           cd account
           git config user.name "github-actions[bot]"

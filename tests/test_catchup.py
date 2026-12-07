@@ -21,8 +21,8 @@ def names(out):
 
 
 def test_council_is_started_after_its_time_plus_grace_and_only_once():
-    assert "consiliu-umbra.yml" not in names(cu.plan(EMPTY, at("2026-11-16T22:05:00")))
-    out = cu.plan(EMPTY, at("2026-11-16T22:40:00"))
+    assert "consiliu-umbra.yml" not in names(cu.plan(EMPTY, at("2026-11-16T21:55:00")))
+    out = cu.plan(EMPTY, at("2026-11-16T22:05:00"))
     assert ("consiliu-umbra.yml", {"mode": "daily"}) in out
     runs = dict(EMPTY, **{"consiliu-umbra.yml": [run("2026-11-16T22:41:00Z", "in_progress", None)]})
     assert "consiliu-umbra.yml" not in names(cu.plan(runs, at("2026-11-16T23:40:00")))
@@ -124,3 +124,19 @@ def test_a_second_council_run_does_not_overwrite_the_days_report():
     council = Path(".github/workflows/consiliu-umbra.yml").read_text(encoding="utf-8")
     check = 'all(.markets[]; .status == "deja_facut")'
     assert council.count(check) == 2 and 'if [ "$fresh" = true ]; then' in council
+
+
+def test_a_vote_that_ends_after_midnight_keeps_its_day():
+    # 7.12.2026: votul din 6.12 (pornit 23:07 UTC) s-a terminat la 00:20; rapoartele au primit data 7.12, iar contul unic
+    # a căutat voturile din 7.12, nu le-a găsit și a mers doar pe reguli. Ziua se ia de la pornirea votului.
+    council = Path(".github/workflows/consiliu-umbra.yml").read_text(encoding="utf-8")
+    publish = council.split("\n  publish:\n", 1)[1].split("\n  conturi:\n", 1)[0]
+    assert "DAY: ${{ needs.council.outputs.day }}" in publish and 'day="${DAY:-$(date -u +%Y-%m-%d)}"' in publish
+    job = council.split("\n  conturi:\n", 1)[1]
+    assert 'workflows/$wf/dispatches" -f ref=main -f "inputs[day]=$DAY"' in job
+    for name in ("cont-unic", "cont-control"):
+        wf = Path(f".github/workflows/{name}.yml").read_text(encoding="utf-8")
+        assert "      day:\n" in wf and 'day="${DAY_INPUT:-$(date -u +%Y-%m-%d)}"' in wf
+        assert '[[ "$DAY_INPUT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || DAY_INPUT=""' in wf
+    unic = Path(".github/workflows/cont-unic.yml").read_text(encoding="utf-8")
+    assert '${DAY_INPUT:+--day "$DAY_INPUT"} --out state/semnale.json' in unic
