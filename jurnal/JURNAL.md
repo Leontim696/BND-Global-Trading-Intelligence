@@ -1,8 +1,8 @@
 # Jurnalul zilnic al testului DeepSeek + roluri
 
-Fereastra 2026-12-03 – 2026-12-07 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
+Fereastra 2026-12-03 – 2026-12-08 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
 
-**Total DeepSeek: +52.58 $**; zile pe plus 1, pe minus 2; tranzacții închise 101 (câștigătoare 48), deschise acum 72.
+**Total DeepSeek: +138.68 $**; zile pe plus 2, pe minus 2; tranzacții închise 118 (câștigătoare 65), deschise acum 73.
 
 Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată, deci mișcările lui apar de obicei cu o zi după cele ale lui DeepSeek din tabel.
 
@@ -14,11 +14,71 @@ Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată
 | 2026-12-04 | +401.61 $ | +401.61 $ | 57 | 0 | 0 | 0 | 0 | – | – |
 | 2026-12-05 | -41.19 $ | +360.42 $ | 76 | 68 | 49 | 0 | 25 | 12 516.75 $ | +458.71 $ |
 | 2026-12-06 | -307.84 $ | +52.58 $ | 76 | 30 | 30 | 0 | 30 | – | – |
-| 2026-12-07 | +0.00 $ | +52.58 $ | 72 | 18 | 22 | 1 | 30 | 12 336.08 $ | -180.67 $ |
+| 2026-12-07 | +86.10 $ | +138.68 $ | 72 | 18 | 22 | 1 | 30 | 12 336.08 $ | -180.67 $ |
+| 2026-12-08 | +0.00 $ | +138.68 $ | 73 | 18 | 17 | 1 | 29 | 12 389.79 $ | +53.72 $ |
+
+## 2026-12-08
+
+**DeepSeek: +0.00 $** în ziua asta (cumulat +138.68 $); 73 poziții ținute la final de zi, expunere 8 831 $.
+
+**Contul unic:** 12 389.79 $ (+53.72 $, +0.44%).
+
+Ce s-a întâmplat:
+- 87 voturi: 6 BUY, 68 SELL, 13 HOLD; 247 știri citite; evenimente cu impact mare în următoarele 5 zile: 10.
+- Roluri: claude = avocatul diavolului, deepseek = decide, gemini = a doua opinie, gpt = evenimente economice, grok = știri.
+- BAE: DeepSeek a vrut SELL, intrarea a fost **blocată** de grok.
+- Levier: ADA 1.5×, ATOM 1.5×, AVAX 1.5×, BCH 1.5×, BITCOIN 1.5×, BNB 1.5×, CRV 1.5×, DOGE 1.5×, ETC 1.5×, ETHEREUM 1.5×, EURUSD 1.5×, FET 1.5×, HBAR 1.5×, KONGSBERG 1.5×, LDO 1.5×, LTC 1.5×, ONDO 1.5×, OP 1.5×, PENGU 1.5×, SHIB 1.5×, SOLANA 1.5×, SUI 1.5×, TAO 1.5×, TIA 1.5×, TRX 1.5×, UNI 1.5×, VET 1.5×, WIF 1.5×, WLD 1.5×.
+- Cele mai mari câștiguri: –.
+- Cele mai mari pierderi: –.
+
+Tranzacții deschise (18):
+
+| Piață | Direcție | Miză | Preț intrare | Încredere | Motivul lui DeepSeek | Știri |
+|---|---|---:|---:|---:|---|---|
+| AAPL | vânzare (short) | 100 $ | 349.5 | 0.60 | Indicatorii tehnici pe termen scurt (MACD sub semnal, preț sub SMA20) și climatul negativ al piețelor (crypto, mărfuri în scădere) indică o probabilitate mai m… | How major US stock indexes fared Tuesday 12/8/2026; US stocks advance ahead of Fed decision; Why Tesla Stock Could Drop… |
+| ALGO | vânzare (short) | 100 $ | 0.111 | 0.65 | Regula contului semnalează vânzare, iar scăderea de 10.2% într-o singură zi, combinată cu supracumpărarea (RSI 67, %B 0.86) și contextul bearish al pieței cryp… | – |
+| ATOM | vânzare (short) | 150 $ ×1.5 | 1.036 | 0.85 | Prețul se află într-un trend descendent puternic, sub toate mediile mobile, cu MACD bearish, ADX ridicat și %B aproape de banda inferioară, iar regula contului… | – |
+| DOT | vânzare (short) | 100 $ | 0.528 | 0.70 | Prețul se află într-un trend descendent puternic, confirmat de ADX, MACD și poziția față de mediile mobile, iar regula contului este de vânzare. Deși indicator… | 4 Altcoins Tumble After Binance Announces December Delisting |
+| ENA | vânzare (short) | 100 $ | 0.0883 | 0.65 | Tendința descendentă puternică (preț sub mediile mobile, ADX ridicat cu -DI dominant) și contextul pieței crypto negative sugerează continuarea scăderii, deși … | Ethena Is the Stablecoin War’s Swing State; Tether Backs Ethena Labs in Push to Expand Stablecoin Adoption Across DeFi |
+| GS | vânzare (short) | 100 $ | 801.5 | 0.65 | Deși regula contului indică cumpărare, majoritatea indicatorilor tehnici (preț sub medii mobile, MACD bearish, RSI 33, ADX cu -DI dominant) și contextul genera… | Why Some Investors Want Brian Moynihan Out as Bank of America Stock Lags Top Peers; Goldman Sachs Raises Alternatives F… |
+| JUP | vânzare (short) | 100 $ | 0.1998 | 0.75 | Indicatorii tehnici (MACD, ADX, preț sub medii mobile) și retragerea Fibonacci peste 78% indică o continuare a tendinței descendente. Volumul crescut și corela… | – |
+| KONGSBERG | cumpărare (long) | 150 $ ×1.5 | 391.2 | 0.85 | Toți indicatorii de trend (SMA, MACD, ADX) confirmă un trend ascendent puternic, iar regimul contului indică cumpărare; deși oscillatoriile arată supracumpărar… | – |
+| NASDAQ100 | vânzare (short) | 100 $ | 644.2 | 0.60 | Tendința descendentă este confirmată de ADX și poziția sub mediile mobile, iar revenirea Fibonacci este slabă; contextul piețelor globale sugerează continuarea… | The 3 Best Tech ETFs for New Investors; Fed Hike, AI Productivity Boom, and Nvidia 10-Q; Exchange-Traded Funds Mixed as… |
+| OP | vânzare (short) | 150 $ ×1.5 | 0.0633 | 0.80 | Trendul descendent este puternic, cu prețul sub mediile mobile și ADX ridicat, iar piața crypto se află într-un sell-off generalizat. Indicatorii de momentum n… | – |
+| POL | vânzare (short) | 100 $ | 0.06061 | 0.70 | Tendința este puternic descendentă (ADX 44, -DI dominant, preț sub toate mediile mobile), iar MACD-ul a dat semnal de vânzare recent; deși RSI-ul este supravân… | – |
+| RENK | vânzare (short) | 100 $ | 35.05 | 0.65 | Prețul a respins rezistența de 20 de zile și nivelul Fibonacci de 23.6% cu o scădere puternică de -6.4%, iar volumul este sub medie, sugerând continuarea mișcă… | Renk Group AG: Release according to Article 40 (1) of the WpHG (the German Securities Trading Act) with the objective o… |
+| SEI | vânzare (short) | 100 $ | 0.03091 | 0.75 | Trendul descendent este puternic, prețul se află sub mediile mobile și sub nivelul Fibonacci de 23.6%, iar MACD și ADX confirmă presiunea de vânzare. | – |
+| THALES | vânzare (short) | 100 $ | 260.2 | 0.60 | RSI la 83 și Stochastic peste 80 semnalează supracumpărare, iar prețul se află la rezistența Fibonacci de 78.6%, favorizând o corecție pe termen scurt. Regula … | UiPath and S3NS collaborate to drive Enterprise Business Orchestration and Agentic AI in a Trusted Cloud; Dassault hits… |
+| TIA | vânzare (short) | 150 $ ×1.5 | 0.2493 | 0.85 | Prețul se află într-un trend descendent accentuat, confirmat de MACD, ADX și poziția față de mediile mobile, iar regula contului indică vânzare; probabilitatea… | – |
+| WIF | vânzare (short) | 150 $ ×1.5 | 0.1243 | 0.85 | Tendința descendentă este puternică (ADX 35, -DI dominant, preț sub mediile mobile), iar contextul pieței crypto este puternic negativ, ceea ce sugerează conti… | – |
+| WMT | cumpărare (long) | 100 $ | 125.7 | 0.60 | Prețul se află la suportul Fibonacci de 23.6% și aproape de banda Bollinger inferioară, cu Stochastic în zona de supravânzare, sugerând o posibilă revenire pe … | Anthony O'Neal had a $40,000 car but couldn't afford a $5 meal. His money advice is a wake-up call.; Amazon.com vs. Wal… |
+| XRP | vânzare (short) | 100 $ | 0.7879 | 0.75 | Prețul se află într-un trend descendent puternic, sub mediile mobile, cu MACD bearish și ADX ridicat; deși RSI indică supravânzare, impulsul negativ persistă, … | AI XRP Price Prediction: Grok Predicts XRP’s Price if Bitcoin Reclaims $60,000; XRP Is Worth $15 Billion More Than Sola… |
+
+Tranzacții închise (17):
+
+| Piață | Direcție | Deschisă | Preț intrare | Preț ieșire | Zile | Rezultat |
+|---|---|---|---:|---:|---:|---:|
+| RHEINMETALL | vânzare (short) | 2026-12-03 | 765.4 | 778.1 | 5 | -1.66 $ (-1.7%) |
+| WIF | vânzare (short) | 2026-12-03 | 0.1352 | 0.1243 | 5 | +8.06 $ (+8.1%) |
+| KONGSBERG | cumpărare (long) | 2026-12-05 | 388.6 | 391.2 | 3 | +0.67 $ (+0.7%) |
+| POL | vânzare (short) | 2026-12-05 | 0.05887 | 0.06061 | 3 | -4.43 $ (-3.0%) |
+| XOM | cumpărare (long) | 2026-12-05 | 162.3 | 162.1 | 3 | -0.09 $ (-0.1%) |
+| XRP | vânzare (short) | 2026-12-05 | 0.7364 | 0.7879 | 3 | -10.50 $ (-7.0%) |
+| DOT | vânzare (short) | 2026-12-06 | 0.523 | 0.528 | 2 | -1.43 $ (-1.0%) |
+| ENA | vânzare (short) | 2026-12-06 | 0.0918 | 0.0883 | 2 | +5.72 $ (+3.8%) |
+| GENERAL_DYNAMICS | vânzare (short) | 2026-12-06 | 377.1 | 372.5 | 2 | +1.22 $ (+1.2%) |
+| JNJ | cumpărare (long) | 2026-12-06 | 268.3 | 267.9 | 2 | -0.14 $ (-0.1%) |
+| OP | vânzare (short) | 2026-12-06 | 0.0658 | 0.0633 | 2 | +3.80 $ (+3.8%) |
+| SEI | vânzare (short) | 2026-12-06 | 0.0311 | 0.03091 | 2 | +0.92 $ (+0.6%) |
+| ALGO | vânzare (short) | 2026-12-07 | 0.111 | 0.111 | 1 | +0.00 $ (+0.0%) |
+| ATOM | vânzare (short) | 2026-12-07 | 1.036 | 1.036 | 1 | +0.00 $ (+0.0%) |
+| HUNTINGTON | vânzare (short) | 2026-12-07 | 306.5 | 306.5 | 1 | +0.00 $ (+0.0%) |
+| THALES | vânzare (short) | 2026-12-07 | 260.2 | 260.2 | 1 | +0.00 $ (+0.0%) |
+| TIA | vânzare (short) | 2026-12-07 | 0.2493 | 0.2493 | 1 | +0.00 $ (+0.0%) |
 
 ## 2026-12-07
 
-**DeepSeek: +0.00 $** în ziua asta (cumulat +52.58 $); 72 poziții ținute la final de zi, expunere 8 875 $.
+**DeepSeek: +86.10 $** în ziua asta (cumulat +138.68 $); 72 poziții ținute la final de zi, expunere 8 829 $.
 
 **Contul unic:** 12 336.08 $ (-180.67 $, -1.44%).
 
@@ -27,58 +87,89 @@ Ce s-a întâmplat:
 - Roluri: claude = avocatul diavolului, deepseek = decide, gemini = a doua opinie, gpt = evenimente economice, grok = știri.
 - BAE: DeepSeek a vrut SELL, intrarea a fost **blocată** de grok.
 - Levier: ADA 1.5×, ALGO 1.5×, AVAX 1.5×, BCH 1.5×, BNB 1.5×, CRV 1.5×, DOGE 1.5×, DOT 1.5×, ENA 1.5×, ETC 1.5×, ETHEREUM 1.5×, EURUSD 1.5×, FET 1.5×, HBAR 1.5×, LDO 1.5×, LTC 1.5×, ONDO 1.5×, PENGU 1.5×, POL 1.5×, SEI 1.5×, SHIB 1.5×, SOLANA 1.5×, SUI 1.5×, TAO 1.5×, THALES 1.5×, TRX 1.5×, UNI 1.5×, VET 1.5×, WLD 1.5×, XRP 1.5×.
-- Cele mai mari câștiguri: –.
-- Cele mai mari pierderi: –.
+- Cele mai mari câștiguri: ALGO +10.19 $, RENK +6.37 $, NVDA +5.72 $.
+- Cele mai mari pierderi: XLM -4.72 $, BCH -4.41 $, STX -3.76 $.
 
 Tranzacții deschise (18):
 
 | Piață | Direcție | Miză | Preț intrare | Încredere | Motivul lui DeepSeek | Știri |
 |---|---|---:|---:|---:|---|---|
-| AAVE | vânzare (short) | 100 $ | 85.26 | 0.75 | Tendința descendentă este puternică (ADX 42, -DI dominant, preț sub mediile mobile, MACD negativ), iar revenirea recentă pare o corecție înainte de continuarea… | – |
-| ALGO | vânzare (short) | 150 $ ×1.5 | 0.1236 | 0.80 | Indicatorii tehnici arată supracumpărare (RSI 80, Stochastic peste 80, preț peste banda Bollinger), iar regula contului indică vânzare. Prețul a crescut putern… | Quantum-Resistant Narrative Gains Ground as Bitcoin Price Nears a 3-Year Low |
-| ARB | vânzare (short) | 100 $ | 0.1098 | 0.65 | Regula contului indică vânzare, iar tendința descendentă este confirmată de ADX bearish și prețul sub mediile mobile, deși MACD și Stochastic arată o ușoară re… | – |
-| ATOM | vânzare (short) | 100 $ | 1.044 | 0.70 | Prețul se află sub mediile mobile principale, MACD-ul este bearish, iar ADX indică un trend descendent puternic. Deși există o ușoară revenire pe termen scurt,… | – |
-| AVAX | vânzare (short) | 150 $ ×1.5 | 5.673 | 0.80 | Prețul se află într-un trend descendent puternic, sub toate mediile mobile, cu MACD bearish și ADX 38 confirmând dominația vânzătorilor. Indicatorii de supravâ… | – |
-| BNB | vânzare (short) | 150 $ ×1.5 | 458.7 | 0.85 | Indicatorii tehnici (ADX 51 cu -DI dominant, MACD bearish, preț sub mediile mobile) confirmă un trend descendent puternic, iar revenirea de 8% într-o zi pare o… | – |
-| ETC | vânzare (short) | 150 $ ×1.5 | 4.63 | 0.80 | Tendința descendentă este puternică, cu ADX ridicat, MACD bearish și preț sub mediile mobile; regula contului indică vânzare. Deși RSI este aproape de supravân… | – |
-| EURUSD | vânzare (short) | 150 $ ×1.5 | 1.081 | 0.80 | Tendința descendentă puternică (ADX 42, -DI dominant, preț sub mediile mobile) și contextul de piață (USD puternic) sugerează continuarea scăderii, deși RSI su… | US Dollar Price Forecast: DXY Holds 104.81 as EUR/USD, GBP/USD Stall Near 20-Month Lows |
-| FLOKI | vânzare (short) | 100 $ | 1.481e-05 | 0.75 | Trendul descendent este confirmat de ADX ridicat (56) cu -DI dominant, preț sub mediile mobile și MACD bearish, iar regula contului indică vânzare. Deși există… | – |
-| HBAR | vânzare (short) | 150 $ ×1.5 | 0.05 | 0.80 | Tendința descendentă este confirmată de ADX ridicat, preț sub mediile mobile și -DI dominant. Corelația cu scăderile pieței crypto și regula contului susțin o … | – |
-| HUNTINGTON | vânzare (short) | 100 $ | 315.1 | 0.60 | Prețul a atins retragerea Fibonacci de 78.6% și Stochasticul este supracumparat, semnalând o posibilă corecție. Volumul în scădere și ADX-ul redus indică o ten… | Can Submarine Imaging Systems Support Lockheed Martin's Growth? |
-| INJ | vânzare (short) | 100 $ | 5.32 | 0.75 | Prețul se situează sub mediile mobile principale, MACD-ul a dat semnal de vânzare recent, iar regula contului indică vinde. Contextul pieței crypto este putern… | – |
-| THALES | vânzare (short) | 150 $ ×1.5 | 260.3 | 0.80 | Prețul este puternic supracumpărat conform RSI (80), Stochastic (peste 90) și Benzile Bollinger (%B 1.15), iar retragerea Fibonacci de 78.6% acționează ca rezi… | Safran Stock And Europe’s Defense Push Put Reshoring Plays In Focus |
-| TIA | vânzare (short) | 100 $ | 0.2565 | 0.75 | Trendul descendent este puternic, cu prețul sub mediile mobile, MACD bearish și ADX confirmând direcția, iar regula contului indică vânzare. Deși RSI aproape d… | – |
-| TRX | vânzare (short) | 150 $ ×1.5 | 0.2641 | 0.82 | Prețul se află într-un trend descendent puternic, sub mediile mobile, cu MACD bearish și ADX=34 confirmând direcția, iar regula contului indică vânzare. Deși R… | – |
-| USDJPY | cumpărare (long) | 100 $ | 160.9 | 0.60 | Tendința ascendentă este confirmată de prețul peste mediile mobile și MACD-ul recent pozitiv, însă apropierea de rezistența Fibonacci de 78.6% și Stochasticul … | Toyota Stock and Other Japanese Exporters in Focus as a Weak Yen Lifts Earnings; BC-US-Foreign Exchange; 3 Japanese Def… |
-| WLD | vânzare (short) | 150 $ ×1.5 | 0.2057 | 0.80 | Tendința este puternic descendentă, cu prețul sub mediile mobile și ADX 45 dominat de -DI. Regula contului indică vânzare, iar rebound-ul recent pare nesustena… | – |
-| XLM | vânzare (short) | 100 $ | 0.1198 | 0.65 | Tendința descendentă este puternică, cu ADX ridicat și preț sub mediile mobile. Regula contului indică vinde, iar contextul pieței crypto este negativ, deși MA… | – |
+| AAVE | vânzare (short) | 100 $ | 85.03 | 0.75 | Tendința descendentă este puternică (ADX 42, -DI dominant, preț sub mediile mobile, MACD negativ), iar revenirea recentă pare o corecție înainte de continuarea… | – |
+| ALGO | vânzare (short) | 150 $ ×1.5 | 0.111 | 0.80 | Indicatorii tehnici arată supracumpărare (RSI 80, Stochastic peste 80, preț peste banda Bollinger), iar regula contului indică vânzare. Prețul a crescut putern… | Quantum-Resistant Narrative Gains Ground as Bitcoin Price Nears a 3-Year Low |
+| ARB | vânzare (short) | 100 $ | 0.1058 | 0.65 | Regula contului indică vânzare, iar tendința descendentă este confirmată de ADX bearish și prețul sub mediile mobile, deși MACD și Stochastic arată o ușoară re… | – |
+| ATOM | vânzare (short) | 100 $ | 1.036 | 0.70 | Prețul se află sub mediile mobile principale, MACD-ul este bearish, iar ADX indică un trend descendent puternic. Deși există o ușoară revenire pe termen scurt,… | – |
+| AVAX | vânzare (short) | 150 $ ×1.5 | 5.572 | 0.80 | Prețul se află într-un trend descendent puternic, sub toate mediile mobile, cu MACD bearish și ADX 38 confirmând dominația vânzătorilor. Indicatorii de supravâ… | – |
+| BNB | vânzare (short) | 150 $ ×1.5 | 450.6 | 0.85 | Indicatorii tehnici (ADX 51 cu -DI dominant, MACD bearish, preț sub mediile mobile) confirmă un trend descendent puternic, iar revenirea de 8% într-o zi pare o… | – |
+| ETC | vânzare (short) | 150 $ ×1.5 | 4.73 | 0.80 | Tendința descendentă este puternică, cu ADX ridicat, MACD bearish și preț sub mediile mobile; regula contului indică vânzare. Deși RSI este aproape de supravân… | – |
+| EURUSD | vânzare (short) | 150 $ ×1.5 | 1.082 | 0.80 | Tendința descendentă puternică (ADX 42, -DI dominant, preț sub mediile mobile) și contextul de piață (USD puternic) sugerează continuarea scăderii, deși RSI su… | US Dollar Price Forecast: DXY Holds 104.81 as EUR/USD, GBP/USD Stall Near 20-Month Lows |
+| FLOKI | vânzare (short) | 100 $ | 1.441e-05 | 0.75 | Trendul descendent este confirmat de ADX ridicat (56) cu -DI dominant, preț sub mediile mobile și MACD bearish, iar regula contului indică vânzare. Deși există… | – |
+| HBAR | vânzare (short) | 150 $ ×1.5 | 0.04903 | 0.80 | Tendința descendentă este confirmată de ADX ridicat, preț sub mediile mobile și -DI dominant. Corelația cu scăderile pieței crypto și regula contului susțin o … | – |
+| HUNTINGTON | vânzare (short) | 100 $ | 306.5 | 0.60 | Prețul a atins retragerea Fibonacci de 78.6% și Stochasticul este supracumparat, semnalând o posibilă corecție. Volumul în scădere și ADX-ul redus indică o ten… | Can Submarine Imaging Systems Support Lockheed Martin's Growth? |
+| INJ | vânzare (short) | 100 $ | 5.297 | 0.75 | Prețul se situează sub mediile mobile principale, MACD-ul a dat semnal de vânzare recent, iar regula contului indică vinde. Contextul pieței crypto este putern… | – |
+| THALES | vânzare (short) | 150 $ ×1.5 | 260.2 | 0.80 | Prețul este puternic supracumpărat conform RSI (80), Stochastic (peste 90) și Benzile Bollinger (%B 1.15), iar retragerea Fibonacci de 78.6% acționează ca rezi… | Safran Stock And Europe’s Defense Push Put Reshoring Plays In Focus |
+| TIA | vânzare (short) | 100 $ | 0.2493 | 0.75 | Trendul descendent este puternic, cu prețul sub mediile mobile, MACD bearish și ADX confirmând direcția, iar regula contului indică vânzare. Deși RSI aproape d… | – |
+| TRX | vânzare (short) | 150 $ ×1.5 | 0.2661 | 0.82 | Prețul se află într-un trend descendent puternic, sub mediile mobile, cu MACD bearish și ADX=34 confirmând direcția, iar regula contului indică vânzare. Deși R… | – |
+| USDJPY | cumpărare (long) | 100 $ | 160.7 | 0.60 | Tendința ascendentă este confirmată de prețul peste mediile mobile și MACD-ul recent pozitiv, însă apropierea de rezistența Fibonacci de 78.6% și Stochasticul … | Toyota Stock and Other Japanese Exporters in Focus as a Weak Yen Lifts Earnings; BC-US-Foreign Exchange; 3 Japanese Def… |
+| WLD | vânzare (short) | 150 $ ×1.5 | 0.2019 | 0.80 | Tendința este puternic descendentă, cu prețul sub mediile mobile și ADX 45 dominat de -DI. Regula contului indică vânzare, iar rebound-ul recent pare nesustena… | – |
+| XLM | vânzare (short) | 100 $ | 0.1235 | 0.65 | Tendința descendentă este puternică, cu ADX ridicat și preț sub mediile mobile. Regula contului indică vinde, iar contextul pieței crypto este negativ, deși MA… | – |
 
 Tranzacții închise (22):
 
 | Piață | Direcție | Deschisă | Preț intrare | Preț ieșire | Zile | Rezultat |
 |---|---|---|---:|---:|---:|---:|
-| FLOKI | vânzare (short) | 2026-12-03 | 1.537e-05 | 1.481e-05 | 4 | +5.47 $ (+3.6%) |
-| JUP | vânzare (short) | 2026-12-03 | 0.2372 | 0.2113 | 4 | +10.92 $ (+10.9%) |
-| ATOM | vânzare (short) | 2026-12-05 | 0.994 | 1.044 | 2 | -7.55 $ (-5.0%) |
-| BAE | vânzare (short) | 2026-12-05 | 2 079.00 | 2 079.00 | 2 | +0.00 $ (+0.0%) |
-| BNB | vânzare (short) | 2026-12-05 | 424.4 | 458.7 | 2 | -16.17 $ (-8.1%) |
-| NEAR | vânzare (short) | 2026-12-05 | 2.82 | 2.884 | 2 | -2.27 $ (-2.3%) |
-| RENK | vânzare (short) | 2026-12-05 | 37.44 | 37.44 | 2 | +0.00 $ (+0.0%) |
-| TIA | vânzare (short) | 2026-12-05 | 0.236 | 0.2565 | 2 | -13.03 $ (-8.7%) |
-| TRX | vânzare (short) | 2026-12-05 | 0.2551 | 0.2641 | 2 | -3.53 $ (-3.5%) |
-| XLM | vânzare (short) | 2026-12-05 | 0.1176 | 0.1198 | 2 | -2.81 $ (-1.9%) |
-| AAPL | vânzare (short) | 2026-12-06 | 345.9 | 345.9 | 1 | +0.00 $ (+0.0%) |
-| AAVE | vânzare (short) | 2026-12-06 | 85.26 | 85.26 | 1 | +0.00 $ (+0.0%) |
-| ALGO | vânzare (short) | 2026-12-06 | 0.1236 | 0.1236 | 1 | +0.00 $ (+0.0%) |
-| ARB | vânzare (short) | 2026-12-06 | 0.1098 | 0.1098 | 1 | +0.00 $ (+0.0%) |
-| AVAX | vânzare (short) | 2026-12-06 | 5.673 | 5.673 | 1 | +0.00 $ (+0.0%) |
-| ETC | vânzare (short) | 2026-12-06 | 4.63 | 4.63 | 1 | +0.00 $ (+0.0%) |
-| EURUSD | vânzare (short) | 2026-12-06 | 1.081 | 1.081 | 1 | +0.00 $ (+0.0%) |
-| HBAR | vânzare (short) | 2026-12-06 | 0.05 | 0.05 | 1 | +0.00 $ (+0.0%) |
-| INJ | vânzare (short) | 2026-12-06 | 5.32 | 5.32 | 1 | +0.00 $ (+0.0%) |
-| LOCKHEED | vânzare (short) | 2026-12-06 | 627.1 | 627.1 | 1 | +0.00 $ (+0.0%) |
-| THALES | vânzare (short) | 2026-12-06 | 260.3 | 260.3 | 1 | +0.00 $ (+0.0%) |
-| WLD | vânzare (short) | 2026-12-06 | 0.2057 | 0.2057 | 1 | +0.00 $ (+0.0%) |
+| FLOKI | vânzare (short) | 2026-12-03 | 1.537e-05 | 1.441e-05 | 4 | +9.37 $ (+6.2%) |
+| JUP | vânzare (short) | 2026-12-03 | 0.2372 | 0.1998 | 4 | +15.77 $ (+15.8%) |
+| ATOM | vânzare (short) | 2026-12-05 | 0.994 | 1.036 | 2 | -6.34 $ (-4.2%) |
+| BAE | vânzare (short) | 2026-12-05 | 2 079.00 | 2 073.00 | 2 | +0.29 $ (+0.3%) |
+| BNB | vânzare (short) | 2026-12-05 | 424.4 | 450.6 | 2 | -12.35 $ (-6.2%) |
+| NEAR | vânzare (short) | 2026-12-05 | 2.82 | 2.93 | 2 | -3.90 $ (-3.9%) |
+| RENK | vânzare (short) | 2026-12-05 | 37.44 | 35.05 | 2 | +6.37 $ (+6.4%) |
+| TIA | vânzare (short) | 2026-12-05 | 0.236 | 0.2493 | 2 | -8.45 $ (-5.6%) |
+| TRX | vânzare (short) | 2026-12-05 | 0.2551 | 0.2661 | 2 | -4.31 $ (-4.3%) |
+| XLM | vânzare (short) | 2026-12-05 | 0.1176 | 0.1235 | 2 | -7.53 $ (-5.0%) |
+| AAPL | vânzare (short) | 2026-12-06 | 345.9 | 349.5 | 1 | -1.04 $ (-1.0%) |
+| AAVE | vânzare (short) | 2026-12-06 | 85.26 | 85.03 | 1 | +0.40 $ (+0.3%) |
+| ALGO | vânzare (short) | 2026-12-06 | 0.1236 | 0.111 | 1 | +10.19 $ (+10.2%) |
+| ARB | vânzare (short) | 2026-12-06 | 0.1098 | 0.1058 | 1 | +5.46 $ (+3.6%) |
+| AVAX | vânzare (short) | 2026-12-06 | 5.673 | 5.572 | 1 | +1.78 $ (+1.8%) |
+| ETC | vânzare (short) | 2026-12-06 | 4.63 | 4.73 | 1 | -2.16 $ (-2.2%) |
+| EURUSD | vânzare (short) | 2026-12-06 | 1.081 | 1.082 | 1 | -0.08 $ (-0.1%) |
+| HBAR | vânzare (short) | 2026-12-06 | 0.05 | 0.04903 | 1 | +1.94 $ (+1.9%) |
+| INJ | vânzare (short) | 2026-12-06 | 5.32 | 5.297 | 1 | +0.65 $ (+0.4%) |
+| LOCKHEED | vânzare (short) | 2026-12-06 | 627.1 | 618.2 | 1 | +1.41 $ (+1.4%) |
+| THALES | vânzare (short) | 2026-12-06 | 260.3 | 260.2 | 1 | +0.04 $ (+0.0%) |
+| WLD | vânzare (short) | 2026-12-06 | 0.2057 | 0.2019 | 1 | +1.85 $ (+1.8%) |
+
+Execuții în contul unic (26, ordinele date în seara precedentă):
+
+| Piață | Sens | Cantitate | Preț | Valoare | Comision | Semnalul lui DeepSeek |
+|---|---|---:|---:|---:|---:|---:|
+| ALGO | vinde | 410.247 | 0.1236 | 50.72 $ | 0.05 $ | -1 |
+| AMZN | vinde | 0.233093 | 255.8 | 59.61 $ | 0.01 $ | -1 |
+| CRUDE_OIL | vinde | 0.357303 | 139 | 49.68 $ | 0.00 $ | -1 |
+| GBPUSD | vinde | 622.68 | 1.298 | 808.48 $ | 0.02 $ | – |
+| GENERAL_DYNAMICS | cumpără | 0.266406 | 377.8 | 100.66 $ | 0.02 $ | -1 |
+| GOLD | vinde | 0.472842 | 344.6 | 162.94 $ | 0.02 $ | -1 |
+| GOOGL | cumpără | 0.45699 | 290.6 | 132.80 $ | 0.03 $ | +0 |
+| HENSOLDT | vinde | 0.547042 | 90.93 | 49.74 $ | 0.01 $ | -1 |
+| HUNTINGTON | vinde | 0.165343 | 315.2 | 52.12 $ | 0.01 $ | +0 |
+| ICP | cumpără | 30.1797 | 1.633 | 49.28 $ | 0.05 $ | -1 |
+| INJ | vinde | 10.7099 | 5.319 | 56.97 $ | 0.06 $ | -1.5 |
+| JUP | cumpără | 222.634 | 0.2114 | 47.07 $ | 0.05 $ | -1 |
+| KO | vinde | 1.23237 | 96.65 | 119.11 $ | 0.02 $ | +0 |
+| LINK | cumpără | 9.66214 | 7.553 | 72.98 $ | 0.07 $ | -1 |
+| NASDAQ100 | vinde | 0.100451 | 646.7 | 64.96 $ | 0.00 $ | +0 |
+| NEAR | cumpără | 8.92288 | 2.884 | 25.74 $ | 0.03 $ | -1 |
+| NORTHROP | vinde | 0.258696 | 588.8 | 152.32 $ | 0.03 $ | -1 |
+| RENDER | cumpără | 53.7825 | 1.059 | 56.93 $ | 0.06 $ | -1 |
+| RENK | vinde | 1.37515 | 36.3 | 49.92 $ | 0.01 $ | -1 |
+| RTX | vinde | 0.864249 | 206 | 178.06 $ | 0.04 $ | -1 |
+| STX | vinde | 240.945 | 0.2056 | 49.54 $ | 0.05 $ | -1 |
+| THALES | vinde | 0.766574 | 258.9 | 198.48 $ | 0.04 $ | -1 |
+| US10Y_NOTE | cumpără | 2.47854 | 90.88 | 225.25 $ | 0.01 $ | +0 |
+| USDCAD | cumpără | 1021.14 | 1.423 | 1 452.99 $ | 0.03 $ | – |
+| USDCHF | cumpără | 2098.55 | 0.8537 | 1 791.49 $ | 0.04 $ | – |
+| USDJPY | cumpără | 7.0304 | 160.8 | 1 130.37 $ | 0.02 $ | +0 |
 
 ## 2026-12-06
 
@@ -240,7 +331,7 @@ Tranzacții deschise (68):
 | TIA | vânzare (short) | 150 $ ×1.5 | 0.236 | 0.85 | Trendul descendent este puternic, cu ADX 35, -DI dominant, MACD bearish și preț sub toate mediile mobile; deși RSI și Stochastic sunt în supravânzare, regula c… | – |
 | TRUMP | vânzare (short) | 150 $ ×1.5 | 0.751 | 0.85 | Trendul puternic descendent este confirmat de prețul sub mediile mobile, ADX cu −DI dominant și regula contului care indică vânzare; deși stochasticele sunt în… | – |
 | TRX | vânzare (short) | 100 $ | 0.2551 | 0.75 | Toți indicatorii de trend (ADX cu -DI dominant, MACD sub semnal, preț sub mediile mobile) confirmă o tendință descendentă puternică, iar regula contului indică… | – |
-| UNH | cumpărare (long) | 100 $ | 362.2 | 0.65 | MACD tocmai a avut o încrucișare bullish, iar RSI-ul aproape de supravânzare sugerează o posibilă revenire pe termen scurt, în linie cu regula contului care in… | How Many Shares of UnitedHealth or Cigna Pay $1,000 a Month in Dividends?; Abbott Laboratories vs. UnitedHealth: Which … |
+| UNH | cumpărare (long) | 100 $ | 359.8 | 0.65 | MACD tocmai a avut o încrucișare bullish, iar RSI-ul aproape de supravânzare sugerează o posibilă revenire pe termen scurt, în linie cu regula contului care in… | How Many Shares of UnitedHealth or Cigna Pay $1,000 a Month in Dividends?; Abbott Laboratories vs. UnitedHealth: Which … |
 | UNI | vânzare (short) | 100 $ | 3.753 | 0.70 | Tendința descendentă este puternică (ADX 40, -DI dominant, preț sub mediile mobile), iar regula contului indică vânzare; deși MACD și Stochastic sugerează o po… | – |
 | USDJPY | cumpărare (long) | 100 $ | 160.9 | 0.65 | Prețul se menține peste mediile mobile, MACD a dat semnal bullish recent, iar regula contului indică cumpărare, deși apropierea de rezistența Fibonacci de 78.6… | BC-Nikkei 225 Futures; Yen Boost Is Good News for Treasuries; BC-US-Foreign Exchange |
 | VET | vânzare (short) | 150 $ ×1.5 | 0.003818 | 0.82 | Tendul descendent este puternic, cu prețul sub mediile mobile și MACD semnalând recent vânzare. Regula contului indică vinde, iar piața crypto este în scădere … | – |
