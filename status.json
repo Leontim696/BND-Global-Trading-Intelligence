@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T10:43+00:00",
+  "generated": "2026-12-10T13:11+00:00",
   "ok": false,
   "alerts": [
     "Plafonul zilnic de cost a fost atins în ultima rundă: apeluri sărite pe până la 4 piețe"
@@ -50,10 +50,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12351.29,
+      "equity": 12341.38,
       "currency": "USD",
-      "return_pct": 10.447,
-      "drawdown_pct": 1.375,
+      "return_pct": 10.358,
+      "drawdown_pct": 1.454,
       "positions": 79,
       "orders": 9,
       "kill_switch": false,
