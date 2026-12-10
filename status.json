@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-09T21:35+00:00",
+  "generated": "2026-12-10T01:11+00:00",
   "ok": false,
   "alerts": [
-    "Plafonul zilnic de cost a fost atins în ultima rundă: apeluri sărite pe până la 5 piețe"
+    "Plafonul zilnic de cost a fost atins în ultima rundă: apeluri sărite pe până la 4 piețe"
   ],
   "events": [
-    "Cont unic: s-au executat primele ordine (85 poziții deschise)",
-    "Consiliul AI 2026-12-08: 87 piețe votate, cost 3.18 $"
+    "Cont unic: s-au executat primele ordine (79 poziții deschise)",
+    "Consiliul AI 2026-12-09: 86 piețe votate, cost 3.19 $"
   ],
   "accounts": {
     "paper": {
@@ -50,16 +50,16 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12328.88,
+      "equity": 12330.95,
       "currency": "USD",
-      "return_pct": 10.247,
-      "drawdown_pct": 1.554,
-      "positions": 85,
-      "orders": 10,
+      "return_pct": 10.265,
+      "drawdown_pct": 1.537,
+      "positions": 79,
+      "orders": 9,
       "kill_switch": false,
       "reconciled": true
     }
   },
-  "ai_balance_usd": 5.4798,
+  "ai_balance_usd": 2.2623,
   "ai_spent_today_usd": 0.0
 }
