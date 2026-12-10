@@ -8,14 +8,22 @@
  "atribuire": {
   "grok": "stiri",
   "claude": "avocatul_diavolului",
-  "gpt": "evenimente",
-  "gemini": "a_doua_opinie"
+  "gpt": "a_doua_opinie",
+  "gemini": "evenimente"
  },
  "din": {
   "grok": "2026-12-03",
   "claude": "2026-12-03",
-  "gpt": "2026-12-03",
-  "gemini": "2026-12-03"
+  "gpt": "2026-12-10",
+  "gemini": "2026-12-10"
  },
- "istoric": []
+ "istoric": [
+  {
+   "zi": "2026-12-10",
+   "schimbari": [
+    "gpt: evenimente → a_doua_opinie (valoare -142.73% în 45 evenimente)",
+    "gemini: a_doua_opinie → evenimente (valoare +312.71% în 32 evenimente)"
+   ]
+  }
+ ]
 }
