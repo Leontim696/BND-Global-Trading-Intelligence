@@ -1,11 +1,11 @@
 {
-  "outcome": "ok",
+  "outcome": "partial",
   "tokens_checked": 100,
-  "wallets_with_hits": 47,
-  "candidates": 47,
-  "validated": 0,
+  "wallets_with_hits": 43,
+  "candidates": 43,
+  "validated": 3,
   "insufficient": 1,
-  "rate_limited": 0,
+  "rate_limited": 2,
   "aborted": false,
   "errors": [],
   "added": 30
