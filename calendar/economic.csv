@@ -639,7 +639,7 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-09T10:00+00:00|GBP|MPC Member Breeden Speaks,2026-12-09T10:00+00:00,GBP,MPC Member Breeden Speaks,Low,,
 2026-12-09T14:45+00:00|CAD|BOC Rate Statement,2026-12-09T14:45+00:00,CAD,BOC Rate Statement,High,,
 2026-12-09T14:45+00:00|CAD|Overnight Rate,2026-12-09T14:45+00:00,CAD,Overnight Rate,High,2.75%,2.50%
-2026-12-09T15:00+00:00|USD|Existing Home Sales,2026-12-09T15:00+00:00,USD,Existing Home Sales,Low,3.65B,3.75M
+2026-12-09T15:00+00:00|USD|Existing Home Sales,2026-12-09T15:00+00:00,USD,Existing Home Sales,Low,3.65M,3.75M
 2026-12-09T15:00+00:00|USD|Final Wholesale Inventories m/m,2026-12-09T15:00+00:00,USD,Final Wholesale Inventories m/m,Low,0.8%,0.9%
 2026-12-09T15:30+00:00|CAD|BOC Press Conference,2026-12-09T15:30+00:00,CAD,BOC Press Conference,High,,
 2026-12-09T15:30+00:00|USD|Crude Oil Inventories,2026-12-09T15:30+00:00,USD,Crude Oil Inventories,Low,1.5M,3.3M
@@ -677,6 +677,8 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-11T07:00+00:00|GBP|Manufacturing Production m/m,2026-12-11T07:00+00:00,GBP,Manufacturing Production m/m,Low,0.0%,0.7%
 2026-12-11T07:45+00:00|EUR|French Final CPI m/m,2026-12-11T07:45+00:00,EUR,French Final CPI m/m,Low,-0.7%,-0.7%
 2026-12-11T09:00+00:00|EUR|Italian Industrial Production m/m,2026-12-11T09:00+00:00,EUR,Italian Industrial Production m/m,Low,-0.2%,1.2%
+2026-12-11T09:03+00:00|CNY|M2 Money Supply y/y,2026-12-11T09:03+00:00,CNY,M2 Money Supply y/y,Low,7.1%,7.1%
+2026-12-11T09:03+00:00|CNY|New Loans,2026-12-11T09:03+00:00,CNY,New Loans,Low,220B,-100B
 2026-12-11T09:30+00:00|GBP|Consumer Inflation Expectations,2026-12-11T09:30+00:00,GBP,Consumer Inflation Expectations,Low,,3.2%
 2026-12-11T10:00+00:00|EUR|Italian Quarterly Unemployment Rate,2026-12-11T10:00+00:00,EUR,Italian Quarterly Unemployment Rate,Low,5.6%,5.6%
 2026-12-11T10:15+00:00|EUR|ECOFIN Meetings,2026-12-11T10:15+00:00,EUR,ECOFIN Meetings,Low,,
