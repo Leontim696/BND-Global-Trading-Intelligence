@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T04:40+00:00",
+  "generated": "2026-12-11T06:12+00:00",
   "ok": false,
   "alerts": [
     "Agentul grok a eșuat la 8 piețe în ultima rundă",
@@ -54,10 +54,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12465.65,
+      "equity": 12474.4,
       "currency": "USD",
-      "return_pct": 11.47,
-      "drawdown_pct": 0.462,
+      "return_pct": 11.548,
+      "drawdown_pct": 0.392,
       "positions": 77,
       "orders": 14,
       "kill_switch": false,
