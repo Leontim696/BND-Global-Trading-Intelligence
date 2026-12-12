@@ -1,16 +1,15 @@
 {
-  "generated": "2026-12-11T22:19+00:00",
+  "generated": "2026-12-12T00:12+00:00",
   "ok": false,
   "alerts": [
-    "Agentul grok a eșuat la 8 piețe în ultima rundă",
-    "Agentul claude a eșuat la 13 piețe în ultima rundă",
-    "Agentul gpt a eșuat la 45 piețe în ultima rundă",
-    "Agentul gemini a eșuat la 1 piețe în ultima rundă",
-    "Soldul cheii AI e mic: au mai rămas 0.03 $. Reîncarc-o."
+    "Agentul grok a eșuat la 12 piețe în ultima rundă",
+    "Agentul claude a eșuat la 19 piețe în ultima rundă",
+    "Agentul gpt a eșuat la 20 piețe în ultima rundă",
+    "Soldul cheii AI e mic: au mai rămas 0.01 $. Reîncarc-o."
   ],
   "events": [
-    "Cont unic: s-au executat primele ordine (77 poziții deschise)",
-    "Consiliul AI 2026-12-10: 86 piețe votate, cost 2.12 $"
+    "Cont unic: s-au executat primele ordine (75 poziții deschise)",
+    "Consiliul AI 2026-12-11: 20 piețe votate, cost 0.06 $"
   ],
   "accounts": {
     "paper": {
@@ -54,16 +53,16 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12464.93,
+      "equity": 12436.47,
       "currency": "USD",
-      "return_pct": 11.463,
-      "drawdown_pct": 0.467,
-      "positions": 77,
-      "orders": 14,
+      "return_pct": 11.209,
+      "drawdown_pct": 0.695,
+      "positions": 75,
+      "orders": 18,
       "kill_switch": false,
       "reconciled": true
     }
   },
-  "ai_balance_usd": 0.0308,
+  "ai_balance_usd": 0.0119,
   "ai_spent_today_usd": 0.0
 }
