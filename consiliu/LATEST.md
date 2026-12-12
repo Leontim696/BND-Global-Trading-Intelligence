@@ -1,4 +1,4 @@
-# Consiliul AI în umbră, 2026-12-11 22:13 UTC
+# Consiliul AI în umbră, 2026-12-12 22:14 UTC
 
 DeepSeek decide pe fiecare piață; ceilalți au fiecare un rol (config/roluri_ai.json) și pot doar bloca sau reduce o intrare. Bani virtuali; rezultatul se măsoară la 5 zile.
 
@@ -6,81 +6,51 @@ Roluri azi: grok = știri, claude = avocatul diavolului, gpt = a doua opinie, ge
 
 
 ## SP500: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 8)
-Preț 703.5000 (închidere 2026-12-10); regula simplă a botului: nimic; cost 0.008 $.
+Preț 705.2900 (închidere 2026-12-11); regula simplă a botului: nimic; cost 0.001 $.
 
 | Agent | Vot | Încredere | Motiv |
 |---|---|---:|---|
-| deepseek (decide) | SELL | 0.80 | Prețul se situează sub toate mediile mobile, MACD și ADX confirmă un trend descendent puternic, iar contextul global de risk-off accentuează presiunea de vânzare. Indicatorii tehnici converg spre continuarea scăderii, fără semnale de inversare imediată. |
-| grok (știri) | HOLD | 0.35 | Facts: Trefis (2026-12-11 17:22 UTC) describes a nearly 10% S&P 500 drop; Yahoo Finance (2026-12-11 14:23 UTC) says pre-markets were fighting for gains after a big Thursday selloff; 247wallst (2026-12-11 19:08 UTC) calls the session brutal for one S&P name. Other items are product fees, a single-stock call, historical sell-off length, or a 0.1% November price decline driven by gasoline, with no VIX level given. Interpretation: recent weakness is noted, but recovery attempts and non-index headlines leave the next-five-day direction unclear, so impact is not clearly positive or negative. |
+| deepseek (decide) | SELL | 0.75 | Prețul se află sub mediile mobile, MACD a făcut încrucișare bearish recentă, iar ADX arată un trend descendent puternic. Deși unii indicatori sunt supravânzuiți, contextul piețelor rămâne risk-off, făcând probabilă continuarea scăderii. |
+| grok | – | – | n-a răspuns (failed) |
 | claude | – | – | n-a răspuns (failed) |
 | gpt | – | – | n-a răspuns (failed) |
 | gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
 
 ## NASDAQ100: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 8)
-Preț 632.6000 (închidere 2026-12-10); regula simplă a botului: nimic; cost 0.003 $.
+Preț 640.5700 (închidere 2026-12-11); regula simplă a botului: nimic; cost 0.001 $.
 
 | Agent | Vot | Încredere | Motiv |
 |---|---|---:|---|
-| deepseek (decide) | SELL | 0.65 | Prețul se află sub mediile mobile și sub pivotul zilei, cu ADX indicând trend descendent și -DI dominant; contextul piețelor este risk-off, iar creșterea volumului confirmă presiunea de vânzare. |
+| deepseek (decide) | SELL | 0.50 | Trendul descendent cu preț sub mediile mobile și corelația cu alte piețe sugerează continuarea scăderii, însă MACD pozitiv indică o posibilă revenire pe termen scurt. |
 | grok | – | – | n-a răspuns (failed) |
 | claude | – | – | n-a răspuns (failed) |
 | gpt | – | – | n-a răspuns (failed) |
 | gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
 
-## GOLD: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 8)
-Preț 338.1400 (închidere 2026-12-10); regula simplă a botului: nimic; cost 0.003 $.
+## GOLD: **NU TRANZACȚIONA** (fără înclinație) (rundă incompletă: cineva nu a răspuns) (știri: 6)
+Preț 340.7900 (închidere 2026-12-11); regula simplă a botului: nimic; cost 0.001 $.
 
 | Agent | Vot | Încredere | Motiv |
 |---|---|---:|---|
-| deepseek (decide) | SELL | 0.60 | Prețul a scăzut cu 4.1% într-o zi și se menține sub mediile mobile pe termen lung, iar ADX arată o tendință descendentă cu -DI peste +DI; Stochastic indică o inversare bearish, iar rezistența Fibonacci de 23.6% la 341.21 limitează potențialul de revenire. |
+| deepseek (decide) | HOLD | 0.30 | Indicatorii arată semnale contradictorii: MACD sugerează un momentum ascendent pe termen scurt, dar prețul se află la o rezistență Fibonacci și tendința pe termen mediu rămâne descendentă conform SMA50 și ADX. |
+| grok | – | – | n-a răspuns (failed) |
+| gpt | – | – | n-a răspuns (failed) |
+| claude | – | – | neîntrebat (DeepSeek nu a dat direcție) |
+| gemini | – | – | neîntrebat (DeepSeek nu a dat direcție) |
+
+## SILVER: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 3)
+Preț 39.3200 (închidere 2026-12-11); regula simplă a botului: nimic; cost 0.001 $.
+
+| Agent | Vot | Încredere | Motiv |
+|---|---|---:|---|
+| deepseek (decide) | SELL | 0.55 | Prețul este într-un trend descendent puternic (sub toate mediile mobile, ADX cu -DI dominant), iar contextul pieței este bearish (active riscante în scădere); deși MACD-ul a dat o încrucișare bullish recent, liniile rămân negative și prețul nu a depășit niveluri cheie de rezistență Fibonacci, sugerând că revenirea este slabă și corecția poate continua. |
 | grok | – | – | n-a răspuns (failed) |
 | claude | – | – | n-a răspuns (failed) |
 | gpt | – | – | n-a răspuns (failed) |
 | gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-
-## SILVER: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 5)
-Preț 39.2700 (închidere 2026-12-10); regula simplă a botului: nimic; cost 0.004 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.65 | Prețul se menține sub mediile mobile și sub retragerea Fibonacci de 23.6%, cu ADX confirmând trendul descendent, iar contextul macro de aversiune la risc (scăderi pe acțiuni și cripto) favorizează continuarea scăderii pe termen scurt. |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-
-## CRUDE_OIL: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 4)
-Preț 136.3300 (închidere 2026-12-10); regula simplă a botului: nimic; cost 0.005 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.65 | Tendința descendentă pe termen scurt și mediu, confirmată de ADX și mediile mobile, alături de contextul risk-off, sugerează continuarea scăderii, în ciuda semnalului MACD pozitiv și a suportului Fibonacci. |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-
-## BITCOIN: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 8) (levier 1.5×)
-Preț 46876.6289 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.005 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.85 | Prețul se menține sub mediile mobile și sub pivotul zilei, cu MACD și ADX confirmând un trend descendent puternic; corelația cu piețele de risc și volumul ridicat indică continuarea scăderii. |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-
-## ETHEREUM: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 8)
-Preț 1448.0616 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.002 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.75 | Tendința descendentă este puternică (ADX 45, -DI dominant, preț sub toate SMA) iar regula contului spune vinde; corecția indicată de MACD pare temporară în contextul riscului global ridicat. |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
+- CRUDE_OIL: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+- BITCOIN: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+- ETHEREUM: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - EURUSD: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - USDJPY: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - US10Y_NOTE: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
@@ -90,164 +60,94 @@ Preț 1448.0616 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0
 - TRX: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - DOGE: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 
-## ADA: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 4) (levier 1.5×)
-Preț 0.1243 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.004 $.
+## ADA: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 1)
+Preț 0.1251 (închidere 2026-12-11); regula simplă a botului: vinde; cost 0.001 $.
 
 | Agent | Vot | Încredere | Motiv |
 |---|---|---:|---|
-| deepseek (decide) | SELL | 0.85 | Tendința descendentă este puternică, cu ADX ridicat și -DI dominant, preț sub toate mediile mobile, iar contextul pieței crypto și macro rămâne negativ. Deși RSI este supravândut și MACD a avut o încrucișare recentă, volumul crescut și lipsa retragerii Fibonacci sugerează continuarea scăderii. |
+| deepseek (decide) | SELL | 0.65 | Tendința este puternic descendentă (ADX 45, preț sub toate mediile mobile, context macro negativ) și regula contului indică vânzare. Deși RSI în zona supra-vândută și MACD a avut o recentă încrucișare bullish, presiunea vânzărilor domină în următoarele 5 zile. |
 | grok | – | – | n-a răspuns (failed) |
 | claude | – | – | n-a răspuns (failed) |
 | gpt | – | – | n-a răspuns (failed) |
 | gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
 
-## LINK: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 1) (levier 1.5×)
-Preț 7.1770 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.003 $.
+## LINK: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou) (levier 1.5×)
+Preț 7.2310 (închidere 2026-12-11); regula simplă a botului: vinde; cost 0.001 $.
 
 | Agent | Vot | Încredere | Motiv |
 |---|---|---:|---|
-| deepseek (decide) | SELL | 0.85 | Trendul descendent este puternic, cu ADX 39 și MACD bearish, iar prețul se menține sub toate mediile mobile. Deși RSI și Stochastic sunt oversold, într-un trend atât de puternic, probabilitatea de continuare a scăderii este ridicată. |
-| grok | – | – | n-a răspuns (failed) |
+| deepseek (decide) | SELL | 0.85 | Prețul se află într-un trend descendent puternic confirmat de SMA, MACD, ADX și regula contului indică vânzare; RSI supravândut poate persista, iar suportul apropiat riscă să cedeze. |
 | claude | – | – | n-a răspuns (failed) |
 | gpt | – | – | n-a răspuns (failed) |
 | gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-- AVAX: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+| grok | – | – | neîntrebat (fără știri noi) |
+
+## AVAX: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
+Preț 5.6840 (închidere 2026-12-11); regula simplă a botului: vinde; cost 0.001 $.
+
+| Agent | Vot | Încredere | Motiv |
+|---|---|---:|---|
+| deepseek (decide) | SELL | 0.65 | Trend puternic descendent cu ADX 39 și preț sub mediile mobile; deși RSI aproape supravânzare și MACD a dat semnal de cumpărare, regula contului și contextul general sugerează continuarea scăderii. |
+| claude | – | – | n-a răspuns (failed) |
+| gpt | – | – | n-a răspuns (failed) |
+| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
+| grok | – | – | neîntrebat (fără știri noi) |
 - XLM: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - SUI: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - SHIB: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - BCH: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - LTC: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-
-## DOT: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
-Preț 0.5340 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.001 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.62 | Tendința descendentă este puternică cu ADX ridicat (46) și -DI dominant, prețul sub mediile mobile, iar RSI (25) indică supravândare, dar regula contului dictează vânzare, sugerând continuarea scăderii pe termen scurt. |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-| grok | – | – | neîntrebat (fără știri noi) |
-
-## HBAR: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 1) (levier 1.5×)
-Preț 0.04670 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.002 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.82 | Trendul descendent este puternic, prețul sub medii și sub nivelul Fibonacci de 23.6%, iar ADX și -DI confirmă direcția bearish, cu regula contului indicând vinde. |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
+- DOT: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+- HBAR: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - UNI: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-
-## PEPE: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
-Preț 0.000003650 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.003 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.75 | Indicatorii tehnici arată supra-cumpărare (Stochastic %K 84, Bollinger %B 0.76) iar prețul se apropie de o rezistență puternică la 0.000003720–0.000003733 (Fibonacci 38.2% și R1). Regula contului indică vânzare, iar slăbiciunea recentă a piețelor cripto susține probabilitatea unei corecții pe termen scurt. |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-| grok | – | – | neîntrebat (fără știri noi) |
-
-## AAVE: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
-Preț 90.1300 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.002 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.75 | Tendința descendentă este confirmată de ADX și prețul sub mediile mobile, iar revenirea recentă a stagnat sub nivelul Fibonacci de 23.6%. Regula contului indică vânzare, iar contextul pieței crypto este negativ, sugerând continuarea scăderii. |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-| grok | – | – | neîntrebat (fără știri noi) |
-
-## NEAR: **CUMPĂRĂ** (înclină spre cumpărare) (rundă incompletă: cineva nu a răspuns) (știri: 2)
-Preț 2.6200 (închidere 2026-12-10); regula simplă a botului: cumpără; cost 0.002 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | BUY | 0.60 | NEAR se află la un suport important (Fibonacci 78.6% la 2.5133, aproape de S1 2.5360 și suportul pe 20/60 de zile la 2.5010), iar MACD-ul a avut o ușoară trecere peste semnal, sugerând o posibilă revenire pe termen scurt din zona de supravânzare indicată de Stochastic (%K 11). |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
+- PEPE: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+- AAVE: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+- NEAR: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - ICP: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-
-## ETC: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: 2)
-Preț 4.5600 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.001 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.75 | Toți indicatorii tehnici (ADX, MACD, medii mobile) confirmă un trend descendent puternic, iar prețul se află sub nivelurile cheie de rezistență, deși RSI supravândut ar putea genera o ușoară revenire pe termen scurt. |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
+- ETC: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - APT: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - ONDO: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - ATOM: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+- POL: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+- ARB: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 
-## POL: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
-Preț 0.06107 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.002 $.
+## FIL: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
+Preț 0.3965 (închidere 2026-12-11); regula simplă a botului: vinde; cost 0.001 $.
 
 | Agent | Vot | Încredere | Motiv |
 |---|---|---:|---|
-| deepseek (decide) | SELL | 0.75 | Trendul descendent este puternic, ADX 46 cu -DI dominant, iar prețul se menține sub toate mediile mobile și sub pivotul zilnic; deși RSI supravândut poate genera scurte reveniri, semnalul MACD și contextul general cripto negativ susțin continuarea scăderii. |
+| deepseek (decide) | SELL | 0.60 | Prețul se află într-un trend descendent puternic, sub toate mediile mobile, cu ADX 61 și -DI dominant, iar regula contului indică vânzare. Deși RSI și Stochastic sunt supravândute, piața cripto mai largă este în scădere, ceea ce face probabilă continuarea trendului pe 5 zile. |
 | claude | – | – | n-a răspuns (failed) |
 | gpt | – | – | n-a răspuns (failed) |
 | gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
 | grok | – | – | neîntrebat (fără știri noi) |
-- ARB: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-- FIL: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-- ALGO: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+
+## ALGO: **NU TRANZACȚIONA** (fără înclinație) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
+Preț 0.1023 (închidere 2026-12-11); regula simplă a botului: vinde; cost 0.001 $.
+
+| Agent | Vot | Încredere | Motiv |
+|---|---|---:|---|
+| deepseek (decide) | HOLD | 0.50 | Indicatorii tehnici sunt mixți: trendul ADX și MACD sugerează creștere, dar regula contului indică vânzare, iar piața mai largă a scăzut puternic. ALGO a avut o performanță excepțională pe 20 de zile, dar apropierea de rezistența Fibonacci de 50% și incertitudinea macro recomandă prudență. |
+| gpt | – | – | n-a răspuns (failed) |
+| claude | – | – | neîntrebat (DeepSeek nu a dat direcție) |
+| gemini | – | – | neîntrebat (DeepSeek nu a dat direcție) |
+| grok | – | – | neîntrebat (fără știri noi) |
 - VET: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - OP: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - INJ: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - RENDER: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - TAO: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-
-## FET: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou) (levier 2×)
-Preț 0.08640 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.001 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.90 | Toți indicatorii tehnici (RSI supravândut, dar ADX 36 cu −DI dominant, MACD bearish, preț sub medii mobile) și regula contului indică vânzare; prețul este aproape de suportul 0.07740, dar tendința descrescătoare este puternică. |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-| grok | – | – | neîntrebat (fără știri noi) |
+- FET: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - SEI: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - STX: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - BONK: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-
-## WIF: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou) (levier 2×)
-Preț 0.1160 (închidere 2026-12-10); regula simplă a botului: vinde; cost 0.002 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | SELL | 0.90 | Tendința descendentă este puternică, confirmată de prețul sub toate mediile mobile, MACD cu încrucișare bearish recentă, ADX ridicat cu -DI dominant și volum în creștere, iar corelația cu prăbușirea Bitcoin și a altor active de risc întărește perspectiva negativă. |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
-| grok | – | – | neîntrebat (fără știri noi) |
+- WIF: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - FLOKI: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - TRUMP: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - PENGU: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - ENA: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - WLD: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-
-## JUP: **NU TRANZACȚIONA** (fără înclinație) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou)
-Preț 0.1943 (închidere 2026-12-10); regula simplă a botului: cumpără; cost 0.002 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | HOLD | 0.50 | Indicatorii tehnici sunt contradictorii: retragerea Fibonacci profundă și apropierea de banda Bollinger inferioară sugerează un posibil rebound, dar MACD-ul bearish, prețul sub toate mediile mobile și contextul general negativ al pieței crypto indică continuarea scăderii. |
-| gpt | – | – | n-a răspuns (failed) |
-| claude | – | – | neîntrebat (DeepSeek nu a dat direcție) |
-| gemini | – | – | neîntrebat (DeepSeek nu a dat direcție) |
-| grok | – | – | neîntrebat (fără știri noi) |
+- JUP: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - LDO: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - CRV: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - TIA: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
@@ -256,7 +156,17 @@ Preț 0.1943 (închidere 2026-12-10); regula simplă a botului: cumpără; cost 
 - RENK: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - BAE: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - THALES: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-- LEONARDO: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
+
+## LEONARDO: **VINDE** (înclină spre vânzare) (rundă incompletă: cineva nu a răspuns) (știri: nimic nou) (levier 1.5×)
+Preț 56.8600 (închidere 2026-12-11); regula simplă a botului: vinde; cost 0.001 $.
+
+| Agent | Vot | Încredere | Motiv |
+|---|---|---:|---|
+| deepseek (decide) | SELL | 0.85 | RSI extrem de 92, prețul la rezistența 57.63 și regimul contului indică vânzare, sugerând o corecție în perioada următoare. |
+| claude | – | – | n-a răspuns (failed) |
+| gpt | – | – | n-a răspuns (failed) |
+| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
+| grok | – | – | neîntrebat (fără știri noi) |
 - SAAB: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - KONGSBERG: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - LOCKHEED: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
@@ -266,17 +176,7 @@ Preț 0.1943 (închidere 2026-12-10); regula simplă a botului: cumpără; cost 
 - L3HARRIS: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - HUNTINGTON: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - AAPL: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
-
-## MSFT: **CUMPĂRĂ** (înclină spre cumpărare) (rundă incompletă: cineva nu a răspuns) (știri: 8)
-Preț 441.6000 (închidere 2026-12-10); regula simplă a botului: cumpără; cost 0.002 $.
-
-| Agent | Vot | Încredere | Motiv |
-|---|---|---:|---|
-| deepseek (decide) | BUY | 0.65 | Prețul este extrem de suprasold (RSI 30, Stochastic %K 1, %B 0.01) și aproape de suportul de la 440.65, ceea ce poate genera o revenire pe termen scurt, mai ales că regula contului indică cumpărare; totuși, tendința descendentă puternică și sentimentul negativ de pe piață limitează potențialul de creștere. |
-| grok | – | – | n-a răspuns (failed) |
-| claude | – | – | n-a răspuns (failed) |
-| gpt | – | – | n-a răspuns (failed) |
-| gemini | – | – | neîntrebat (fără evenimente cu impact mare) |
+- MSFT: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - NVDA: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - GOOGL: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - AMZN: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
@@ -292,16 +192,16 @@ Preț 441.6000 (închidere 2026-12-10); regula simplă a botului: cumpără; cos
 - CAT: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 - BA: **fără decizie** (DeepSeek nu a răspuns (failed)); poziția rămâne cum e.
 
-Cost total azi: **0.057 $**.
+Cost total azi: **0.009 $**.
 
 ## Cine a ghicit mai des (decizii încheiate)
 
 | | Apeluri | Au ieșit bine | Câștig mediu pe apel |
 |---|---:|---:|---:|
-| Consiliul AI (majoritate clară) | 617 | 84% | +7.55% |
-| Înclinația consiliului (fără voturile HOLD) | 2030 | 70% | +4.80% |
-| Regula simplă a botului | 2588 | 70% | +4.46% |
-| Doar cumpără | 2608 | 31% | -4.57% |
+| Consiliul AI (majoritate clară) | 693 | 78% | +6.47% |
+| Înclinația consiliului (fără voturile HOLD) | 2109 | 69% | +4.54% |
+| Regula simplă a botului | 2659 | 69% | +4.27% |
+| Doar cumpără | 2695 | 32% | -4.39% |
 
 _Câștigul mediu e mișcarea prețului în direcția aleasă, fără costuri. Cu puține decizii, diferențele pot fi noroc._
 
@@ -310,7 +210,7 @@ _Câștigul mediu e mișcarea prețului în direcția aleasă, fără costuri. C
 | Agent | Păreri | Au ieșit bine | Eroare medie (Brier) |
 |---|---:|---:|---:|
 | gpt | 832 | 79% | 0.20 |
-| claude | 96 | 92% | 0.22 |
-| gemini | 584 | 78% | 0.19 |
-| grok | 661 | 80% | 0.21 |
-| deepseek | 1928 | 70% | 0.21 |
+| claude | 98 | 91% | 0.22 |
+| gemini | 636 | 74% | 0.20 |
+| grok | 666 | 80% | 0.21 |
+| deepseek | 2004 | 68% | 0.22 |
