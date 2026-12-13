@@ -1,10 +1,10 @@
 {
-  "time": "2026-12-13T07:13+00:00",
+  "time": "2026-12-13T21:55+00:00",
   "sources": {
     "polymarket": {
       "ok": true,
-      "markets": 19,
-      "added": 19
+      "markets": 20,
+      "added": 20
     },
     "fred": {
       "ok": true,
