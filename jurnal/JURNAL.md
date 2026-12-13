@@ -1,8 +1,8 @@
 # Jurnalul zilnic al testului DeepSeek + roluri
 
-Fereastra 2026-12-03 – 2026-12-12 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
+Fereastra 2026-12-03 – 2026-12-13 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
 
-**Total DeepSeek: +243.35 $**; zile pe plus 4, pe minus 4; tranzacții închise 182 (câștigătoare 97), deschise acum 72.
+**Total DeepSeek: +277.35 $**; zile pe plus 5, pe minus 4; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
 
 Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată, deci mișcările lui apar de obicei cu o zi după cele ale lui DeepSeek din tabel.
 
@@ -19,11 +19,23 @@ Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată
 | 2026-12-09 | -113.99 $ | +34.47 $ | 74 | 26 | 25 | 0 | 32 | 12 391.54 $ | +1.75 $ |
 | 2026-12-10 | +247.20 $ | +281.68 $ | 71 | 23 | 26 | 0 | 21 | 12 305.36 $ | -86.18 $ |
 | 2026-12-11 | -38.33 $ | +243.35 $ | 74 | 11 | 8 | 0 | 6 | 12 414.32 $ | +108.96 $ |
-| 2026-12-12 | +0.00 $ | +243.35 $ | 72 | 3 | 5 | 0 | 2 | 12 443.76 $ | +29.44 $ |
+| 2026-12-12 | +34.00 $ | +277.35 $ | 72 | 3 | 5 | 0 | 2 | 12 443.76 $ | +29.44 $ |
+| 2026-12-13 | +0.00 $ | +277.35 $ | 72 | 0 | 0 | 0 | 0 | 12 452.43 $ | +8.66 $ |
+
+## 2026-12-13
+
+**DeepSeek: +0.00 $** în ziua asta (cumulat +277.35 $); 72 poziții ținute la final de zi, expunere 8 227 $.
+
+**Contul unic:** 12 452.43 $ (+8.66 $, +0.07%).
+
+Ce s-a întâmplat:
+- Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
+- Cele mai mari câștiguri: –.
+- Cele mai mari pierderi: –.
 
 ## 2026-12-12
 
-**DeepSeek: +0.00 $** în ziua asta (cumulat +243.35 $); 72 poziții ținute la final de zi, expunere 8 255 $.
+**DeepSeek: +34.00 $** în ziua asta (cumulat +277.35 $); 72 poziții ținute la final de zi, expunere 8 227 $.
 
 **Contul unic:** 12 443.76 $ (+29.44 $, +0.24%).
 
@@ -31,15 +43,15 @@ Ce s-a întâmplat:
 - 10 voturi: 0 BUY, 8 SELL, 2 HOLD; 26 știri citite; evenimente cu impact mare în următoarele 5 zile: 0.
 - Roluri: claude = avocatul diavolului, deepseek = decide, gpt = a doua opinie, grok = știri.
 - Levier: LEONARDO 1.5×, LINK 1.5×.
-- Cele mai mari câștiguri: –.
-- Cele mai mari pierderi: –.
+- Cele mai mari câștiguri: ALGO +9.86 $, WIF +7.24 $, FET +3.01 $.
+- Cele mai mari pierderi: LTC -5.44 $, NEAR -3.58 $, BITCOIN -2.34 $.
 
 Tranzacții deschise (3):
 
 | Piață | Direcție | Miză | Preț intrare | Încredere | Motivul lui DeepSeek | Știri |
 |---|---|---:|---:|---:|---|---|
-| ADA | vânzare (short) | 100 $ | 0.1251 | 0.65 | Tendința este puternic descendentă (ADX 45, preț sub toate mediile mobile, context macro negativ) și regula contului indică vânzare. Deși RSI în zona supra-vân… | What Has Kept XRP Above Its 2022 Low During the Latest Crypto Crash? |
-| FIL | vânzare (short) | 100 $ | 0.3965 | 0.60 | Prețul se află într-un trend descendent puternic, sub toate mediile mobile, cu ADX 61 și -DI dominant, iar regula contului indică vânzare. Deși RSI și Stochast… | – |
+| ADA | vânzare (short) | 100 $ | 0.1235 | 0.65 | Tendința este puternic descendentă (ADX 45, preț sub toate mediile mobile, context macro negativ) și regula contului indică vânzare. Deși RSI în zona supra-vân… | What Has Kept XRP Above Its 2022 Low During the Latest Crypto Crash? |
+| FIL | vânzare (short) | 100 $ | 0.3918 | 0.60 | Prețul se află într-un trend descendent puternic, sub toate mediile mobile, cu ADX 61 și -DI dominant, iar regula contului indică vânzare. Deși RSI și Stochast… | – |
 | LEONARDO | vânzare (short) | 150 $ ×1.5 | 56.86 | 0.85 | RSI extrem de 92, prețul la rezistența 57.63 și regimul contului indică vânzare, sugerând o corecție în perioada următoare. | – |
 
 Tranzacții închise (5):
@@ -47,10 +59,16 @@ Tranzacții închise (5):
 | Piață | Direcție | Deschisă | Preț intrare | Preț ieșire | Zile | Rezultat |
 |---|---|---|---:|---:|---:|---:|
 | LEONARDO | vânzare (short) | 2026-12-05 | 55.64 | 56.86 | 7 | -2.19 $ (-2.2%) |
-| ALGO | vânzare (short) | 2026-12-08 | 0.0974 | 0.1023 | 4 | -5.03 $ (-5.0%) |
-| FIL | vânzare (short) | 2026-12-10 | 0.3869 | 0.3965 | 2 | -3.72 $ (-2.5%) |
-| ADA | vânzare (short) | 2026-12-11 | 0.1251 | 0.1251 | 1 | +0.00 $ (+0.0%) |
+| ALGO | vânzare (short) | 2026-12-08 | 0.0974 | 0.0927 | 4 | +4.83 $ (+4.8%) |
+| FIL | vânzare (short) | 2026-12-10 | 0.3869 | 0.3918 | 2 | -1.90 $ (-1.3%) |
+| ADA | vânzare (short) | 2026-12-11 | 0.1251 | 0.1235 | 1 | +1.92 $ (+1.3%) |
 | GOLD | vânzare (short) | 2026-12-11 | 340.8 | 340.8 | 1 | +0.00 $ (+0.0%) |
+
+Execuții în contul unic (1, ordinele date în seara precedentă):
+
+| Piață | Sens | Cantitate | Preț | Valoare | Comision | Semnalul lui DeepSeek |
+|---|---|---:|---:|---:|---:|---:|
+| XLM | cumpără | 1144.8 | 0.1238 | 141.68 $ | 0.14 $ | -1 |
 
 ## 2026-12-11
 
