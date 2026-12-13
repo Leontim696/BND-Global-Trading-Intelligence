@@ -1,0 +1,1592 @@
+{
+ "date": "2026-12-13",
+ "collected_at": "2026-12-13T22:14:25.042632+00:00",
+ "markets": {
+  "SP500": {
+   "status": "ok",
+   "ticker": "SPY",
+   "items": [
+    {
+     "title": "Warren Buffett First Bought Chevron When Oil Fell Below Zero – Here’s what $5,000 Invested Then is Worth",
+     "url": "https://247wallst.com/investing/2026/12/12/warren-buffett-first-bought-chevron-when-oil-fell-below-zero-heres-what-5000-invested-then-is-worth/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T19:49:13+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "This Christmas Season Is Looking a Lot Like 2018. Prepare for Santa to Deliver a Nasty Bear Market in Stocks.",
+     "url": "https://www.barchart.com/story/news/9256850/this-christmas-season-is-looking-a-lot-like-2018-prepare-for-santa-to-deliver-a-nasty-bear-market-in-stocks?.tsrc=rss",
+     "source": "www.barchart.com",
+     "published": "2026-12-12T15:00:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "‘We Should Audit the Fed,’ Says Rand Paul: Mohamed El-Erian Calls Interest Rate Hike ‘More Hawkish Than the Consensus Expectation’",
+     "url": "https://finance.yahoo.com/economy/policy/articles/audit-fed-says-rand-paul-114506040.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T11:45:06+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "History Says 2027 Could Be a Bumpy Ride for Stocks. Here Are 3 Moves I'd Make Before January.",
+     "url": "https://www.fool.com/investing/2026/12/12/history-says-2027-could-be-a-bumpy-ride-for-stocks-here-are-3-moves-i-d-make-before-january/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-12T11:43:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "NASDAQ100": {
+   "status": "ok",
+   "ticker": "QQQ",
+   "items": [
+    {
+     "title": "CoreWeave Stock Gets Kicked Out of the Nasdaq-100 Just Six Months After Joining",
+     "url": "https://247wallst.com/investing/2026/12/12/coreweave-stock-gets-kicked-out-of-the-nasdaq-100-just-six-months-after-joining/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T14:22:40+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Anthropic to Enter Nasdaq 100, CoreWeave Exit in Index Reshuffle",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-enter-nasdaq-100-coreweave-014333648.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T01:43:33+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "GOLD": {
+   "status": "ok",
+   "ticker": "GLD",
+   "items": [
+    {
+     "title": "He Follows Texas Into Gold Bars With His $400,000 IRA. Texas Keeps Its Bars in a Vault, and His Home Safe Makes Every Dollar Taxable",
+     "url": "https://247wallst.com/personal-finance/2026/12/13/he-follows-texas-into-gold-bars-with-his-400000-ira-texas-keeps-its-bars-in-a-vault-and-his-home-safe-makes-every-dollar-taxable/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:28:14+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Gold Has No CEO, No Earnings and No Dividend. Here’s Why Retirees Still Buy It",
+     "url": "https://247wallst.com/personal-finance/2026/12/12/gold-has-no-ceo-no-earnings-and-no-dividend-heres-why-retirees-still-buy-it/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T15:00:51+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "‘I Put $50,000 Into Gold in 2019. It Hit $173,500 in January and Fell to $118,300 This Week,’ Says a 71-Year-Old Retiree Weighing Whether to Sell",
+     "url": "https://247wallst.com/personal-finance/2026/12/11/i-put-50000-into-gold-in-2019-it-hit-173500-in-january-and-fell-to-118300-this-week-says-a-71-year-old-retiree-weighing-whether-to-sell/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-11T23:41:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "SILVER": {
+   "status": "nimic nou",
+   "ticker": "SLV",
+   "items": []
+  },
+  "CRUDE_OIL": {
+   "status": "nimic nou",
+   "ticker": "USO",
+   "items": []
+  },
+  "BITCOIN": {
+   "status": "ok",
+   "ticker": "BTC-USD",
+   "items": [
+    {
+     "title": "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/prediction-could-10000-xrp-be-worth-100000-by-2035/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T21:27:28+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Prediction: What Could $2,000 in Bitcoin Be Worth by 2030?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/prediction-what-could-2000-in-bitcoin-be-worth-by-2030/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T21:07:28+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
+     "url": "https://beincrypto.com/kashkari-ai-bubble-crypto-use-case/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+     "source": "beincrypto.com",
+     "published": "2026-12-13T20:55:51+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Could Japan’s Next Interest Rate Hike Derail Bitcoin’s Recovery?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/could-japans-next-interest-rate-hike-derail-bitcoins-recovery/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:57:37+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Can You Exchange XRP for Tokenized Nvidia and Tesla Shares?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/can-you-exchange-xrp-for-tokenized-nvidia-and-tesla-shares/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:19:31+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Why Does Trump Media Keep Sending Bitcoin to Binance? Is It Selling to Cover Debt?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/why-does-trump-media-keep-sending-bitcoin-to-binance-is-it-selling-to-cover-debt/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:01:48+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "GameStop confirms full Bitcoin exit in Q3 filing: 3,858 BTC sold for $328.7M",
+     "url": "https://cryptonews.com/news/gamestop-bitcoin-exit-q3-filing/?.tsrc=rss",
+     "source": "cryptonews.com",
+     "published": "2026-12-13T16:44:37+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "‘It always comes back’: Bitcoin’s crash wiped out one investor's $425,000 savings. The brutal reality of leverage",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/always-comes-back-bitcoin-crash-140000225.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T14:00:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "ETHEREUM": {
+   "status": "ok",
+   "ticker": "ETH-USD",
+   "items": [
+    {
+     "title": "Can You Exchange XRP for Tokenized Nvidia and Tesla Shares?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/can-you-exchange-xrp-for-tokenized-nvidia-and-tesla-shares/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:19:31+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Ethereum Co-Founder Buterin Stakes Personal Net Worth On Ethereum Survival In AI 'Cybersecurity Apocalypse'",
+     "url": "https://www.ibtimes.com/vitalik-buterin-ethereum-ai-cybersecurity-threats-3810830?.tsrc=rss",
+     "source": "www.ibtimes.com",
+     "published": "2026-12-13T16:37:58+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Ethereum Targets Post-Quantum Security by Q1. Why Arca’s David Nage Says Speed Matters",
+     "url": "https://unchainedcrypto.com/ethereum-targets-post-quantum-security-by-q1-why-arcas-david-nage-says-speed-matters/?.tsrc=rss",
+     "source": "unchainedcrypto.com",
+     "published": "2026-12-13T12:00:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Coinbase lifts crypto borrowing caps to $15 million against Bitcoin",
+     "url": "https://www.coinspeaker.com/coinbase-raises-crypto-borrowing-limits-15m-bitcoin/?.tsrc=rss",
+     "source": "www.coinspeaker.com",
+     "published": "2026-12-13T10:31:20+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Prediction: 3 Cryptocurrencies That Will Be Worth More Than Ethereum 5 Years From Now",
+     "url": "https://www.fool.com/investing/2026/12/13/prediction-3-cryptocurrencies-that-will-be-worth-more-than-ethereum-5-years-from-now/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T10:25:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/xrps-support-at-0-73-what-could-break-it-and-what-is-sustaining-it/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T18:31:55+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "What Happened to XRP? How It Went From $3.65 to 78 Cents",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/what-happened-to-xrp-how-it-went-from-3-65-to-78-cents/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T16:49:39+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Bill Gates Says AI Can Break Bitcoin’s Encryption. Is He Right?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/bill-gates-says-ai-can-break-bitcoins-encryption-is-he-right/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T16:31:03+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "EURUSD": {
+   "status": "nimic nou",
+   "ticker": "EURUSD=X",
+   "items": []
+  },
+  "USDJPY": {
+   "status": "ok",
+   "ticker": "JPY=X",
+   "items": [
+    {
+     "title": "BC-Nikkei 225 Futures",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/bc-nikkei-225-futures-210017515.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T21:00:17+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Could Japan’s Next Interest Rate Hike Derail Bitcoin’s Recovery?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/could-japans-next-interest-rate-hike-derail-bitcoins-recovery/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:57:37+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "US10Y_NOTE": {
+   "status": "nimic nou",
+   "ticker": "IEF",
+   "items": []
+  },
+  "SOLANA": {
+   "status": "ok",
+   "ticker": "SOL-USD",
+   "items": [
+    {
+     "title": "Can You Exchange XRP for Tokenized Nvidia and Tesla Shares?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/can-you-exchange-xrp-for-tokenized-nvidia-and-tesla-shares/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:19:31+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Coinbase lifts crypto borrowing caps to $15 million against Bitcoin",
+     "url": "https://www.coinspeaker.com/coinbase-raises-crypto-borrowing-limits-15m-bitcoin/?.tsrc=rss",
+     "source": "www.coinspeaker.com",
+     "published": "2026-12-13T10:31:20+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/xrps-support-at-0-73-what-could-break-it-and-what-is-sustaining-it/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T18:31:55+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "What Happened to XRP? How It Went From $3.65 to 78 Cents",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/what-happened-to-xrp-how-it-went-from-3-65-to-78-cents/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T16:49:39+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Bill Gates Says AI Can Break Bitcoin’s Encryption. Is He Right?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/bill-gates-says-ai-can-break-bitcoins-encryption-is-he-right/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T16:31:03+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "What Is Mastercard (MA) Doing To Prepare Payments For The Quantum Era?",
+     "url": "https://finance.yahoo.com/technology/ai/articles/mastercard-ma-doing-prepare-payments-151351807.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T15:13:51+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "BNB": {
+   "status": "nimic nou",
+   "ticker": "BNB-USD",
+   "items": []
+  },
+  "XRP": {
+   "status": "ok",
+   "ticker": "XRP-USD",
+   "items": [
+    {
+     "title": "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/prediction-could-10000-xrp-be-worth-100000-by-2035/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T21:27:28+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Can You Exchange XRP for Tokenized Nvidia and Tesla Shares?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/13/can-you-exchange-xrp-for-tokenized-nvidia-and-tesla-shares/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T18:19:31+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "How Much XRP Would You Need to Become a Millionaire?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/how-much-xrp-would-you-need-to-become-a-millionaire/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T22:31:48+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/xrps-support-at-0-73-what-could-break-it-and-what-is-sustaining-it/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T18:31:55+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "What Happened to XRP? How It Went From $3.65 to 78 Cents",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/what-happened-to-xrp-how-it-went-from-3-65-to-78-cents/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T16:49:39+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "TRX": {
+   "status": "nimic nou",
+   "ticker": "TRX-USD",
+   "items": []
+  },
+  "DOGE": {
+   "status": "nimic nou",
+   "ticker": "DOGE-USD",
+   "items": []
+  },
+  "ADA": {
+   "status": "nimic nou",
+   "ticker": "ADA-USD",
+   "items": []
+  },
+  "LINK": {
+   "status": "nimic nou",
+   "ticker": "LINK-USD",
+   "items": []
+  },
+  "AVAX": {
+   "status": "nimic nou",
+   "ticker": "AVAX-USD",
+   "items": []
+  },
+  "XLM": {
+   "status": "nimic nou",
+   "ticker": "XLM-USD",
+   "items": []
+  },
+  "SUI": {
+   "status": "nimic nou",
+   "ticker": "SUI-USD",
+   "items": []
+  },
+  "SHIB": {
+   "status": "nimic nou",
+   "ticker": "SHIB-USD",
+   "items": []
+  },
+  "BCH": {
+   "status": "nimic nou",
+   "ticker": "BCH-USD",
+   "items": []
+  },
+  "LTC": {
+   "status": "nimic nou",
+   "ticker": "LTC-USD",
+   "items": []
+  },
+  "DOT": {
+   "status": "nimic nou",
+   "ticker": "DOT-USD",
+   "items": []
+  },
+  "HBAR": {
+   "status": "nimic nou",
+   "ticker": "HBAR-USD",
+   "items": []
+  },
+  "UNI": {
+   "status": "nimic nou",
+   "ticker": "UNI-USD",
+   "items": []
+  },
+  "PEPE": {
+   "status": "nimic nou",
+   "ticker": "PEPE-USD",
+   "items": []
+  },
+  "AAVE": {
+   "status": "nimic nou",
+   "ticker": "AAVE-USD",
+   "items": []
+  },
+  "NEAR": {
+   "status": "ok",
+   "ticker": "NEAR-USD",
+   "items": [
+    {
+     "title": "Crypto’s Quantum Crash Could Set Up Big Gains for These 3 Cryptocurrencies in 2027",
+     "url": "https://www.fool.com/investing/2026/12/13/crypto-s-quantum-crash-could-set-up-big-gains-for-these-3-cryptocurrencies-in-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T13:27:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Not Bitcoin. Not Ethereum. This Will Be the Top Cryptocurrency of 2027.",
+     "url": "https://www.fool.com/investing/2026/12/12/not-bitcoin-not-ethereum-this-will-be-the-top-cryptocurrency-of-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-12T11:18:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "ICP": {
+   "status": "nimic nou",
+   "ticker": "ICP-USD",
+   "items": []
+  },
+  "ETC": {
+   "status": "nimic nou",
+   "ticker": "ETC-USD",
+   "items": []
+  },
+  "APT": {
+   "status": "nimic nou",
+   "ticker": "APT-USD",
+   "items": []
+  },
+  "ONDO": {
+   "status": "ok",
+   "ticker": "ONDO-USD",
+   "items": [
+    {
+     "title": "UAE, Jersey and BVI Emerge as Top Tokenized ETF Issuer Hubs With $724.6M Growth",
+     "url": "https://coingape.com/block-of-fame/pulse/uae-jersey-and-bvi-emerge-as-top-tokenized-etf-issuer-hubs-with-724-6m-growth/?.tsrc=rss",
+     "source": "coingape.com",
+     "published": "2026-12-12T09:23:24+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "ATOM": {
+   "status": "nimic nou",
+   "ticker": "ATOM-USD",
+   "items": []
+  },
+  "POL": {
+   "status": "nimic nou",
+   "ticker": "POL-USD",
+   "items": []
+  },
+  "ARB": {
+   "status": "nimic nou",
+   "ticker": "ARB-USD",
+   "items": []
+  },
+  "FIL": {
+   "status": "nimic nou",
+   "ticker": "FIL-USD",
+   "items": []
+  },
+  "ALGO": {
+   "status": "nimic nou",
+   "ticker": "ALGO-USD",
+   "items": []
+  },
+  "VET": {
+   "status": "nimic nou",
+   "ticker": "VET-USD",
+   "items": []
+  },
+  "OP": {
+   "status": "nimic nou",
+   "ticker": "OP-USD",
+   "items": []
+  },
+  "INJ": {
+   "status": "nimic nou",
+   "ticker": "INJ-USD",
+   "items": []
+  },
+  "RENDER": {
+   "status": "nimic nou",
+   "ticker": "RENDER-USD",
+   "items": []
+  },
+  "TAO": {
+   "status": "nimic nou",
+   "ticker": "TAO-USD",
+   "items": []
+  },
+  "FET": {
+   "status": "nimic nou",
+   "ticker": "FET-USD",
+   "items": []
+  },
+  "SEI": {
+   "status": "nimic nou",
+   "ticker": "SEI-USD",
+   "items": []
+  },
+  "STX": {
+   "status": "nimic nou",
+   "ticker": "STX-USD",
+   "items": []
+  },
+  "BONK": {
+   "status": "nimic nou",
+   "ticker": "BONK-USD",
+   "items": []
+  },
+  "WIF": {
+   "status": "nimic nou",
+   "ticker": "WIF-USD",
+   "items": []
+  },
+  "FLOKI": {
+   "status": "nimic nou",
+   "ticker": "FLOKI-USD",
+   "items": []
+  },
+  "TRUMP": {
+   "status": "nimic nou",
+   "ticker": "TRUMP-USD",
+   "items": []
+  },
+  "PENGU": {
+   "status": "nimic nou",
+   "ticker": "PENGU-USD",
+   "items": []
+  },
+  "ENA": {
+   "status": "ok",
+   "ticker": "ENA-USD",
+   "items": [
+    {
+     "title": "Arthur Hayes Loads Up On UNI, HYPE, ENA And ZEC After Fed's $10B Treasury Bill Move",
+     "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/arthur-hayes-loads-up-on-uni-hype-ena-and-zec-after-fed-s-10-b-treasury-bill-move/cN5q9NCR9zf?.tsrc=rss",
+     "source": "stocktwits.com",
+     "published": "2026-12-12T08:39:34+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "WLD": {
+   "status": "nimic nou",
+   "ticker": "WLD-USD",
+   "items": []
+  },
+  "JUP": {
+   "status": "nimic nou",
+   "ticker": "JUP-USD",
+   "items": []
+  },
+  "LDO": {
+   "status": "nimic nou",
+   "ticker": "LDO-USD",
+   "items": []
+  },
+  "CRV": {
+   "status": "nimic nou",
+   "ticker": "CRV-USD",
+   "items": []
+  },
+  "TIA": {
+   "status": "nimic nou",
+   "ticker": "TIA-USD",
+   "items": []
+  },
+  "RHEINMETALL": {
+   "status": "nimic nou",
+   "ticker": "RHM.DE",
+   "items": []
+  },
+  "HENSOLDT": {
+   "status": "nimic nou",
+   "ticker": "HAG.DE",
+   "items": []
+  },
+  "RENK": {
+   "status": "nimic nou",
+   "ticker": "R3NK.DE",
+   "items": []
+  },
+  "BAE": {
+   "status": "nimic nou",
+   "ticker": "BA.L",
+   "items": []
+  },
+  "THALES": {
+   "status": "nimic nou",
+   "ticker": "HO.PA",
+   "items": []
+  },
+  "LEONARDO": {
+   "status": "nimic nou",
+   "ticker": "LDO.MI",
+   "items": []
+  },
+  "SAAB": {
+   "status": "nimic nou",
+   "ticker": "SAAB-B.ST",
+   "items": []
+  },
+  "KONGSBERG": {
+   "status": "nimic nou",
+   "ticker": "KOG.OL",
+   "items": []
+  },
+  "LOCKHEED": {
+   "status": "ok",
+   "ticker": "LMT",
+   "items": [
+    {
+     "title": "What Is Lockheed Martin (LMT) Testing In Missile Defense And Space Welding?",
+     "url": "https://finance.yahoo.com/technology/articles/lockheed-martin-lmt-testing-missile-070638268.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T07:06:38+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "The Bet Lockheed Martin Holders Made",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/bet-lockheed-martin-holders-made-211235852.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T21:12:35+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "NORTHROP": {
+   "status": "ok",
+   "ticker": "NOC",
+   "items": [
+    {
+     "title": "Northrop Grumman (NOC) Stock Trades At A Discount To Fair Value",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/northrop-grumman-noc-stock-trades-070932465.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T07:09:32+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "RTX": {
+   "status": "nimic nou",
+   "ticker": "RTX",
+   "items": []
+  },
+  "GENERAL_DYNAMICS": {
+   "status": "ok",
+   "ticker": "GD",
+   "items": [
+    {
+     "title": "4 Industrial Dividend Stocks for the Week Ahead",
+     "url": "https://247wallst.com/investing/2026/12/13/4-industrial-dividend-stocks-for-the-week-ahead/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T17:00:51+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "L3Harris, General Dynamics, Lockheed Martin Land Over $15B In Pentagon Deals, But Shares Remain Flat – A Look At This Week’s Defense Contracts",
+     "url": "https://stocktwits.com/news-articles/markets/equity/l3-harris-general-dynamics-lockheed-martin-land-over-15-b-in-pentagon-deals-but-shares-remain-flat-a-look-at-this-week-s-defense-contracts/cN5qL6oR9z0?.tsrc=rss",
+     "source": "stocktwits.com",
+     "published": "2026-12-12T12:00:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "How Investors May Respond To General Dynamics Stock $5.354 Billion Abrams Contract",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/investors-may-respond-general-dynamics-081238253.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T08:12:38+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "What Does General Dynamics (GD) $5.35 Billion Abrams Contract Mean For Investors?",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/does-general-dynamics-gd-5-071215056.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T07:12:15+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "L3HARRIS": {
+   "status": "ok",
+   "ticker": "LHX",
+   "items": [
+    {
+     "title": "L3Harris Technologies Sees Missile Growth, but CEO Flags Risks to 2028 Goals",
+     "url": "https://www.marketbeat.com/instant-alerts/event-l3harris-technologies-sees-missile-growth-but-ceo-flags-risks-to-2028-goals-2026-12-12/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+     "source": "www.marketbeat.com",
+     "published": "2026-12-12T13:12:11+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "L3Harris, General Dynamics, Lockheed Martin Land Over $15B In Pentagon Deals, But Shares Remain Flat – A Look At This Week’s Defense Contracts",
+     "url": "https://stocktwits.com/news-articles/markets/equity/l3-harris-general-dynamics-lockheed-martin-land-over-15-b-in-pentagon-deals-but-shares-remain-flat-a-look-at-this-week-s-defense-contracts/cN5qL6oR9z0?.tsrc=rss",
+     "source": "stocktwits.com",
+     "published": "2026-12-12T12:00:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "L3Harris Technologies (LHX) Secures $300 Million Missile Supply Agreement",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/l3harris-technologies-lhx-secures-300-061745514.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T06:17:45+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "HUNTINGTON": {
+   "status": "nimic nou",
+   "ticker": "HII",
+   "items": []
+  },
+  "AAPL": {
+   "status": "ok",
+   "ticker": "AAPL",
+   "items": [
+    {
+     "title": "QUAL’s Quality Screen Left $52,380 of a $300,000 Position on the Table Against IVV Over 10 Years",
+     "url": "https://247wallst.com/investing/etf/2026/12/13/quals-quality-screen-left-52380-of-a-300000-position-on-the-table-against-ivv-over-10-years/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T21:33:48+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Elon Musk puts Apple, Google and Microsoft under a new spotlight",
+     "url": "https://www.thestreet.com/technology/elon-musk-puts-apple-google-and-microsoft-under-a-new-spotlight?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-13T17:47:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "If You Bought Jim Cramer’s Picks 1 Year Ago Today, Here’s What You’d Have",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/bought-jim-cramer-picks-1-172055805.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T17:20:55+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "3 Consumer-Related Stocks I'd Buy Now and Hold Through 2027",
+     "url": "https://www.fool.com/investing/2026/12/13/3-consumer-related-stocks-i-d-buy-now-and-hold-through-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T15:25:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Prediction: Alphabet Will Pass Apple as the World's Most Valuable Company by This Date",
+     "url": "https://www.fool.com/investing/2026/12/13/prediction-alphabet-will-pass-apple-as-the-worlds-most-valuable-company-by-this-date/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T14:26:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Meta’s Muse Is No. 1 “Across All 27 EU Countries.” Here’s What It Means for Meta’s Margins",
+     "url": "https://www.tikr.com/blog/metas-muse-is-no-1-across-all-27-eu-countries-heres-what-it-means-for-metas-margins?ref=yahoofinance&tlnk=yf-261213-749x62cw&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T14:05:35+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "This Will Be Apple's Stock Price by the End of 2027, According to Wall Street (Hint: It May Shock You)",
+     "url": "https://www.fool.com/investing/2026/12/13/apple-stock-price-end-2027-wall-street-hint-it-may-shock-you/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T14:05:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "3 Tech Giants to Buy in December and Hold for 20 Years",
+     "url": "https://www.fool.com/investing/2026/12/13/3-tech-giants-to-buy-in-december-and-hold-for-20-years/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T10:25:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "MSFT": {
+   "status": "ok",
+   "ticker": "MSFT",
+   "items": [
+    {
+     "title": "If a Crash Hits in 2027, These 2 AI Stocks Are the First I'd Buy",
+     "url": "https://www.fool.com/investing/2026/12/13/if-a-crash-hits-in-2027-these-2-ai-stocks-are-the-first-i-d-buy/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T20:23:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "IBM Stock And 2 AI Software Leaders Built for Stricter AI Safety Rules",
+     "url": "https://finance.yahoo.com/technology/ai/articles/ibm-stock-2-ai-software-190545243.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T19:05:45+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Nscale’s Pause Shows “the Era of Cheap Money Is Over,” Says Steve Eisman. Microsoft’s Nscale Deals Look Shakier",
+     "url": "https://www.tikr.com/blog/nscales-pause-shows-the-era-of-cheap-money-is-over-says-steve-eisman-microsofts-nscale-deals-look-shakier?ref=yahoofinance&tlnk=yf-261213-f39v9294&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T18:36:29+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Microsoft vs. Amazon: Which Cloud Computing Stock Will Outperform in 2027?",
+     "url": "https://www.fool.com/investing/2026/12/13/microsoft-vs-amazon-which-cloud-computing-stock-will-outperform-in-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T18:20:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Elon Musk puts Apple, Google and Microsoft under a new spotlight",
+     "url": "https://www.thestreet.com/technology/elon-musk-puts-apple-google-and-microsoft-under-a-new-spotlight?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-13T17:47:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Pinterest Slides After Wells Fargo Downgrade as ChatGPT Ads Double to $2 Billion",
+     "url": "https://www.tikr.com/blog/pinterest-slides-after-wells-fargo-downgrade-as-chatgpt-ads-double-to-2-billion?ref=yahoofinance&tlnk=yf-261213-p9496p8v&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T17:44:49+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Companies Delivered “10x or Even 50x Savings in the Cost per Token,” Says Microsoft’s AI CEO. Azure’s Margins Should Follow",
+     "url": "https://www.tikr.com/blog/companies-delivered-10x-or-even-50x-savings-in-the-cost-per-token-says-microsofts-ai-ceo-azures-margins-should-follow?ref=yahoofinance&tlnk=yf-261213-r8cr22pc&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T17:35:35+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "“92% of the Earnings Growth” Comes Through 20 Names, per Rick Rieder. Nvidia Carries the Index; Microsoft Pays",
+     "url": "https://www.tikr.com/blog/92-of-the-earnings-growth-comes-through-20-names-per-rick-rieder-nvidia-carries-the-index-microsoft-pays?ref=yahoofinance&tlnk=yf-261213-q46p386x&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T17:20:49+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "NVDA": {
+   "status": "ok",
+   "ticker": "NVDA",
+   "items": [
+    {
+     "title": "Dow Jones Futures Due For Damaged Market;Oracle, Micron Earnings Ahead",
+     "url": "https://finance.yahoo.com/m/c098a5d0-5f18-3ad3-9746-2afd63666f0d/dow-jones-futures-due-for.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T21:54:38+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Should McDonald's Stock Be Your First Dividend King for 2027?",
+     "url": "https://www.fool.com/investing/2026/12/13/should-mcdonalds-stock-be-your-first-dividend-king-for-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T21:50:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Where Will Ultra-High-Yield Enterprise Be a Decade From Now?",
+     "url": "https://www.fool.com/investing/2026/12/13/where-will-ultra-high-yield-enterprise-be-a-decade-from-now/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T21:50:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Opinion: The “Steroids of This AI Build-Out” Will Wear Off, per Jim Chanos. Can Nvidia’s Profits Hold?",
+     "url": "https://www.tikr.com/blog/opinion-the-steroids-of-this-ai-build-out-will-wear-off-per-jim-chanos-can-nvidias-profits-hold?ref=yahoofinance&tlnk=yf-261213-7x52fpgm&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T21:36:27+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "“No AI Company Is Too Big to Fail,” Says Sen. Adam Schiff. CoreWeave and Oracle Shouldn’t Count on Washington",
+     "url": "https://www.tikr.com/blog/no-ai-company-is-too-big-to-fail-says-sen-adam-schiff-coreweave-and-oracle-shouldnt-count-on-washington?ref=yahoofinance&tlnk=yf-261213-gmfw9fm2&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T21:35:28+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Cathie Wood Keeps Selling Nvidia as Stock Gives Back Its 31% Huang Rally",
+     "url": "https://beincrypto.com/cathie-wood-ark-nvidia-sale-round-trip/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+     "source": "beincrypto.com",
+     "published": "2026-12-13T21:29:15+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Stock Futures Poised to Trade Ahead of Oracle, Micron Earnings",
+     "url": "https://finance.yahoo.com/m/cb3d07fb-f643-30da-9117-f21890cff1fe/stock-futures-poised-to-trade.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T20:37:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Hyperscalers “Are Going to Spend $1.2 Trillion” Next Year, per a CNBC Guest. JPMorgan Says $1.7 Trillion. Who’s Right?",
+     "url": "https://www.tikr.com/blog/hyperscalers-are-going-to-spend-1-2-trillion-next-year-per-a-cnbc-guest-jpmorgan-says-1-7-trillion-whos-right?ref=yahoofinance&tlnk=yf-261213-6q973vf3&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T20:36:44+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "GOOGL": {
+   "status": "ok",
+   "ticker": "GOOGL",
+   "items": [
+    {
+     "title": "Can Sergey Brin's Ex-Wife Get $33.5M for Their Malibu Home? Median Prices There Just Fell Nearly 30%",
+     "url": "https://finance.yahoo.com/real-estate/articles/sergey-brins-ex-wife-33-210007744.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T21:00:07+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Opinion: Alphabet Will “Do a Much Better Job to Monetize,” per Michael Nathanson. Meta Holders, Take Note",
+     "url": "https://www.tikr.com/blog/opinion-alphabet-will-do-a-much-better-job-to-monetize-per-michael-nathanson-meta-holders-take-note?ref=yahoofinance&tlnk=yf-261213-x2j9gqqr&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T17:52:45+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Elon Musk puts Apple, Google and Microsoft under a new spotlight",
+     "url": "https://www.thestreet.com/technology/elon-musk-puts-apple-google-and-microsoft-under-a-new-spotlight?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-13T17:47:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "“92% of the Earnings Growth” Comes Through 20 Names, per Rick Rieder. Nvidia Carries the Index; Microsoft Pays",
+     "url": "https://www.tikr.com/blog/92-of-the-earnings-growth-comes-through-20-names-per-rick-rieder-nvidia-carries-the-index-microsoft-pays?ref=yahoofinance&tlnk=yf-261213-q46p386x&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T17:20:49+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "More Revenue, Not More 15s: Google’s Sandhu on Streaming’s Ad Load Puzzle",
+     "url": "https://www.beet.tv/2026/12/more-revenue-not-more-15s-googles-sandhu-on-streamings-ad-load-puzzle.html?.tsrc=rss",
+     "source": "www.beet.tv",
+     "published": "2026-12-13T16:48:07+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Alphabet vs. Meta Platforms: Which Artificial Intelligence Stock Is a Better Buy for 2027?",
+     "url": "https://www.fool.com/coverage/better-buy/2026/12/13/alphabet-vs-meta-platforms-which-artificial-intelligence-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T16:33:41+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Happy Holidays! Fuel prices are diving — for now",
+     "url": "https://www.thestreet.com/markets/happy-holidays-fuel-prices-are-diving-for-now?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-13T16:33:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Anthropic’s Dario Amodei “Has Achieved Regulatory Capture of Washington,” Says David Sacks. Anthropic Can Afford the Rules. Startups Can’t",
+     "url": "https://www.tikr.com/blog/anthropics-dario-amodei-has-achieved-regulatory-capture-of-washington-says-david-sacks-anthropic-can-afford-the-rules-startups-cant?ref=yahoofinance&tlnk=yf-261213-mh8p9hrx&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T15:50:08+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "AMZN": {
+   "status": "ok",
+   "ticker": "AMZN",
+   "items": [
+    {
+     "title": "Hyperscalers “Are Going to Spend $1.2 Trillion” Next Year, per a CNBC Guest. JPMorgan Says $1.7 Trillion. Who’s Right?",
+     "url": "https://www.tikr.com/blog/hyperscalers-are-going-to-spend-1-2-trillion-next-year-per-a-cnbc-guest-jpmorgan-says-1-7-trillion-whos-right?ref=yahoofinance&tlnk=yf-261213-6q973vf3&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T20:36:44+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Warren Buffett Bought Visa 15 Years Ago and Sold All Of It This Year – $5,000 Invested Then is Now Worth This",
+     "url": "https://247wallst.com/investing/2026/12/13/warren-buffett-bought-visa-15-years-ago-and-sold-all-of-it-this-year-5000-invested-then-is-now-worth-this/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T20:20:38+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "$10,000 Invested in Costco Stock 5 Years Ago Beat Amazon. Here’s the Better Buy for 2027.",
+     "url": "https://www.fool.com/investing/2026/12/13/usd10-000-invested-in-costco-stock-5-years-ago-beat-amazon-here-s-the-better-buy-for-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T19:05:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Microsoft vs. Amazon: Which Cloud Computing Stock Will Outperform in 2027?",
+     "url": "https://www.fool.com/investing/2026/12/13/microsoft-vs-amazon-which-cloud-computing-stock-will-outperform-in-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T18:20:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "“92% of the Earnings Growth” Comes Through 20 Names, per Rick Rieder. Nvidia Carries the Index; Microsoft Pays",
+     "url": "https://www.tikr.com/blog/92-of-the-earnings-growth-comes-through-20-names-per-rick-rieder-nvidia-carries-the-index-microsoft-pays?ref=yahoofinance&tlnk=yf-261213-q46p386x&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T17:20:49+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Amazon.com (AMZN) Eyes 2027 AI Gadgets While Pushing Back On New AI Rules",
+     "url": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-eyes-2027-170925808.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T17:09:25+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "MacKenzie Scott Gave a Phoenix Museum $20M, No Strings Attached. Her Giving Now Tops $26 Billion",
+     "url": "https://finance.yahoo.com/media-advertising/articles/mackenzie-scott-gave-phoenix-museum-170006448.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T17:00:06+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Jefferies Rates SpaceX a Buy With a $210 Target. Is SpaceX’s Selloff Overdone?",
+     "url": "https://www.tikr.com/blog/jefferies-rates-spacex-a-buy-with-a-210-target-is-spacexs-selloff-overdone?ref=yahoofinance&tlnk=yf-261213-gw97qwj9&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T16:05:58+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "WMT": {
+   "status": "ok",
+   "ticker": "WMT",
+   "items": [
+    {
+     "title": "Synchrony Financial Sees Path to Double-Digit EPS Growth in 2027 as Consumers Hold Up",
+     "url": "https://www.marketbeat.com/instant-alerts/event-synchrony-financial-sees-path-to-double-digit-eps-growth-in-2027-as-consumers-hold-up-2026-12-13/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+     "source": "www.marketbeat.com",
+     "published": "2026-12-13T21:12:10+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Home Depot vs. Walmart: Which Stock Is the Better Buy in December?",
+     "url": "https://www.fool.com/investing/2026/12/13/home-depot-vs-walmart-which-stock-is-the-better-buy-in-december/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T19:50:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Lowe's and Walmart just fixed one of the worst parts of appliance shopping for consumers",
+     "url": "https://www.thestreet.com/retail/lowes-and-walmart-just-fixed-one-of-the-worst-parts-of-appliance-shopping-for-consumers?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-13T17:17:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Georgia woman, 34, accused of hitting multiple Walmarts in 1 day to abuse a self-checkout glitch for $7,130 in refunds",
+     "url": "https://finance.yahoo.com/small-business/articles/georgia-woman-34-accused-hitting-120000595.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T12:00:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Dollar General takes on Walmart, Amazon with new delivery service",
+     "url": "https://www.thestreet.com/retail/dollar-general-takes-on-walmart-amazon-with-new-delivery-service?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-12T16:17:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Bank of America names the ‘Cloud 9 haven’ stocks that are collectively up 23% this year — nearly 8x the S&P 500",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-names-cloud-9-160000076.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T16:00:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Walmart is winning the fight for your grocery money",
+     "url": "https://www.thestreet.com/investing/stocks/walmart-is-winning-the-fight-for-your-grocery-money?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-12T14:03:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Stephanie Link Says Don’t Sell Target After Goldman’s Downgrade",
+     "url": "https://247wallst.com/investing/2026/12/12/stephanie-link-says-dont-sell-target-after-goldmans-downgrade/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T12:17:32+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "KO": {
+   "status": "ok",
+   "ticker": "KO",
+   "items": [
+    {
+     "title": "A 58-Year-Old Will Buy Dividend Growth Stocks Now for Income at 67. Here’s What $300,000 Could Pay a Month by Then If the Raises Keep Coming",
+     "url": "https://247wallst.com/personal-finance/2026/12/13/a-58-year-old-will-buy-dividend-growth-stocks-now-for-income-at-67-heres-what-300000-could-pay-a-month-by-then-if-the-raises-keep-coming/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T20:04:45+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "3 Consumer-Related Stocks I'd Buy Now and Hold Through 2027",
+     "url": "https://www.fool.com/investing/2026/12/13/3-consumer-related-stocks-i-d-buy-now-and-hold-through-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T15:25:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Better Dividend Stock: Coca-Cola vs. Lowe’s",
+     "url": "https://www.tikr.com/blog/better-dividend-stock-coca-cola-vs-lowes?ref=yahoofinancedividend&tlnk=yf-261213-898rf2x6&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T11:36:55+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "If I Could Only Buy 1 Dividend Stock With $1,000 Before the End of the Year, This Would Be It",
+     "url": "https://www.fool.com/investing/2026/12/13/if-i-could-only-buy-1-dividend-stock-with-1000-before-the-end-of-the-year-this-would-be-it/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T10:04:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "These 4 Stocks Have Risen Since the Sell-Off Began. Here's What They Have in Common.",
+     "url": "https://www.fool.com/investing/2026/12/12/these-4-stocks-have-risen-since-the-sell-off-began-here-s-what-they-have-in-common/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T03:12:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "3 Dividend Stocks With Reliable Cash Flow for Uncertain Markets",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/3-dividend-stocks-reliable-cash-181320302.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T18:13:20+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "A Couple Wants $6,000 a Month From $1.2 Million. Here’s the Yield It Takes, and the Portfolio That Gets There Without Reaching for Junk",
+     "url": "https://247wallst.com/personal-finance/2026/12/12/a-couple-wants-6000-a-month-from-1-2-million-heres-the-yield-it-takes-and-the-portfolio-that-gets-there-without-reaching-for-junk/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T17:12:37+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Warren Buffett Paid $1.3 Billion for His Coca-Cola Shares. They Now Pay Berkshire About $848 Million a Year in Dividends",
+     "url": "https://247wallst.com/investing/2026/12/12/warren-buffett-paid-1-3-billion-for-his-coca-cola-shares-they-now-pay-berkshire-about-848-million-a-year-in-dividends/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T15:22:35+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "PG": {
+   "status": "ok",
+   "ticker": "PG",
+   "items": [
+    {
+     "title": "A 58-Year-Old Will Buy Dividend Growth Stocks Now for Income at 67. Here’s What $300,000 Could Pay a Month by Then If the Raises Keep Coming",
+     "url": "https://247wallst.com/personal-finance/2026/12/13/a-58-year-old-will-buy-dividend-growth-stocks-now-for-income-at-67-heres-what-300000-could-pay-a-month-by-then-if-the-raises-keep-coming/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T20:04:45+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Procter & Gamble Hit a 52-Week High in December. Is It Still a Buy?",
+     "url": "https://www.fool.com/investing/2026/12/13/procter-and-gamble-hit-a-52-week-high-in-december-is-it-still-a-buy/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T17:20:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Want Growing Dividend Income? Invest in These 4 Stocks That Raise Payouts Year After Year",
+     "url": "https://247wallst.com/investing/2026/12/13/want-growing-dividend-income-invest-in-these-4-stocks-that-raise-payouts-year-after-year/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T14:49:04+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Is Procter & Gamble (PG) Overvalued Following Its Cloud 9 Haven Label?",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/procter-gamble-pg-overvalued-following-181019982.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T18:10:19+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "A Couple Wants $6,000 a Month From $1.2 Million. Here’s the Yield It Takes, and the Portfolio That Gets There Without Reaching for Junk",
+     "url": "https://247wallst.com/personal-finance/2026/12/12/a-couple-wants-6000-a-month-from-1-2-million-heres-the-yield-it-takes-and-the-portfolio-that-gets-there-without-reaching-for-junk/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T17:12:37+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "A 67-Year-Old Will Wait Until 70 to Claim Social Security. Here’s the $450,000 Dividend Portfolio That Pays the Bills for the Three Years in Between",
+     "url": "https://247wallst.com/personal-finance/2026/12/12/a-67-year-old-will-wait-until-70-to-claim-social-security-heres-the-450000-dividend-portfolio-that-pays-the-bills-for-the-three-years-in-between/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T16:20:25+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Bank of America names the ‘Cloud 9 haven’ stocks that are collectively up 23% this year — nearly 8x the S&P 500",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-names-cloud-9-160000076.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T16:00:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "$500,000 in SCHD Pays About $1,230 a Month and Keeps the Shares. An Annuity Pays a 65-Year-Old $3,555 and Leaves Nothing. Here Is What Each Looks Like at 85",
+     "url": "https://247wallst.com/personal-finance/2026/12/11/500000-in-schd-pays-about-1230-a-month-and-keeps-the-shares-an-annuity-pays-a-65-year-old-3555-and-leaves-nothing-here-is-what-each-looks-like-at-85/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-11T23:01:40+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "JNJ": {
+   "status": "ok",
+   "ticker": "JNJ",
+   "items": [
+    {
+     "title": "A 58-Year-Old Will Buy Dividend Growth Stocks Now for Income at 67. Here’s What $300,000 Could Pay a Month by Then If the Raises Keep Coming",
+     "url": "https://247wallst.com/personal-finance/2026/12/13/a-58-year-old-will-buy-dividend-growth-stocks-now-for-income-at-67-heres-what-300000-could-pay-a-month-by-then-if-the-raises-keep-coming/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T20:04:45+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "I'm Putting My Next $1,000 Into This Pharma ETF",
+     "url": "https://www.fool.com/investing/2026/12/13/i-m-putting-my-next-usd1-000-into-this-pharma-etf/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T16:28:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Want Growing Dividend Income? Invest in These 4 Stocks That Raise Payouts Year After Year",
+     "url": "https://247wallst.com/investing/2026/12/13/want-growing-dividend-income-invest-in-these-4-stocks-that-raise-payouts-year-after-year/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T14:49:04+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Johnson & Johnson announces IMAAVY (nipocalimab-aahu) achieved and maintained hemoglobin improvements with a 60% steroid reduction through nearly one year in warm autoimmune hemolytic anemia",
+     "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-announces-imaavy-nipocalimab-140300868.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T14:03:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "5 Best Corporate Breakup Plays: Upcoming Stock Spinoffs in 2027",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-corporate-breakup-plays-031803738.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T03:18:03+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Should FDA Cancer Drug Approvals Require Action From Johnson & Johnson (JNJ) Investors?",
+     "url": "https://finance.yahoo.com/healthcare/articles/fda-cancer-drug-approvals-require-231318228.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T23:13:18+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "A Couple Wants $6,000 a Month From $1.2 Million. Here’s the Yield It Takes, and the Portfolio That Gets There Without Reaching for Junk",
+     "url": "https://247wallst.com/personal-finance/2026/12/12/a-couple-wants-6000-a-month-from-1-2-million-heres-the-yield-it-takes-and-the-portfolio-that-gets-there-without-reaching-for-junk/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T17:12:37+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "3 Dividend Stocks to Buy Before 2026 Ends",
+     "url": "https://www.fool.com/investing/2026/12/12/3-dividend-stocks-to-buy-before-2026-ends/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-12T16:35:02+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "UNH": {
+   "status": "ok",
+   "ticker": "UNH",
+   "items": [
+    {
+     "title": "Warren Buffett Bought Visa 15 Years Ago and Sold All Of It This Year – $5,000 Invested Then is Now Worth This",
+     "url": "https://247wallst.com/investing/2026/12/13/warren-buffett-bought-visa-15-years-ago-and-sold-all-of-it-this-year-5000-invested-then-is-now-worth-this/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T20:20:38+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "UnitedHealth Has Slumped Since July: Why Morgan Stanley Still Sees 55% Upside",
+     "url": "https://www.tikr.com/blog/unitedhealth-has-slumped-since-july-why-morgan-stanley-still-sees-55-upside?ref=yahoofinance&tlnk=yf-261212-9crgmx43&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-12T20:06:27+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "UnitedHealthcare Is Exiting 228 Counties for 2027 Medicare Advantage. She Ignores the Letter, Wakes Up January 1 With No Drug Plan, and Loses Her Medigap Window March 4",
+     "url": "https://247wallst.com/personal-finance/2026/12/12/unitedhealthcare-is-exiting-228-counties-for-2027-medicare-advantage-she-ignores-the-letter-wakes-up-january-1-with-no-drug-plan-and-loses-her-medigap-window-march-4/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T15:33:25+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Humana Targets $42 in 2028 Earnings as Medicare Advantage Growth Boosts Outlook",
+     "url": "https://www.marketbeat.com/instant-alerts/event-humana-targets-42-in-2028-earnings-as-medicare-advantage-growth-boosts-outlook-2026-12-11/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+     "source": "www.marketbeat.com",
+     "published": "2026-12-12T04:12:05+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "XOM": {
+   "status": "ok",
+   "ticker": "XOM",
+   "items": [
+    {
+     "title": "Oil Sinks and Exxon Mobil Falls 5%. A 68-Year-Old Who Bought 2,000 Shares the Day the Dow Replaced It With Salesforce Lost $17,000 and Is Still Up $225,000",
+     "url": "https://247wallst.com/investing/2026/12/12/oil-sinks-and-exxon-mobil-falls-5-a-68-year-old-who-bought-2000-shares-the-day-the-dow-replaced-it-with-salesforce-lost-17000-and-is-still-up-225000/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T02:47:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Exxon and Chevron Stock Just Had Their Worst Day Since the Tariff Crash",
+     "url": "https://247wallst.com/investing/2026/12/12/exxon-and-chevron-stock-just-had-their-worst-day-since-the-tariff-crash/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T15:27:28+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Dell, Nvidia, Chevron, United, GameStop, and More Stocks That Explain Today’s Market",
+     "url": "https://finance.yahoo.com/m/8d78dbcf-4694-33be-bd9c-01f415374d93/dell%2C-nvidia%2C-chevron%2C.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-11T22:26:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "CVX": {
+   "status": "ok",
+   "ticker": "CVX",
+   "items": [
+    {
+     "title": "Better Dividend Stock for Retirees: PepsiCo vs. Chevron",
+     "url": "https://www.tikr.com/blog/better-dividend-stock-for-retirees-pepsico-vs-chevron?ref=yahoofinancedividend&tlnk=yf-261212-r89rx7m2&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-12T20:06:16+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Warren Buffett First Bought Chevron When Oil Fell Below Zero – Here’s what $5,000 Invested Then is Worth",
+     "url": "https://247wallst.com/investing/2026/12/12/warren-buffett-first-bought-chevron-when-oil-fell-below-zero-heres-what-5000-invested-then-is-worth/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T19:49:13+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Chevron Is Up 31% in a Year. Morgan Stanley Still Sees More Upside",
+     "url": "https://www.tikr.com/blog/chevron-is-up-31-in-a-year-morgan-stanley-still-sees-more-upside?ref=yahoofinance&tlnk=yf-261212-rj74w6x4&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-12T17:36:32+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Exxon and Chevron Stock Just Had Their Worst Day Since the Tariff Crash",
+     "url": "https://247wallst.com/investing/2026/12/12/exxon-and-chevron-stock-just-had-their-worst-day-since-the-tariff-crash/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T15:27:28+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "“Lasting Improvements”? ExxonMobil Is Up 27% in 2026, but Oil Is Sliding. Take Profits, or Buy More?",
+     "url": "https://www.tikr.com/blog/lasting-improvements-exxonmobil-is-up-27-in-2026-but-oil-is-sliding-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261212-hv6m8rqq&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-12T13:50:57+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "General Mills vs. Chevron: Which Dividend Stock Pays You More in 10 Years?",
+     "url": "https://www.tikr.com/blog/general-mills-vs-chevron-which-dividend-stock-pays-you-more-in-10-years?ref=yahoofinancedividend&tlnk=yf-261212-4mcv9463&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-12T13:35:34+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "“Today’s Price Has Very Little to Do With Our Capital Plans”, Says Chevron’s CEO. Oil Just Hit Its Lowest Since August",
+     "url": "https://www.tikr.com/blog/todays-price-has-very-little-to-do-with-our-capital-plans-says-chevrons-ceo-oil-just-hit-its-lowest-since-august?ref=yahoofinance&tlnk=yf-261212-fhvv3jw9&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-12T03:33:33+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Dell, Nvidia, Chevron, United, GameStop, and More Stocks That Explain Today’s Market",
+     "url": "https://finance.yahoo.com/m/8d78dbcf-4694-33be-bd9c-01f415374d93/dell%2C-nvidia%2C-chevron%2C.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-11T22:26:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "JPM": {
+   "status": "ok",
+   "ticker": "JPM",
+   "items": [
+    {
+     "title": "Elon Musk and JPMorgan send blunt signal to Micron stock investors",
+     "url": "https://www.thestreet.com/investing/stocks/elon-musk-jpmorgan-blunt-signal-micron-stock-investors?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-13T21:33:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Her Credit Card’s Annual Fee Went Up, and She’s Ready to Cancel. Asking to Downgrade to a No-Fee Card Instead Can Keep Her Oldest Account Open and Her Credit Score Intact",
+     "url": "https://247wallst.com/personal-finance/2026/12/13/her-credit-cards-annual-fee-went-up-and-shes-ready-to-cancel-asking-to-downgrade-to-a-no-fee-card-instead-can-keep-her-oldest-account-open-and-her-credit-score-intact/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T20:48:57+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "REGENXBIO (RGNX) Stock Fair Value Falls After Analysts Trim Targets On Pipeline Updates",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/regenxbio-rgnx-stock-fair-value-190433690.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T19:04:33+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Citigroup Raised Its Dividend 12% This Year, but Its Stock Has Fallen 13% in a Month",
+     "url": "https://247wallst.com/investing/2026/12/13/citigroup-raised-its-dividend-12-this-year-but-its-stock-has-fallen-13-in-a-month/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T15:07:58+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "AI’s Leverage Sits “Outside of the Banking System This Time,” per Danny Moses. That Spares JPMorgan, Not CoreWeave",
+     "url": "https://www.tikr.com/blog/ais-leverage-sits-outside-of-the-banking-system-this-time-per-danny-moses-that-spares-jpmorgan-not-coreweave?ref=yahoofinance&tlnk=yf-261213-jv4gc37f&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T14:50:51+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Ex-Citadel trader put up to $140K of her savings into a $29 ‘dry shampoo for clothes.’ Four months in, she has $500K in sales",
+     "url": "https://finance.yahoo.com/small-business/articles/ex-citadel-trader-put-140k-102100801.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T10:21:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?",
+     "url": "https://www.fool.com/investing/2026/12/13/spacex-anthropic-or-nvidia-which-is-the-best-artificial-intelligence-ai-stock-to-buy-for-2027/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-13T07:47:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Jamie Dimon: JPMorgan Has “Walked Away From a Lot of Data Center Deals.” Its Bank-Stock Slump Looks Misplaced",
+     "url": "https://www.tikr.com/blog/jamie-dimon-jpmorgan-has-walked-away-from-a-lot-of-data-center-deals-its-bank-stock-slump-looks-misplaced?ref=yahoofinance&tlnk=yf-261213-pf2r5gx8&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T07:13:21+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "GS": {
+   "status": "ok",
+   "ticker": "GS",
+   "items": [
+    {
+     "title": "Goldman Sachs May Hire 10% Fewer Junior Bankers. Its President Says AI Agents ‘Will Be Our Robots’",
+     "url": "https://247wallst.com/investing/2026/12/13/goldman-sachs-may-hire-10-fewer-junior-bankers-its-president-says-ai-agents-will-be-our-robots/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T15:48:36+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Goldman Eyes Cutting Junior Banker Hires 10% on AI Savings. That’s Good News for Its Margins",
+     "url": "https://www.tikr.com/blog/goldman-eyes-cutting-junior-banker-hires-10-on-ai-savings-thats-good-news-for-its-margins?ref=yahoofinance&tlnk=yf-261213-wfwh65m2&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T15:06:14+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Private Equity Has 32,000 “Stranded Companies” Worth $3.8 Trillion, per Steve Eisman. Goldman and Morgan Stanley Need Those Exits",
+     "url": "https://www.tikr.com/blog/private-equity-has-32000-stranded-companies-worth-3-8-trillion-per-steve-eisman-goldman-and-morgan-stanley-need-those-exits?ref=yahoofinance&tlnk=yf-261213-mcjmqqh3&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T09:50:47+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "India’s $814 billion stock market rebound faces major tests in 2027",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/india-814-billion-stock-market-050218210.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-13T05:02:18+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Goldman Executive Says the AI Selloff Is “An Opportunity,” Not a Reason to Sell",
+     "url": "https://247wallst.com/investing/2026/12/12/goldman-executive-says-the-ai-selloff-is-an-opportunity-not-a-reason-to-sell/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T16:48:45+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Stephanie Link Says Don’t Sell Target After Goldman’s Downgrade",
+     "url": "https://247wallst.com/investing/2026/12/12/stephanie-link-says-dont-sell-target-after-goldmans-downgrade/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-12T12:17:32+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "GoodRx (GDRX) Stock Sees Fair Value Cut As Analysts Turn More Cautious",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/goodrx-gdrx-stock-sees-fair-121114682.html?.tsrc=rss",
+     "source": "finance.yahoo.com",
+     "published": "2026-12-12T12:11:14+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Hedge Funds Resume Global Equity Buying After Five Weeks as Short Covering Drives Inflows",
+     "url": "https://investorshub.advfn.com/market-news/article/41721/hedge-funds-resume-global-equity-buying-after-five-weeks-as-short-covering-drives-inflows?.tsrc=rss",
+     "source": "investorshub.advfn.com",
+     "published": "2026-12-12T11:59:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "CAT": {
+   "status": "ok",
+   "ticker": "CAT",
+   "items": [
+    {
+     "title": "4 Industrial Dividend Stocks for the Week Ahead",
+     "url": "https://247wallst.com/investing/2026/12/13/4-industrial-dividend-stocks-for-the-week-ahead/?.tsrc=rss",
+     "source": "247wallst.com",
+     "published": "2026-12-13T17:00:51+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Caterpillar Has Been “Cut in Half Almost Exactly” From Its High, per Mike Santoli. Is the AI Power Trade Over?",
+     "url": "https://www.tikr.com/blog/caterpillar-has-been-cut-in-half-almost-exactly-from-its-high-per-mike-santoli-is-the-ai-power-trade-over?ref=yahoofinance&tlnk=yf-261213-43hwmqp3&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-13T08:35:50+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Jim Cramer Thinks Nscale’s Caterpillar-Powered Campus “Will Get Done by a Real Hyperscaler.” Is Caterpillar’s 8% Drop Overdone?",
+     "url": "https://www.tikr.com/blog/jim-cramer-thinks-nscales-caterpillar-powered-campus-will-get-done-by-a-real-hyperscaler-is-caterpillars-8-drop-overdone?ref=yahoofinance&tlnk=yf-261213-52c532wg&.tsrc=rss",
+     "source": "www.tikr.com",
+     "published": "2026-12-12T06:57:54+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  },
+  "BA": {
+   "status": "ok",
+   "ticker": "BA",
+   "items": [
+    {
+     "title": "Southwest Is About to Get Its First 737 MAX 7 After Years of Delays. Here's Why That 1 Delivery Matters So Much for Boeing Stock.",
+     "url": "https://www.fool.com/investing/2026/12/12/southwest-is-about-to-get-its-first-737-max-7-after-years-of-delays-heres-why-that-1-delivery-matters-so-much-for-boeing-stock/?.tsrc=rss",
+     "source": "www.fool.com",
+     "published": "2026-12-12T09:26:01+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    },
+    {
+     "title": "Boeing begins sweeping layoffs, hundreds to stop working before Christmas",
+     "url": "https://www.thestreet.com/employment/boeing-begins-sweeping-layoffs-hundreds-to-stop-working-before-christmas?.tsrc=rss",
+     "source": "www.thestreet.com",
+     "published": "2026-12-11T23:33:00+00:00",
+     "collected": "2026-12-13T22:14:25.042632+00:00"
+    }
+   ]
+  }
+ }
+}

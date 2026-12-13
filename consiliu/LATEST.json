@@ -1,315 +1,30 @@
 {
-  "time": "2026-12-12T22:14:46.621086+00:00",
-  "settled_today": 87,
+  "time": "2026-12-13T22:14:34.185585+00:00",
+  "settled_today": 48,
   "markets": [
     {
       "market": "SP500",
-      "status": "incomplet",
-      "price": 705.2899780273438,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL"
-      ],
-      "weighted": "SELL",
-      "bot_signal": 0,
-      "cost_usd": "0.00082212585",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "știri",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "ok",
-        "items": 8,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.75,
-          "reasoning": "Prețul se află sub mediile mobile, MACD a făcut încrucișare bearish recentă, iar ADX arată un trend descendent puternic. Deși unii indicatori sunt supravânzuiți, contextul piețelor rămâne risk-off, făcând probabilă continuarea scăderii.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00082212585"
-        },
-        "grok": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "NASDAQ100",
-      "status": "incomplet",
-      "price": 640.5700073242188,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL"
-      ],
-      "weighted": "SELL",
-      "bot_signal": 0,
-      "cost_usd": "0.00060199152",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "știri",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "ok",
-        "items": 8,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.5,
-          "reasoning": "Trendul descendent cu preț sub mediile mobile și corelația cu alte piețe sugerează continuarea scăderii, însă MACD pozitiv indică o posibilă revenire pe termen scurt.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00060199152"
-        },
-        "grok": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "GOLD",
-      "status": "incomplet",
-      "price": 340.7900085449219,
-      "last_candle": "2026-12-11",
-      "decision": "HOLD",
-      "uncertain": true,
-      "lean": 0,
-      "reasons": [
-        "DeepSeek: HOLD"
-      ],
-      "weighted": "HOLD",
-      "bot_signal": 0,
-      "cost_usd": "0.00115887525",
-      "net": 0,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "neîntrebat",
-        "gemini": "neîntrebat",
-        "grok": "știri",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "ok",
-        "items": 6,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "claude": "DeepSeek nu a dat direcție",
-          "gemini": "DeepSeek nu a dat direcție"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "HOLD",
-          "confidence": 0.3,
-          "reasoning": "Indicatorii arată semnale contradictorii: MACD sugerează un momentum ascendent pe termen scurt, dar prețul se află la o rezistență Fibonacci și tendința pe termen mediu rămâne descendentă conform SMA50 și ADX.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00115887525"
-        },
-        "grok": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "claude": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "SILVER",
-      "status": "incomplet",
-      "price": 39.31999969482422,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL"
-      ],
-      "weighted": "SELL",
-      "bot_signal": 0,
-      "cost_usd": "0.00113933547",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "știri",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "ok",
-        "items": 3,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.55,
-          "reasoning": "Prețul este într-un trend descendent puternic (sub toate mediile mobile, ADX cu -DI dominant), iar contextul pieței este bearish (active riscante în scădere); deși MACD-ul a dat o încrucișare bullish recent, liniile rămân negative și prețul nu a depășit niveluri cheie de rezistență Fibonacci, sugerând că revenirea este slabă și corecția poate continua.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00113933547"
-        },
-        "grok": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "CRUDE_OIL",
@@ -379,237 +94,21 @@
     },
     {
       "market": "ADA",
-      "status": "incomplet",
-      "price": 0.1251,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL"
-      ],
-      "weighted": "SELL",
-      "bot_signal": -1,
-      "cost_usd": "0.00082295733",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "știri",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "ok",
-        "items": 1,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.65,
-          "reasoning": "Tendința este puternic descendentă (ADX 45, preț sub toate mediile mobile, context macro negativ) și regula contului indică vânzare. Deși RSI în zona supra-vândută și MACD a avut o recentă încrucișare bullish, presiunea vânzărilor domină în următoarele 5 zile.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00082295733"
-        },
-        "grok": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "LINK",
-      "status": "incomplet",
-      "price": 7.231,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL",
-        "levier 1.5×"
-      ],
-      "weighted": "SELL",
-      "bot_signal": -1,
-      "cost_usd": "0.00053484951",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "neîntrebat",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "nimic nou",
-        "items": 0,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "grok": "fără știri noi",
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.5,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.85,
-          "reasoning": "Prețul se află într-un trend descendent puternic confirmat de SMA, MACD, ADX și regula contului indică vânzare; RSI supravândut poate persista, iar suportul apropiat riscă să cedeze.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00053484951"
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "grok": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "AVAX",
-      "status": "incomplet",
-      "price": 5.684,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL"
-      ],
-      "weighted": "SELL",
-      "bot_signal": -1,
-      "cost_usd": "0.00080383329",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "neîntrebat",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "nimic nou",
-        "items": 0,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "grok": "fără știri noi",
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.65,
-          "reasoning": "Trend puternic descendent cu ADX 39 și preț sub mediile mobile; deși RSI aproape supravânzare și MACD a dat semnal de cumpărare, regula contului și contextul general sugerează continuarea scăderii.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00080383329"
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "grok": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "XLM",
@@ -721,160 +220,15 @@
     },
     {
       "market": "FIL",
-      "status": "incomplet",
-      "price": 0.3965,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL"
-      ],
-      "weighted": "SELL",
-      "bot_signal": -1,
-      "cost_usd": "0.00082150224",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "neîntrebat",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "nimic nou",
-        "items": 0,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "grok": "fără știri noi",
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.6,
-          "reasoning": "Prețul se află într-un trend descendent puternic, sub toate mediile mobile, cu ADX 61 și -DI dominant, iar regula contului indică vânzare. Deși RSI și Stochastic sunt supravândute, piața cripto mai largă este în scădere, ceea ce face probabilă continuarea trendului pe 5 zile.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00082150224"
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "grok": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "ALGO",
-      "status": "incomplet",
-      "price": 0.1023,
-      "last_candle": "2026-12-11",
-      "decision": "HOLD",
-      "uncertain": true,
-      "lean": 0,
-      "reasons": [
-        "DeepSeek: HOLD"
-      ],
-      "weighted": "HOLD",
-      "bot_signal": -1,
-      "cost_usd": "0.00107593512",
-      "net": 0,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "neîntrebat",
-        "gemini": "neîntrebat",
-        "grok": "neîntrebat",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "nimic nou",
-        "items": 0,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "grok": "fără știri noi",
-          "claude": "DeepSeek nu a dat direcție",
-          "gemini": "DeepSeek nu a dat direcție"
-        },
-        "events": 0
-      },
-      "leverage": 1.0,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "HOLD",
-          "confidence": 0.5,
-          "reasoning": "Indicatorii tehnici sunt mixți: trendul ADX și MACD sugerează creștere, dar regula contului indică vânzare, iar piața mai largă a scăzut puternic. ALGO a avut o performanță excepțională pe 20 de zile, dar apropierea de rezistența Fibonacci de 50% și incertitudinea macro recomandă prudență.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00107593512"
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "claude": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "grok": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "VET",
@@ -1022,82 +376,9 @@
     },
     {
       "market": "LEONARDO",
-      "status": "incomplet",
-      "price": 56.86000061035156,
-      "last_candle": "2026-12-11",
-      "decision": "SELL",
-      "uncertain": false,
-      "lean": -1,
-      "reasons": [
-        "DeepSeek: SELL",
-        "levier 1.5×"
-      ],
-      "weighted": "SELL",
-      "bot_signal": -1,
-      "cost_usd": "0.00077597871",
-      "net": -1,
-      "roles": {
-        "gpt": "a doua opinie",
-        "claude": "avocatul diavolului",
-        "gemini": "neîntrebat",
-        "grok": "neîntrebat",
-        "deepseek": "decide"
-      },
-      "review": null,
-      "news": {
-        "status": "nimic nou",
-        "items": 0,
-        "blocked_by": [],
-        "reduced_by": [],
-        "skipped": {
-          "grok": "fără știri noi",
-          "gemini": "fără evenimente cu impact mare"
-        },
-        "events": 0
-      },
-      "leverage": 1.5,
-      "agents": {
-        "deepseek": {
-          "status": "ok",
-          "vote": "SELL",
-          "confidence": 0.85,
-          "reasoning": "RSI extrem de 92, prețul la rezistența 57.63 și regimul contului indică vânzare, sugerând o corecție în perioada următoare.",
-          "model": "deepseek/deepseek-v4-pro",
-          "cost_usd": "0.00077597871"
-        },
-        "claude": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gpt": {
-          "status": "failed",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "gemini": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        },
-        "grok": {
-          "status": "neintrebat",
-          "vote": null,
-          "confidence": null,
-          "reasoning": null,
-          "model": null,
-          "cost_usd": null
-        }
-      }
+      "status": "fara_decizie",
+      "cost_usd": "0",
+      "error": "DeepSeek nu a răspuns (failed)"
     },
     {
       "market": "SAAB",
@@ -1276,26 +557,26 @@
     }
   },
   "comparison": {
-    "settled_decisions": 2695,
+    "settled_decisions": 2743,
     "council": {
-      "calls": 693,
-      "hit_rate": 0.784992784992785,
-      "mean_return_pct": 6.472327651303001
+      "calls": 741,
+      "hit_rate": 0.7543859649122807,
+      "mean_return_pct": 5.886900719354216
     },
     "lean": {
-      "calls": 2109,
-      "hit_rate": 0.6894262683736367,
-      "mean_return_pct": 4.537712777103906
+      "calls": 2157,
+      "hit_rate": 0.6810384793694947,
+      "mean_return_pct": 4.379650726750408
     },
     "bot": {
-      "calls": 2659,
-      "hit_rate": 0.6852200075216247,
-      "mean_return_pct": 4.26644166097184
+      "calls": 2707,
+      "hit_rate": 0.6786110084964906,
+      "mean_return_pct": 4.146544852776664
     },
     "always_long": {
-      "calls": 2695,
-      "hit_rate": 0.3209647495361781,
-      "mean_return_pct": -4.3903910653433
+      "calls": 2743,
+      "hit_rate": 0.32737878235508566,
+      "mean_return_pct": -4.268674550415125
     }
   },
   "performance": {
@@ -1306,14 +587,14 @@
         "mean_brier": 0.20194639423076854
       },
       "claude": {
-        "calls": 98,
-        "hit_rate": 0.9081632653061225,
-        "mean_brier": 0.22046734693877576
+        "calls": 100,
+        "hit_rate": 0.91,
+        "mean_brier": 0.22038700000000022
       },
       "gemini": {
-        "calls": 636,
-        "hit_rate": 0.7421383647798742,
-        "mean_brier": 0.2002221698113219
+        "calls": 666,
+        "hit_rate": 0.7237237237237237,
+        "mean_brier": 0.20696486486486604
       },
       "grok": {
         "calls": 666,
@@ -1321,9 +602,9 @@
         "mean_brier": 0.2083120120120121
       },
       "deepseek": {
-        "calls": 2004,
-        "hit_rate": 0.6841317365269461,
-        "mean_brier": 0.21770908183633095
+        "calls": 2052,
+        "hit_rate": 0.6754385964912281,
+        "mean_brier": 0.22355506822612453
       }
     },
     "weights": {
@@ -1334,8 +615,8 @@
       "deepseek": 0.2
     },
     "council": {
-      "calls": 693,
-      "hit_rate": 0.784992784992785
+      "calls": 741,
+      "hit_rate": 0.7543859649122807
     }
   },
   "no_data": []

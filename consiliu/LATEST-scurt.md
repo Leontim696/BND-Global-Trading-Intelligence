@@ -1,13 +1,13 @@
-# Consiliul AI în umbră (scurt), 2026-12-12 22:14 UTC
+# Consiliul AI în umbră (scurt), 2026-12-13 22:14 UTC
 
 Roluri azi: grok = știri, claude = avocatul diavolului, gpt = a doua opinie, gemini = evenimente economice.
 
 | Piață | Decizie | Înclinație | BUY | SELL | HOLD | Cost $ |
 |---|---|---|---:|---:|---:|---:|
-| SP500 | VINDE | vinde | 0 | 1 | 0 | 0.001 |
-| NASDAQ100 | VINDE | vinde | 0 | 1 | 0 | 0.001 |
-| GOLD | NU TRANZACȚIONA | – | 0 | 0 | 1 | 0.001 |
-| SILVER | VINDE | vinde | 0 | 1 | 0 | 0.001 |
+| SP500 | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
+| NASDAQ100 | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
+| GOLD | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
+| SILVER | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | CRUDE_OIL | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | BITCOIN | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | ETHEREUM | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
@@ -19,9 +19,9 @@ Roluri azi: grok = știri, claude = avocatul diavolului, gpt = a doua opinie, ge
 | XRP | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | TRX | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | DOGE | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
-| ADA | VINDE | vinde | 0 | 1 | 0 | 0.001 |
-| LINK | VINDE | vinde (levier 1.5×) | 0 | 1 | 0 | 0.001 |
-| AVAX | VINDE | vinde | 0 | 1 | 0 | 0.001 |
+| ADA | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
+| LINK | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
+| AVAX | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | XLM | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | SUI | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | SHIB | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
@@ -40,8 +40,8 @@ Roluri azi: grok = știri, claude = avocatul diavolului, gpt = a doua opinie, ge
 | ATOM | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | POL | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | ARB | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
-| FIL | VINDE | vinde | 0 | 1 | 0 | 0.001 |
-| ALGO | NU TRANZACȚIONA | – | 0 | 0 | 1 | 0.001 |
+| FIL | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
+| ALGO | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | VET | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | OP | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | INJ | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
@@ -66,7 +66,7 @@ Roluri azi: grok = știri, claude = avocatul diavolului, gpt = a doua opinie, ge
 | RENK | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | BAE | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | THALES | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
-| LEONARDO | VINDE | vinde (levier 1.5×) | 0 | 1 | 0 | 0.001 |
+| LEONARDO | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | SAAB | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | KONGSBERG | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | LOCKHEED | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
@@ -92,4 +92,4 @@ Roluri azi: grok = știri, claude = avocatul diavolului, gpt = a doua opinie, ge
 | CAT | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 | BA | fără decizie (DeepSeek nu a răspuns (failed)) | | | | | 0.000 |
 
-Cost total: **0.009 $**. Motivele fiecărui agent sunt în raportul complet.
+Cost total: **0.000 $**. Motivele fiecărui agent sunt în raportul complet.
