@@ -1,8 +1,8 @@
 # Jurnalul zilnic al testului DeepSeek + roluri
 
-Fereastra 2026-12-03 – 2026-12-13 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
+Fereastra 2026-12-03 – 2026-12-14 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
 
-**Total DeepSeek: +277.35 $**; zile pe plus 5, pe minus 4; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
+**Total DeepSeek: +235.68 $**; zile pe plus 5, pe minus 5; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
 
 Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată, deci mișcările lui apar de obicei cu o zi după cele ale lui DeepSeek din tabel.
 
@@ -20,18 +20,30 @@ Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată
 | 2026-12-10 | +247.20 $ | +281.68 $ | 71 | 23 | 26 | 0 | 21 | 12 305.36 $ | -86.18 $ |
 | 2026-12-11 | -38.33 $ | +243.35 $ | 74 | 11 | 8 | 0 | 6 | 12 414.32 $ | +108.96 $ |
 | 2026-12-12 | +34.00 $ | +277.35 $ | 72 | 3 | 5 | 0 | 2 | 12 443.76 $ | +29.44 $ |
-| 2026-12-13 | +0.00 $ | +277.35 $ | 72 | 0 | 0 | 0 | 0 | 12 452.43 $ | +8.66 $ |
+| 2026-12-13 | -41.67 $ | +235.68 $ | 72 | 0 | 0 | 0 | 0 | 12 452.43 $ | +8.66 $ |
+| 2026-12-14 | +0.00 $ | +235.68 $ | 72 | 0 | 0 | 0 | 0 | 12 423.76 $ | -28.67 $ |
 
-## 2026-12-13
+## 2026-12-14
 
-**DeepSeek: +0.00 $** în ziua asta (cumulat +277.35 $); 72 poziții ținute la final de zi, expunere 8 227 $.
+**DeepSeek: +0.00 $** în ziua asta (cumulat +235.68 $); 72 poziții ținute la final de zi, expunere 8 272 $.
 
-**Contul unic:** 12 452.43 $ (+8.66 $, +0.07%).
+**Contul unic:** 12 423.76 $ (-28.67 $, -0.23%).
 
 Ce s-a întâmplat:
 - Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
 - Cele mai mari câștiguri: –.
 - Cele mai mari pierderi: –.
+
+## 2026-12-13
+
+**DeepSeek: -41.67 $** în ziua asta (cumulat +235.68 $); 72 poziții ținute la final de zi, expunere 8 272 $.
+
+**Contul unic:** 12 452.43 $ (+8.66 $, +0.07%).
+
+Ce s-a întâmplat:
+- Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
+- Cele mai mari câștiguri: ATOM +3.12 $, TIA +1.40 $, NEAR +1.29 $.
+- Cele mai mari pierderi: ETC -6.75 $, UNI -4.64 $, ENA -3.55 $.
 
 ## 2026-12-12
 
