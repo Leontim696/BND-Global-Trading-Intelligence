@@ -1,55 +1,55 @@
 {
- "time": "2026-12-13T10:19+00:00",
+ "time": "2026-12-14T11:00+00:00",
  "sources": {
   "deribit_dvol_BTC": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-13"
+   "last": "2026-12-14"
   },
   "deribit_optiuni_BTC": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-13"
+   "last": "2026-12-14"
   },
   "deribit_dvol_ETH": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-13"
+   "last": "2026-12-14"
   },
   "deribit_optiuni_ETH": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-13"
+   "last": "2026-12-14"
   },
   "pozitionare_BITCOIN": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-12"
+   "last": "2026-12-13"
   },
   "pozitionare_ETHEREUM": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-12"
+   "last": "2026-12-13"
   },
   "pozitionare_SOLANA": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-12"
+   "last": "2026-12-13"
   },
   "pozitionare_XRP": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-12"
+   "last": "2026-12-13"
   },
   "pozitionare_BNB": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-12"
+   "last": "2026-12-13"
   },
   "pozitionare_DOGE": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-12"
+   "last": "2026-12-13"
   },
   "cot_GOLD": {
    "ok": true,
@@ -129,12 +129,12 @@
   "defi_stablecoins": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-13"
+   "last": "2026-12-14"
   },
   "defi_tvl": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-13"
+   "last": "2026-12-14"
   }
  }
 }

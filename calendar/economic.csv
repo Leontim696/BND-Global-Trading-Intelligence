@@ -697,6 +697,8 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-14T00:01+00:00|GBP|Rightmove HPI m/m,2026-12-14T00:01+00:00,GBP,Rightmove HPI m/m,Low,,-1.8%
 2026-12-14T04:30+00:00|JPY|Revised Industrial Production m/m,2026-12-14T04:30+00:00,JPY,Revised Industrial Production m/m,Low,-1.6%,-1.6%
 2026-12-14T08:00+00:00|CHF|SECO Consumer Climate,2026-12-14T08:00+00:00,CHF,SECO Consumer Climate,Low,-40,-45
+2026-12-14T09:02+00:00|CNY|M2 Money Supply y/y,2026-12-14T09:02+00:00,CNY,M2 Money Supply y/y,Low,7.1%,7.1%
+2026-12-14T09:02+00:00|CNY|New Loans,2026-12-14T09:02+00:00,CNY,New Loans,Low,220B,-100B
 2026-12-14T09:03+00:00|CNY|M2 Money Supply y/y,2026-12-14T09:03+00:00,CNY,M2 Money Supply y/y,Low,7.1%,7.1%
 2026-12-14T09:03+00:00|CNY|New Loans,2026-12-14T09:03+00:00,CNY,New Loans,Low,220B,-100B
 2026-12-14T13:30+00:00|CAD|CPI m/m,2026-12-14T13:30+00:00,CAD,CPI m/m,High,-0.4%,0.2%
