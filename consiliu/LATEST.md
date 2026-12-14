@@ -1,4 +1,4 @@
-# Consiliul AI în umbră, 2026-12-13 22:14 UTC
+# Consiliul AI în umbră, 2026-12-14 22:15 UTC
 
 Cei 5 agenți votează independent; **nu se tranzacționează nimic**, doar notăm și comparăm după 5 zile.
 
@@ -98,10 +98,10 @@ Cost total azi: **0.000 $**.
 
 | | Apeluri | Au ieșit bine | Câștig mediu pe apel |
 |---|---:|---:|---:|
-| Consiliul AI (majoritate clară) | 741 | 75% | +5.89% |
-| Înclinația consiliului (fără voturile HOLD) | 2157 | 68% | +4.38% |
-| Regula simplă a botului | 2707 | 68% | +4.15% |
-| Doar cumpără | 2743 | 33% | -4.27% |
+| Consiliul AI (majoritate clară) | 785 | 75% | +5.70% |
+| Înclinația consiliului (fără voturile HOLD) | 2201 | 68% | +4.34% |
+| Regula simplă a botului | 2752 | 68% | +4.11% |
+| Doar cumpără | 2789 | 33% | -4.24% |
 
 _Câștigul mediu e mișcarea prețului în direcția aleasă, fără costuri. Cu puține decizii, diferențele pot fi noroc._
 
@@ -110,7 +110,7 @@ _Câștigul mediu e mișcarea prețului în direcția aleasă, fără costuri. C
 | Agent | Păreri | Au ieșit bine | Eroare medie (Brier) |
 |---|---:|---:|---:|
 | gpt | 832 | 79% | 0.20 |
-| claude | 100 | 91% | 0.22 |
-| gemini | 666 | 72% | 0.21 |
-| grok | 666 | 80% | 0.21 |
-| deepseek | 2052 | 68% | 0.22 |
+| claude | 105 | 90% | 0.22 |
+| gemini | 698 | 72% | 0.21 |
+| grok | 667 | 80% | 0.21 |
+| deepseek | 2096 | 68% | 0.22 |
