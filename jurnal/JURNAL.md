@@ -1,8 +1,8 @@
 # Jurnalul zilnic al testului DeepSeek + roluri
 
-Fereastra 2026-12-03 – 2026-12-14 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
+Fereastra 2026-12-03 – 2026-12-15 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
 
-**Total DeepSeek: +235.68 $**; zile pe plus 5, pe minus 5; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
+**Total DeepSeek: +465.77 $**; zile pe plus 6, pe minus 5; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
 
 Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată, deci mișcările lui apar de obicei cu o zi după cele ale lui DeepSeek din tabel.
 
@@ -21,18 +21,45 @@ Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată
 | 2026-12-11 | -38.33 $ | +243.35 $ | 74 | 11 | 8 | 0 | 6 | 12 414.32 $ | +108.96 $ |
 | 2026-12-12 | +34.00 $ | +277.35 $ | 72 | 3 | 5 | 0 | 2 | 12 443.76 $ | +29.44 $ |
 | 2026-12-13 | -41.67 $ | +235.68 $ | 72 | 0 | 0 | 0 | 0 | 12 452.43 $ | +8.66 $ |
-| 2026-12-14 | +0.00 $ | +235.68 $ | 72 | 0 | 0 | 0 | 0 | 12 423.76 $ | -28.67 $ |
+| 2026-12-14 | +230.08 $ | +465.77 $ | 72 | 0 | 0 | 0 | 0 | 12 423.76 $ | -28.67 $ |
+| 2026-12-15 | +0.00 $ | +465.77 $ | 72 | 0 | 0 | 0 | 0 | 12 533.09 $ | +109.33 $ |
 
-## 2026-12-14
+## 2026-12-15
 
-**DeepSeek: +0.00 $** în ziua asta (cumulat +235.68 $); 72 poziții ținute la final de zi, expunere 8 272 $.
+**DeepSeek: +0.00 $** în ziua asta (cumulat +465.77 $); 72 poziții ținute la final de zi, expunere 8 023 $.
 
-**Contul unic:** 12 423.76 $ (-28.67 $, -0.23%).
+**Contul unic:** 12 533.09 $ (+109.33 $, +0.88%).
 
 Ce s-a întâmplat:
 - Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
 - Cele mai mari câștiguri: –.
 - Cele mai mari pierderi: –.
+
+## 2026-12-14
+
+**DeepSeek: +230.08 $** în ziua asta (cumulat +465.77 $); 72 poziții ținute la final de zi, expunere 8 023 $.
+
+**Contul unic:** 12 423.76 $ (-28.67 $, -0.23%).
+
+Ce s-a întâmplat:
+- Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
+- Cele mai mari câștiguri: WIF +12.40 $, FET +9.03 $, PENGU +8.53 $.
+- Cele mai mari pierderi: NEAR -8.22 $, MSFT -2.60 $, NORTHROP -1.02 $.
+
+Execuții în contul unic (10, ordinele date în seara precedentă):
+
+| Piață | Sens | Cantitate | Preț | Valoare | Comision | Semnalul lui DeepSeek |
+|---|---|---:|---:|---:|---:|---:|
+| BCH | cumpără | 0.411675 | 186.7 | 76.86 $ | 0.08 $ | -1 |
+| CVX | vinde | 0.911863 | 198.7 | 181.18 $ | 0.04 $ | +0 |
+| GOLD | cumpără | 0.233061 | 338.6 | 78.92 $ | 0.01 $ | +0 |
+| MSFT | vinde | 0.184889 | 435.2 | 80.47 $ | 0.02 $ | +1 |
+| NASDAQ100 | cumpără | 0.103485 | 641.6 | 66.40 $ | 0.00 $ | -1 |
+| SILVER | cumpără | 1.11935 | 38.54 | 43.14 $ | 0.00 $ | -1 |
+| SP500 | cumpără | 0.344145 | 707.6 | 243.52 $ | 0.01 $ | -1 |
+| THALES | cumpără | 1.43073 | 270.5 | 386.98 $ | 0.08 $ | -1.5 |
+| USDCAD | cumpără | 722.461 | 1.438 | 1 038.83 $ | 0.02 $ | – |
+| XOM | vinde | 1.11978 | 153 | 171.28 $ | 0.03 $ | +0 |
 
 ## 2026-12-13
 
