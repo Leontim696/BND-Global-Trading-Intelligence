@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-14T22:15:23.364450+00:00",
-  "settled_today": 48,
+  "time": "2026-12-15T22:16:31.366592+00:00",
+  "settled_today": 150,
   "markets": [
     {
       "market": "SP500",
@@ -536,8 +536,8 @@
     "values": {
       "grok": {
         "rol": "stiri",
-        "valoare": 0.0,
-        "evenimente": 0
+        "valoare": 0.049137227140121364,
+        "evenimente": 2
       },
       "claude": {
         "rol": "avocatul_diavolului",
@@ -557,26 +557,26 @@
     }
   },
   "comparison": {
-    "settled_decisions": 2789,
+    "settled_decisions": 2939,
     "council": {
-      "calls": 785,
-      "hit_rate": 0.7503184713375797,
-      "mean_return_pct": 5.6990401552363465
+      "calls": 903,
+      "hit_rate": 0.7475083056478405,
+      "mean_return_pct": 5.327367018762714
     },
     "lean": {
-      "calls": 2201,
-      "hit_rate": 0.6810540663334848,
-      "mean_return_pct": 4.342780420908536
+      "calls": 2328,
+      "hit_rate": 0.6817010309278351,
+      "mean_return_pct": 4.2432649428023135
     },
     "bot": {
-      "calls": 2752,
-      "hit_rate": 0.6776889534883721,
-      "mean_return_pct": 4.1078599121840735
+      "calls": 2860,
+      "hit_rate": 0.6755244755244755,
+      "mean_return_pct": 4.023606170344167
     },
     "always_long": {
-      "calls": 2789,
-      "hit_rate": 0.3269989243456436,
-      "mean_return_pct": -4.244672674226178
+      "calls": 2939,
+      "hit_rate": 0.32255869343314053,
+      "mean_return_pct": -4.205277895683171
     }
   },
   "performance": {
@@ -587,24 +587,24 @@
         "mean_brier": 0.20194639423076854
       },
       "claude": {
-        "calls": 105,
-        "hit_rate": 0.8952380952380953,
-        "mean_brier": 0.22270571428571448
+        "calls": 109,
+        "hit_rate": 0.8990825688073395,
+        "mean_brier": 0.22247614678899102
       },
       "gemini": {
-        "calls": 698,
-        "hit_rate": 0.7249283667621776,
-        "mean_brier": 0.20598409742120447
+        "calls": 777,
+        "hit_rate": 0.7142857142857143,
+        "mean_brier": 0.20837258687258775
       },
       "grok": {
-        "calls": 667,
-        "hit_rate": 0.800599700149925,
-        "mean_brier": 0.2085040479760121
+        "calls": 674,
+        "hit_rate": 0.798219584569733,
+        "mean_brier": 0.20869406528189918
       },
       "deepseek": {
-        "calls": 2096,
-        "hit_rate": 0.6755725190839694,
-        "mean_brier": 0.22372600190840042
+        "calls": 2216,
+        "hit_rate": 0.677797833935018,
+        "mean_brier": 0.22219490072202505
       }
     },
     "weights": {
@@ -615,8 +615,8 @@
       "deepseek": 0.2
     },
     "council": {
-      "calls": 785,
-      "hit_rate": 0.7503184713375797
+      "calls": 903,
+      "hit_rate": 0.7475083056478405
     }
   },
   "no_data": []
