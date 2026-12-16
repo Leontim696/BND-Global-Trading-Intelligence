@@ -1,9 +1,9 @@
 {
   "outcome": "ok",
   "tokens_checked": 100,
-  "wallets_with_hits": 57,
-  "candidates": 57,
-  "validated": 0,
+  "wallets_with_hits": 101,
+  "candidates": 101,
+  "validated": 3,
   "insufficient": 1,
   "rate_limited": 0,
   "aborted": false,
