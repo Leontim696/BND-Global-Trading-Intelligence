@@ -749,6 +749,7 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-15T23:30+00:00|AUD|MI Leading Index m/m,2026-12-15T23:30+00:00,AUD,MI Leading Index m/m,Low,,0.0%
 2026-12-15T23:50+00:00|JPY|Core Machinery Orders m/m,2026-12-15T23:50+00:00,JPY,Core Machinery Orders m/m,Low,1.6%,-0.3%
 2026-12-15T23:50+00:00|JPY|Trade Balance,2026-12-15T23:50+00:00,JPY,Trade Balance,Low,-0.78T,-0.77T
+2026-12-16T00:02+00:00|AUD|MI Leading Index m/m,2026-12-16T00:02+00:00,AUD,MI Leading Index m/m,Low,,0.0%
 2026-12-16T00:30+00:00|JPY|Flash Manufacturing PMI,2026-12-16T00:30+00:00,JPY,Flash Manufacturing PMI,Low,53.5,53.7
 2026-12-16T04:30+00:00|JPY|Tertiary Industry Activity m/m,2026-12-16T04:30+00:00,JPY,Tertiary Industry Activity m/m,Low,0.7%,-0.5%
 2026-12-16T07:00+00:00|GBP|CPI y/y,2026-12-16T07:00+00:00,GBP,CPI y/y,High,3.7%,3.6%
@@ -774,9 +775,9 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-16T14:15+00:00|USD|Capacity Utilization Rate,2026-12-16T14:15+00:00,USD,Capacity Utilization Rate,Low,76.7%,76.4%
 2026-12-16T14:15+00:00|USD|Industrial Production m/m,2026-12-16T14:15+00:00,USD,Industrial Production m/m,Low,0.1%,-0.4%
 2026-12-16T14:45+00:00|USD|Flash Manufacturing PMI,2026-12-16T14:45+00:00,USD,Flash Manufacturing PMI,Low,54.0,54.5
-2026-12-16T14:45+00:00|USD|Flash Services PMI,2026-12-16T14:45+00:00,USD,Flash Services PMI,Low,54.4,54.7
+2026-12-16T14:45+00:00|USD|Flash Services PMI,2026-12-16T14:45+00:00,USD,Flash Services PMI,Low,54.5,54.7
 2026-12-16T15:00+00:00|USD|Business Inventories m/m,2026-12-16T15:00+00:00,USD,Business Inventories m/m,Low,0.7%,0.5%
-2026-12-16T15:00+00:00|USD|NAHB Housing Market Index,2026-12-16T15:00+00:00,USD,NAHB Housing Market Index,Low,26,25
+2026-12-16T15:00+00:00|USD|NAHB Housing Market Index,2026-12-16T15:00+00:00,USD,NAHB Housing Market Index,Low,25,25
 2026-12-16T15:30+00:00|USD|Crude Oil Inventories,2026-12-16T15:30+00:00,USD,Crude Oil Inventories,Low,2.1M,2.4M
 2026-12-16T21:45+00:00|NZD|GDP q/q,2026-12-16T21:45+00:00,NZD,GDP q/q,High,0.5%,0.2%
 2026-12-17T00:00+00:00|AUD|MI Inflation Expectations,2026-12-17T00:00+00:00,AUD,MI Inflation Expectations,Low,,5.3%
@@ -787,6 +788,7 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-17T10:00+00:00|EUR|Final CPI y/y,2026-12-17T10:00+00:00,EUR,Final CPI y/y,Low,3.7%,3.7%
 2026-12-17T10:00+00:00|EUR|Final Core CPI y/y,2026-12-17T10:00+00:00,EUR,Final Core CPI y/y,Low,2.4%,2.4%
 2026-12-17T11:15+00:00|EUR|EU Economic Summit,2026-12-17T11:15+00:00,EUR,EU Economic Summit,Medium,,
+2026-12-17T12:00+00:00|GBP|BOE Inflation Letter,2026-12-17T12:00+00:00,GBP,BOE Inflation Letter,Low,,
 2026-12-17T12:00+00:00|GBP|MPC Official Bank Rate Votes,2026-12-17T12:00+00:00,GBP,MPC Official Bank Rate Votes,High,5-0-4,9-0-0
 2026-12-17T12:00+00:00|GBP|Monetary Policy Summary,2026-12-17T12:00+00:00,GBP,Monetary Policy Summary,High,,
 2026-12-17T12:00+00:00|GBP|Official Bank Rate,2026-12-17T12:00+00:00,GBP,Official Bank Rate,High,4.25%,4.00%
@@ -794,7 +796,7 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-17T13:15+00:00|EUR|Monetary Policy Statement,2026-12-17T13:15+00:00,EUR,Monetary Policy Statement,High,,
 2026-12-17T13:30+00:00|CAD|Foreign Securities Purchases,2026-12-17T13:30+00:00,CAD,Foreign Securities Purchases,Low,15.48B,19.46B
 2026-12-17T13:30+00:00|CAD|IPPI m/m,2026-12-17T13:30+00:00,CAD,IPPI m/m,Low,-0.1%,0.3%
-2026-12-17T13:30+00:00|CAD|NHPI m/m,2026-12-17T13:30+00:00,CAD,NHPI m/m,Low,,-0.2%
+2026-12-17T13:30+00:00|CAD|NHPI m/m,2026-12-17T13:30+00:00,CAD,NHPI m/m,Low,-0.1%,-0.2%
 2026-12-17T13:30+00:00|CAD|RMPI m/m,2026-12-17T13:30+00:00,CAD,RMPI m/m,Low,-2.3%,-1.0%
 2026-12-17T13:30+00:00|USD|Building Permits,2026-12-17T13:30+00:00,USD,Building Permits,Low,1.31M,1.30M
 2026-12-17T13:30+00:00|USD|Housing Starts,2026-12-17T13:30+00:00,USD,Housing Starts,Low,1.26M,1.31M
@@ -802,8 +804,8 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-17T13:30+00:00|USD|Philly Fed Manufacturing Index,2026-12-17T13:30+00:00,USD,Philly Fed Manufacturing Index,Medium,12.3,6.3
 2026-12-17T13:30+00:00|USD|Unemployment Claims,2026-12-17T13:30+00:00,USD,Unemployment Claims,Low,195K,193K
 2026-12-17T13:45+00:00|EUR|ECB Press Conference,2026-12-17T13:45+00:00,EUR,ECB Press Conference,High,,
-2026-12-17T15:00+00:00|USD|Pending Home Sales m/m,2026-12-17T15:00+00:00,USD,Pending Home Sales m/m,Low,-0.1%,-4.7%
-2026-12-17T15:30+00:00|USD|Natural Gas Storage,2026-12-17T15:30+00:00,USD,Natural Gas Storage,Low,,-23B
+2026-12-17T15:00+00:00|USD|Pending Home Sales m/m,2026-12-17T15:00+00:00,USD,Pending Home Sales m/m,Low,0.2%,-4.7%
+2026-12-17T15:30+00:00|USD|Natural Gas Storage,2026-12-17T15:30+00:00,USD,Natural Gas Storage,Low,-43B,-23B
 2026-12-17T19:00+00:00|GBP|MPC Member Mann Speaks,2026-12-17T19:00+00:00,GBP,MPC Member Mann Speaks,Low,,
 2026-12-17T21:45+00:00|NZD|FPI m/m,2026-12-17T21:45+00:00,NZD,FPI m/m,Low,,-0.4%
 2026-12-17T21:45+00:00|NZD|Trade Balance,2026-12-17T21:45+00:00,NZD,Trade Balance,Low,-1630M,-2772M
@@ -821,7 +823,7 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-18T11:15+00:00|EUR|EU Economic Summit,2026-12-18T11:15+00:00,EUR,EU Economic Summit,Medium,,
 2026-12-18T13:30+00:00|CAD|Core Retail Sales m/m,2026-12-18T13:30+00:00,CAD,Core Retail Sales m/m,Low,-1.1%,1.0%
 2026-12-18T13:30+00:00|CAD|Retail Sales m/m,2026-12-18T13:30+00:00,CAD,Retail Sales m/m,Low,-1.4%,0.8%
-2026-12-18T13:30+00:00|USD|Current Account,2026-12-18T13:30+00:00,USD,Current Account,Low,-327B,-246B
+2026-12-18T13:30+00:00|USD|Current Account,2026-12-18T13:30+00:00,USD,Current Account,Low,-328B,-246B
 2026-12-18T14:00+00:00|EUR|Belgian NBB Business Climate,2026-12-18T14:00+00:00,EUR,Belgian NBB Business Climate,Low,-14.1,-14.7
 2026-12-18T15:00+00:00|USD|CB Leading Index m/m,2026-12-18T15:00+00:00,USD,CB Leading Index m/m,Low,-0.1%,-0.3%
 2026-12-18T15:00+00:00|USD|Revised UoM Consumer Sentiment,2026-12-18T15:00+00:00,USD,Revised UoM Consumer Sentiment,Medium,55.8,55.7
