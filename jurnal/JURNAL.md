@@ -1,8 +1,8 @@
 # Jurnalul zilnic al testului DeepSeek + roluri
 
-Fereastra 2026-12-03 – 2026-12-15 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
+Fereastra 2026-12-03 – 2026-12-16 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
 
-**Total DeepSeek: +465.77 $**; zile pe plus 6, pe minus 5; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
+**Total DeepSeek: +519.49 $**; zile pe plus 7, pe minus 5; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
 
 Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată, deci mișcările lui apar de obicei cu o zi după cele ale lui DeepSeek din tabel.
 
@@ -22,18 +22,45 @@ Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată
 | 2026-12-12 | +34.00 $ | +277.35 $ | 72 | 3 | 5 | 0 | 2 | 12 443.76 $ | +29.44 $ |
 | 2026-12-13 | -41.67 $ | +235.68 $ | 72 | 0 | 0 | 0 | 0 | 12 452.43 $ | +8.66 $ |
 | 2026-12-14 | +230.08 $ | +465.77 $ | 72 | 0 | 0 | 0 | 0 | 12 423.76 $ | -28.67 $ |
-| 2026-12-15 | +0.00 $ | +465.77 $ | 72 | 0 | 0 | 0 | 0 | 12 533.09 $ | +109.33 $ |
+| 2026-12-15 | +53.73 $ | +519.49 $ | 72 | 0 | 0 | 0 | 0 | 12 533.09 $ | +109.33 $ |
+| 2026-12-16 | +0.00 $ | +519.49 $ | 72 | 0 | 0 | 0 | 0 | 12 573.78 $ | +40.68 $ |
 
-## 2026-12-15
+## 2026-12-16
 
-**DeepSeek: +0.00 $** în ziua asta (cumulat +465.77 $); 72 poziții ținute la final de zi, expunere 8 023 $.
+**DeepSeek: +0.00 $** în ziua asta (cumulat +519.49 $); 72 poziții ținute la final de zi, expunere 7 971 $.
 
-**Contul unic:** 12 533.09 $ (+109.33 $, +0.88%).
+**Contul unic:** 12 573.78 $ (+40.68 $, +0.32%).
 
 Ce s-a întâmplat:
 - Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
 - Cele mai mari câștiguri: –.
 - Cele mai mari pierderi: –.
+
+## 2026-12-15
+
+**DeepSeek: +53.73 $** în ziua asta (cumulat +519.49 $); 72 poziții ținute la final de zi, expunere 7 971 $.
+
+**Contul unic:** 12 533.09 $ (+109.33 $, +0.88%).
+
+Ce s-a întâmplat:
+- Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
+- Cele mai mari câștiguri: WIF +10.68 $, SUI +6.04 $, BITCOIN +5.10 $.
+- Cele mai mari pierderi: LTC -4.83 $, RHEINMETALL -4.17 $, TRUMP -3.95 $.
+
+Execuții în contul unic (10, ordinele date în seara precedentă):
+
+| Piață | Sens | Cantitate | Preț | Valoare | Comision | Semnalul lui DeepSeek |
+|---|---|---:|---:|---:|---:|---:|
+| AAVE | cumpără | 0.633795 | 86.72 | 54.96 $ | 0.05 $ | -1 |
+| ALGO | cumpără | 410.247 | 0.09125 | 37.43 $ | 0.04 $ | +0 |
+| BA | cumpără | 1.04496 | 151.4 | 158.25 $ | 0.03 $ | +0 |
+| CAT | cumpără | 0.0974548 | 535.1 | 52.15 $ | 0.01 $ | -1 |
+| ENA | cumpără | 305.767 | 0.09935 | 30.38 $ | 0.03 $ | -1 |
+| LTC | cumpără | 2.27894 | 39.65 | 90.36 $ | 0.09 $ | -1.5 |
+| MSFT | cumpără | 0.447238 | 434.2 | 194.18 $ | 0.04 $ | +1 |
+| PEPE | cumpără | 9.10764e+06 | 3.515e-06 | 32.02 $ | 0.03 $ | -1 |
+| VET | cumpără | 47492.5 | 0.003825 | 181.65 $ | 0.18 $ | -1 |
+| WIF | cumpără | 794.468 | 0.1058 | 84.02 $ | 0.08 $ | -2 |
 
 ## 2026-12-14
 
