@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T21:17+00:00",
+  "generated": "2026-12-16T22:45+00:00",
   "ok": false,
   "alerts": [
     "Agentul grok a eșuat la 5 piețe în ultima rundă",
@@ -8,7 +8,7 @@
     "Soldul cheii AI e mic: au mai rămas 0.00 $. Reîncarc-o."
   ],
   "events": [
-    "Cont unic: s-au executat primele ordine (78 poziții deschise)",
+    "Cont unic: s-au executat primele ordine (73 poziții deschise)",
     "Consiliul AI 2026-12-12: 10 piețe votate, cost 0.01 $"
   ],
   "accounts": {
@@ -53,12 +53,12 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12649.4,
+      "equity": 12619.02,
       "currency": "USD",
-      "return_pct": 13.113,
+      "return_pct": 12.841,
       "drawdown_pct": 0.0,
-      "positions": 78,
-      "orders": 10,
+      "positions": 73,
+      "orders": 6,
       "kill_switch": false,
       "reconciled": true
     }
