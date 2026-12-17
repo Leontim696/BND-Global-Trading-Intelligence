@@ -1,8 +1,8 @@
 # Jurnalul zilnic al testului DeepSeek + roluri
 
-Fereastra 2026-12-03 – 2026-12-16 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
+Fereastra 2026-12-03 – 2026-12-17 (UTC). Bani virtuali. Miza: 100 $ pe tranzacție × semnal (levierul 2× = dublu). Metoda: `src/bnd/jurnal_zilnic.py`.
 
-**Total DeepSeek: +519.49 $**; zile pe plus 7, pe minus 5; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
+**Total DeepSeek: +484.63 $**; zile pe plus 7, pe minus 6; tranzacții închise 182 (câștigătoare 99), deschise acum 72.
 
 Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată, deci mișcările lui apar de obicei cu o zi după cele ale lui DeepSeek din tabel.
 
@@ -23,18 +23,41 @@ Contul unic e evaluat la rularea de seară (22:25 UTC), pe ultima zi încheiată
 | 2026-12-13 | -41.67 $ | +235.68 $ | 72 | 0 | 0 | 0 | 0 | 12 452.43 $ | +8.66 $ |
 | 2026-12-14 | +230.08 $ | +465.77 $ | 72 | 0 | 0 | 0 | 0 | 12 423.76 $ | -28.67 $ |
 | 2026-12-15 | +53.73 $ | +519.49 $ | 72 | 0 | 0 | 0 | 0 | 12 533.09 $ | +109.33 $ |
-| 2026-12-16 | +0.00 $ | +519.49 $ | 72 | 0 | 0 | 0 | 0 | 12 573.78 $ | +40.68 $ |
+| 2026-12-16 | -34.86 $ | +484.63 $ | 72 | 0 | 0 | 0 | 0 | 12 573.78 $ | +40.68 $ |
+| 2026-12-17 | +0.00 $ | +484.63 $ | 72 | 0 | 0 | 0 | 0 | 12 589.50 $ | +15.72 $ |
 
-## 2026-12-16
+## 2026-12-17
 
-**DeepSeek: +0.00 $** în ziua asta (cumulat +519.49 $); 72 poziții ținute la final de zi, expunere 7 971 $.
+**DeepSeek: +0.00 $** în ziua asta (cumulat +484.63 $); 72 poziții ținute la final de zi, expunere 7 996 $.
 
-**Contul unic:** 12 573.78 $ (+40.68 $, +0.32%).
+**Contul unic:** 12 589.50 $ (+15.72 $, +0.13%).
 
 Ce s-a întâmplat:
 - Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
 - Cele mai mari câștiguri: –.
 - Cele mai mari pierderi: –.
+
+## 2026-12-16
+
+**DeepSeek: -34.86 $** în ziua asta (cumulat +484.63 $); 72 poziții ținute la final de zi, expunere 7 996 $.
+
+**Contul unic:** 12 573.78 $ (+40.68 $, +0.32%).
+
+Ce s-a întâmplat:
+- Niciun vot în ziua asta (nu era zi de test, sau rularea nu a avut loc).
+- Cele mai mari câștiguri: STX +5.71 $, RHEINMETALL +5.51 $, BAE +4.84 $.
+- Cele mai mari pierderi: FLOKI -7.49 $, WIF -7.06 $, TAO -6.66 $.
+
+Execuții în contul unic (6, ordinele date în seara precedentă):
+
+| Piață | Sens | Cantitate | Preț | Valoare | Comision | Semnalul lui DeepSeek |
+|---|---|---:|---:|---:|---:|---:|
+| JPM | vinde | 1.52906 | 289.9 | 443.31 $ | 0.09 $ | -1 |
+| NORTHROP | cumpără | 0.258696 | 548 | 141.77 $ | 0.03 $ | -1 |
+| RTX | cumpără | 0.864249 | 196.6 | 169.92 $ | 0.03 $ | -1 |
+| SP500 | cumpără | 0.438782 | 692 | 303.62 $ | 0.02 $ | -1 |
+| TRUMP | cumpără | 144.758 | 0.7601 | 110.04 $ | 0.11 $ | -1 |
+| WMT | cumpără | 2.22964 | 119.1 | 265.54 $ | 0.05 $ | +0 |
 
 ## 2026-12-15
 
