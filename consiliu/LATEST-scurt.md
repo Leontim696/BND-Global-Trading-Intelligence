@@ -1,4 +1,4 @@
-# Consiliul AI în umbră (scurt), 2026-12-16 22:18 UTC
+# Consiliul AI în umbră (scurt), 2026-12-17 22:19 UTC
 
 Roluri azi: grok = știri, claude = avocatul diavolului, gpt = a doua opinie, gemini = evenimente economice.
 
