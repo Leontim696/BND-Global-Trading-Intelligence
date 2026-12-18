@@ -1,9 +1,9 @@
 {
-  "time": "2026-12-17T03:34+00:00",
+  "time": "2026-12-18T02:45+00:00",
   "sources": {
     "ff_calendar_thisweek": {
       "ok": true,
-      "events": 132,
+      "events": 131,
       "added": 0,
       "last": "2026-12-18T15:00+00:00"
     },
