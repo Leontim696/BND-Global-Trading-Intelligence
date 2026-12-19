@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T02:37+00:00",
+  "generated": "2026-12-19T04:19+00:00",
   "ok": false,
   "alerts": [
     "Ultima rulare programată a contul unic a eșuat (cancelled)",
@@ -24,6 +24,16 @@
       "kill_switch": false,
       "reconciled": true
     },
+    "crypto": {
+      "equity": 11183.0,
+      "currency": "USD",
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "positions": 0,
+      "orders": 4,
+      "kill_switch": false,
+      "reconciled": true
+    },
     "ai": {
       "equity": 11183.0,
       "currency": "USD",
@@ -45,10 +55,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12379.07,
+      "equity": 12374.24,
       "currency": "USD",
-      "return_pct": 10.695,
-      "drawdown_pct": 1.68,
+      "return_pct": 10.652,
+      "drawdown_pct": 1.719,
       "positions": 73,
       "orders": 3,
       "kill_switch": false,
