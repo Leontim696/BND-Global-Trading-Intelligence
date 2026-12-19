@@ -812,6 +812,8 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-17T23:30+00:00|JPY|National Core CPI y/y,2026-12-17T23:30+00:00,JPY,National Core CPI y/y,Low,2.6%,2.2%
 2026-12-18T00:00+00:00|NZD|ANZ Business Confidence,2026-12-18T00:00+00:00,NZD,ANZ Business Confidence,Low,,57.0
 2026-12-18T00:01+00:00|GBP|GfK Consumer Confidence,2026-12-18T00:01+00:00,GBP,GfK Consumer Confidence,Low,-21,-22
+2026-12-18T02:53+00:00|JPY|BOJ Policy Rate,2026-12-18T02:53+00:00,JPY,BOJ Policy Rate,High,<1.50%,<1.25%
+2026-12-18T02:53+00:00|JPY|Monetary Policy Statement,2026-12-18T02:53+00:00,JPY,Monetary Policy Statement,High,,
 2026-12-18T03:30+00:00|JPY|BOJ Policy Rate,2026-12-18T03:30+00:00,JPY,BOJ Policy Rate,High,<1.50%,<1.25%
 2026-12-18T03:30+00:00|JPY|Monetary Policy Statement,2026-12-18T03:30+00:00,JPY,Monetary Policy Statement,High,,
 2026-12-18T06:30+00:00|JPY|BOJ Press Conference,2026-12-18T06:30+00:00,JPY,BOJ Press Conference,High,,
