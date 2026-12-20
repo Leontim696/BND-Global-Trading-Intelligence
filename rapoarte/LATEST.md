@@ -1,9 +1,9 @@
-# Raport bot virtual, 2026-12-20 00:19 UTC
+# Raport bot virtual, 2026-12-20 01:19 UTC
 
 **Perioada de test de 30 zile s-a încheiat** (ziua 49); contul continuă să ruleze, cu bani virtuali.
 
 ## Pe scurt
-- Valoarea contului acum: **12 378.99 USD** (+10,69% față de start, 11 183.00 USD)
+- Valoarea contului acum: **12 386.12 USD** (+10,76% față de start, 11 183.00 USD)
 - La ultima închidere: 12 589.50 USD; bani liberi: 15 147.54 USD
 - Poziții deschise: 73; ordine pregătite pentru mâine: 3
 - Piețe deschise acum: crypto
@@ -37,58 +37,58 @@
 | scurt XOM | -172.79 USD | -1.52 USD | +5,04% | 163.82 |
 | BA | 163.37 USD | 5.11 USD | +3,87% | 134.76 |
 | JNJ | 162.62 USD | -2.27 USD | +0,24% | 238.12 |
-| scurt SHIB | -159.41 USD | 66.32 USD | +7,14% | 0.00 |
+| scurt SHIB | -158.93 USD | 66.81 USD | +6,82% | 0.00 |
 | scurt NVDA | -151.50 USD | 53.45 USD | +14,55% | 203.63 |
-| scurt ETC | -144.82 USD | 59.49 USD | +13,03% | 8.27 |
-| scurt XRP | -144.06 USD | 84.63 USD | +7,74% | 1.42 |
-| scurt TRX | -143.91 USD | 8.25 USD | +1,11% | 0.32 |
-| scurt DOGE | -139.41 USD | 71.12 USD | +13,46% | 0.09 |
+| scurt ETC | -144.24 USD | 60.07 USD | +12,58% | 8.27 |
+| scurt XRP | -143.99 USD | 84.71 USD | +7,68% | 1.42 |
+| scurt TRX | -143.81 USD | 8.36 USD | +1,03% | 0.32 |
+| scurt DOGE | -139.13 USD | 71.40 USD | +13,23% | 0.09 |
 | scurt BAE | -136.63 USD | 5.45 USD | +0,34% | 2298.63 |
 | GS | 132.85 USD | 5.60 USD | +3,78% | 709.44 |
 | scurt SAAB | -127.70 USD | 0.70 USD | +0,41% | 779.68 |
-| scurt ETHEREUM | -116.91 USD | 51.08 USD | +14,72% | 2506.20 |
-| scurt BITCOIN | -107.39 USD | 56.07 USD | +6,50% | 78151.36 |
-| VET | 93.64 USD | 15.85 USD | +21,90% | 0.00 |
-| scurt HBAR | -93.52 USD | 45.04 USD | +8,99% | 0.09 |
+| scurt ETHEREUM | -117.15 USD | 50.84 USD | +14,96% | 2506.20 |
+| scurt BITCOIN | -107.60 USD | 55.86 USD | +6,71% | 78151.36 |
+| VET | 95.11 USD | 17.31 USD | +23,80% | 0.00 |
+| scurt HBAR | -93.25 USD | 45.31 USD | +8,68% | 0.09 |
 | scurt RHEINMETALL | -84.85 USD | 0.61 USD | -1,82% | 881.10 |
-| scurt POL | -82.32 USD | 1.35 USD | +4,54% | 0.08 |
-| scurt AVAX | -79.34 USD | 12.52 USD | +7,86% | 8.97 |
-| scurt SOLANA | -79.01 USD | 47.65 USD | +10,78% | 108.83 |
-| scurt LINK | -76.72 USD | -6.04 USD | +13,29% | 9.10 |
+| scurt POL | -81.96 USD | 1.71 USD | +4,09% | 0.08 |
+| scurt SOLANA | -79.21 USD | 47.46 USD | +11,05% | 108.83 |
+| scurt AVAX | -78.68 USD | 13.18 USD | +6,97% | 8.97 |
+| scurt LINK | -76.72 USD | -6.03 USD | +13,27% | 9.10 |
 | scurt NATURAL_GAS | -75.00 USD | 8.23 USD | -7,04% | 12.72 |
-| scurt PENGU | -72.57 USD | 81.54 USD | +8,22% | 0.01 |
-| scurt FLOKI | -67.14 USD | 18.36 USD | +8,94% | 0.00 |
-| scurt ADA | -64.11 USD | 28.69 USD | +10,36% | 0.23 |
-| scurt ATOM | -61.49 USD | 20.27 USD | +5,83% | 1.60 |
-| BCH | 60.56 USD | -1.02 USD | +4,50% | 144.66 |
-| scurt UNI | -58.48 USD | 1.29 USD | +18,18% | 6.00 |
-| TRUMP | 57.81 USD | 0.81 USD | -2,28% | 0.49 |
-| scurt DOT | -57.61 USD | 25.49 USD | +11,99% | 1.06 |
-| scurt BNB | -56.62 USD | 16.10 USD | +5,25% | 654.85 |
-| scurt RENDER | -51.42 USD | -1.10 USD | +11,48% | 1.38 |
+| scurt PENGU | -72.59 USD | 81.52 USD | +8,25% | 0.01 |
+| scurt FLOKI | -67.68 USD | 17.82 USD | +9,82% | 0.00 |
+| scurt ADA | -63.87 USD | 28.93 USD | +9,94% | 0.23 |
+| scurt ATOM | -61.43 USD | 20.33 USD | +5,72% | 1.60 |
+| BCH | 60.60 USD | -0.99 USD | +4,55% | 144.66 |
+| scurt UNI | -57.94 USD | 1.83 USD | +17,09% | 6.00 |
+| TRUMP | 57.89 USD | 0.89 USD | -2,15% | 0.49 |
+| scurt DOT | -57.51 USD | 25.58 USD | +11,80% | 1.06 |
+| scurt BNB | -56.64 USD | 16.09 USD | +5,29% | 654.85 |
+| scurt RENDER | -51.18 USD | -0.87 USD | +10,98% | 1.38 |
 | scurt HENSOLDT | -49.32 USD | 0.42 USD | -1,44% | 102.42 |
 | scurt CRUDE_OIL | -48.81 USD | 0.86 USD | +3,23% | 153.29 |
-| scurt STX | -48.55 USD | 0.99 USD | +18,32% | 0.28 |
-| scurt WLD | -48.24 USD | 10.05 USD | +37,42% | 0.43 |
-| scurt SUI | -47.47 USD | 8.64 USD | +15,43% | 0.90 |
+| scurt STX | -48.16 USD | 1.37 USD | +17,38% | 0.28 |
+| scurt WLD | -47.86 USD | 10.44 USD | +36,32% | 0.43 |
+| scurt ARB | -47.35 USD | 7.13 USD | +9,99% | 0.17 |
 | KONGSBERG | 47.35 USD | 5.90 USD | -2,05% | 302.11 |
-| scurt ARB | -47.22 USD | 7.25 USD | +9,69% | 0.17 |
-| scurt ICP | -46.45 USD | -0.73 USD | +14,73% | 2.01 |
-| scurt LDO | -45.26 USD | 15.34 USD | +22,23% | 0.38 |
-| scurt TAO | -43.11 USD | 13.17 USD | +18,66% | 281.54 |
-| scurt INJ | -42.92 USD | 1.38 USD | +8,78% | 7.35 |
-| scurt SEI | -42.31 USD | 18.18 USD | +10,03% | 0.06 |
+| scurt SUI | -47.19 USD | 8.92 USD | +14,75% | 0.90 |
+| scurt ICP | -46.21 USD | -0.50 USD | +14,14% | 2.01 |
+| scurt LDO | -45.22 USD | 15.38 USD | +22,13% | 0.38 |
+| scurt TAO | -42.92 USD | 13.36 USD | +18,13% | 281.54 |
+| scurt INJ | -42.54 USD | 1.76 USD | +7,81% | 7.35 |
+| scurt SEI | -42.19 USD | 18.30 USD | +9,72% | 0.06 |
 | UNH | 41.36 USD | -0.65 USD | +2,48% | 306.24 |
-| scurt FET | -39.53 USD | 31.15 USD | +12,00% | 0.20 |
-| scurt APT | -39.00 USD | 20.18 USD | +16,39% | 0.72 |
-| NEAR | 37.40 USD | -2.99 USD | +7,39% | 1.64 |
-| scurt CRV | -29.54 USD | 23.98 USD | +11,54% | 0.32 |
-| scurt ONDO | -28.45 USD | 14.92 USD | +11,43% | 0.43 |
-| scurt TIA | -28.32 USD | 11.31 USD | +13,94% | 0.50 |
-| scurt OP | -23.71 USD | 17.29 USD | +0,00% | 0.14 |
-| JUP | 19.56 USD | -0.25 USD | +10,45% | 0.14 |
-| scurt BONK | -14.08 USD | 0.32 USD | +13,26% | 0.00 |
-| scurt FIL | -10.49 USD | 8.23 USD | +15,63% | 1.04 |
+| scurt FET | -39.09 USD | 31.59 USD | +10,77% | 0.20 |
+| scurt APT | -38.68 USD | 20.50 USD | +15,42% | 0.72 |
+| NEAR | 37.34 USD | -3.06 USD | +7,21% | 1.64 |
+| scurt CRV | -29.45 USD | 24.07 USD | +11,21% | 0.32 |
+| scurt ONDO | -28.53 USD | 14.84 USD | +11,73% | 0.43 |
+| scurt TIA | -28.08 USD | 11.54 USD | +13,00% | 0.50 |
+| scurt OP | -23.68 USD | 17.33 USD | -0,16% | 0.14 |
+| JUP | 19.54 USD | -0.27 USD | +10,34% | 0.14 |
+| scurt BONK | -14.14 USD | 0.25 USD | +13,81% | 0.00 |
+| scurt FIL | -10.47 USD | 8.24 USD | +15,48% | 1.04 |
 
 ## Ordine pregătite (se execută la deschiderea următoare)
 
@@ -99,5 +99,9 @@
 ## Riscul
 
 Cel mai rău scenariu testat (One-day crash like October 1987): +4,65% din cont; nu ar declanșa oprirea de siguranță.
+
+## Atenție
+
+- Botul nu a mai rulat din 2026-12-17 22:30 UTC (peste 50 de ore).
 
 _Bani virtuali, în USD (prețurile piețelor sunt în dolari). Un rezultat bun într-un test nu garantează profit în viitor._
