@@ -830,3 +830,52 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-18T15:00+00:00|USD|CB Leading Index m/m,2026-12-18T15:00+00:00,USD,CB Leading Index m/m,Low,-0.1%,-0.3%
 2026-12-18T15:00+00:00|USD|Revised UoM Consumer Sentiment,2026-12-18T15:00+00:00,USD,Revised UoM Consumer Sentiment,Medium,55.8,55.7
 2026-12-18T15:00+00:00|USD|Revised UoM Inflation Expectations,2026-12-18T15:00+00:00,USD,Revised UoM Inflation Expectations,Medium,,3.5%
+2026-12-21T00:30+00:00|AUD|Private Sector Credit m/m,2026-12-21T00:30+00:00,AUD,Private Sector Credit m/m,Low,0.4%,0.4%
+2026-12-21T01:00+00:00|CNY|1-y Loan Prime Rate,2026-12-21T01:00+00:00,CNY,1-y Loan Prime Rate,Low,3.00%,3.00%
+2026-12-21T01:00+00:00|CNY|5-y Loan Prime Rate,2026-12-21T01:00+00:00,CNY,5-y Loan Prime Rate,Low,3.50%,3.50%
+2026-12-21T02:00+00:00|NZD|Credit Card Spending y/y,2026-12-21T02:00+00:00,NZD,Credit Card Spending y/y,Low,,5.0%
+2026-12-21T07:02+00:00|CNY|Foreign Direct Investment ytd/y,2026-12-21T07:02+00:00,CNY,Foreign Direct Investment ytd/y,Low,,-2.4%
+2026-12-21T11:00+00:00|EUR|German Buba Monthly Report,2026-12-21T11:00+00:00,EUR,German Buba Monthly Report,Low,,
+2026-12-21T11:00+00:00|GBP|CBI Realized Sales,2026-12-21T11:00+00:00,GBP,CBI Realized Sales,Low,8,9
+2026-12-21T15:00+00:00|EUR|Consumer Confidence,2026-12-21T15:00+00:00,EUR,Consumer Confidence,Low,-17,-17
+2026-12-22T00:30+00:00|AUD|Monetary Policy Meeting Minutes,2026-12-22T00:30+00:00,AUD,Monetary Policy Meeting Minutes,Low,,
+2026-12-22T07:00+00:00|GBP|Current Account,2026-12-22T07:00+00:00,GBP,Current Account,Low,-20.1B,-19.9B
+2026-12-22T07:00+00:00|GBP|Final GDP q/q,2026-12-22T07:00+00:00,GBP,Final GDP q/q,Low,0.7%,0.7%
+2026-12-22T07:00+00:00|GBP|Public Sector Net Borrowing,2026-12-22T07:00+00:00,GBP,Public Sector Net Borrowing,Low,10.9B,17.0B
+2026-12-22T07:00+00:00|GBP|Revised Business Investment q/q,2026-12-22T07:00+00:00,GBP,Revised Business Investment q/q,Low,0.4%,0.4%
+2026-12-22T13:15+00:00|USD|ADP Weekly Employment Change,2026-12-22T13:15+00:00,USD,ADP Weekly Employment Change,Low,,1.3K
+2026-12-22T13:30+00:00|CAD|NHPI m/m,2026-12-22T13:30+00:00,CAD,NHPI m/m,Low,-0.1%,-0.2%
+2026-12-22T14:00+00:00|CNY|CB Leading Index m/m,2026-12-22T14:00+00:00,CNY,CB Leading Index m/m,Low,,-0.3%
+2026-12-22T15:00+00:00|USD|CB Consumer Confidence,2026-12-22T15:00+00:00,USD,CB Consumer Confidence,Medium,101.6,103.3
+2026-12-22T15:00+00:00|USD|Richmond Manufacturing Index,2026-12-22T15:00+00:00,USD,Richmond Manufacturing Index,Low,4,3
+2026-12-22T21:30+00:00|USD|API Weekly Statistical Bulletin,2026-12-22T21:30+00:00,USD,API Weekly Statistical Bulletin,Low,,
+2026-12-22T23:50+00:00|JPY|Monetary Policy Meeting Minutes,2026-12-22T23:50+00:00,JPY,Monetary Policy Meeting Minutes,Low,,
+2026-12-23T09:00+00:00|CHF|UBS Economic Expectations,2026-12-23T09:00+00:00,CHF,UBS Economic Expectations,Low,,2.3
+2026-12-23T13:30+00:00|CAD|GDP m/m,2026-12-23T13:30+00:00,CAD,GDP m/m,High,0.2%,-0.3%
+2026-12-23T13:30+00:00|USD|Core Durable Goods Orders m/m,2026-12-23T13:30+00:00,USD,Core Durable Goods Orders m/m,Low,0.4%,0.5%
+2026-12-23T13:30+00:00|USD|Core PCE Price Index m/m,2026-12-23T13:30+00:00,USD,Core PCE Price Index m/m,High,0.2%,0.3%
+2026-12-23T13:30+00:00|USD|Durable Goods Orders m/m,2026-12-23T13:30+00:00,USD,Durable Goods Orders m/m,Low,-0.5%,0.2%
+2026-12-23T13:30+00:00|USD|Final GDP Price Index q/q,2026-12-23T13:30+00:00,USD,Final GDP Price Index q/q,Medium,1.9%,1.9%
+2026-12-23T13:30+00:00|USD|Final GDP q/q,2026-12-23T13:30+00:00,USD,Final GDP q/q,High,4.3%,4.3%
+2026-12-23T13:30+00:00|USD|Personal Income m/m,2026-12-23T13:30+00:00,USD,Personal Income m/m,Low,0.3%,0.7%
+2026-12-23T13:30+00:00|USD|Personal Spending m/m,2026-12-23T13:30+00:00,USD,Personal Spending m/m,Low,0.3%,0.3%
+2026-12-23T15:00+00:00|USD|New Home Sales,2026-12-23T15:00+00:00,USD,New Home Sales,Low,655K,701K
+2026-12-23T15:30+00:00|USD|Crude Oil Inventories,2026-12-23T15:30+00:00,USD,Crude Oil Inventories,Low,,-2.1M
+2026-12-23T17:00+00:00|USD|Natural Gas Storage,2026-12-23T17:00+00:00,USD,Natural Gas Storage,Low,,-55B
+2026-12-23T18:30+00:00|CAD|BOC Summary of Deliberations,2026-12-23T18:30+00:00,CAD,BOC Summary of Deliberations,Low,,
+2026-12-23T23:50+00:00|JPY|SPPI y/y,2026-12-23T23:50+00:00,JPY,SPPI y/y,Low,4.0%,4.2%
+2026-12-24T01:05+00:00|JPY|BOJ Gov Ueda Speaks,2026-12-24T01:05+00:00,JPY,BOJ Gov Ueda Speaks,High,,
+2026-12-24T07:02+00:00|EUR|German Bank Holiday,2026-12-24T07:02+00:00,EUR,German Bank Holiday,Holiday,,
+2026-12-24T13:30+00:00|USD|Unemployment Claims,2026-12-24T13:30+00:00,USD,Unemployment Claims,Low,190K,181K
+2026-12-24T20:00+00:00|NZD|Bank Holiday,2026-12-24T20:00+00:00,NZD,Bank Holiday,Holiday,,
+2026-12-24T21:00+00:00|AUD|Bank Holiday,2026-12-24T21:00+00:00,AUD,Bank Holiday,Holiday,,
+2026-12-24T23:30+00:00|JPY|Tokyo Core CPI y/y,2026-12-24T23:30+00:00,JPY,Tokyo Core CPI y/y,Medium,3.2%,2.9%
+2026-12-24T23:30+00:00|JPY|Unemployment Rate,2026-12-24T23:30+00:00,JPY,Unemployment Rate,Low,2.4%,2.4%
+2026-12-25T05:00+00:00|JPY|Housing Starts y/y,2026-12-25T05:00+00:00,JPY,Housing Starts y/y,Low,0.5%,-10.0%
+2026-12-25T07:00+00:00|CHF|Bank Holiday,2026-12-25T07:00+00:00,CHF,Bank Holiday,Holiday,,
+2026-12-25T07:01+00:00|EUR|French Bank Holiday,2026-12-25T07:01+00:00,EUR,French Bank Holiday,Holiday,,
+2026-12-25T07:02+00:00|EUR|German Bank Holiday,2026-12-25T07:02+00:00,EUR,German Bank Holiday,Holiday,,
+2026-12-25T07:03+00:00|EUR|Italian Bank Holiday,2026-12-25T07:03+00:00,EUR,Italian Bank Holiday,Holiday,,
+2026-12-25T08:00+00:00|GBP|Bank Holiday,2026-12-25T08:00+00:00,GBP,Bank Holiday,Holiday,,
+2026-12-25T13:00+00:00|CAD|Bank Holiday,2026-12-25T13:00+00:00,CAD,Bank Holiday,Holiday,,
+2026-12-25T13:00+00:00|USD|Bank Holiday,2026-12-25T13:00+00:00,USD,Bank Holiday,Holiday,,
