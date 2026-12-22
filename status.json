@@ -1,10 +1,8 @@
 {
-  "generated": "2026-12-22T02:20+00:00",
+  "generated": "2026-12-22T04:23+00:00",
   "ok": false,
   "alerts": [
     "Cont unic: ultima rulare e mai veche de 36 de ore",
-    "Ultima rulare programată a descoperirii smart-money a eșuat (failure)",
-    "Ultima rulare programată a colectorului smart-money a eșuat (failure)",
     "Agentul grok a eșuat la 5 piețe în ultima rundă",
     "Agentul claude a eșuat la 8 piețe în ultima rundă",
     "Agentul gpt a eșuat la 10 piețe în ultima rundă",
@@ -57,10 +55,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12513.82,
+      "equity": 12485.64,
       "currency": "USD",
-      "return_pct": 11.9,
-      "drawdown_pct": 0.61,
+      "return_pct": 11.648,
+      "drawdown_pct": 0.834,
       "positions": 73,
       "orders": 3,
       "kill_switch": false,
