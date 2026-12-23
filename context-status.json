@@ -1,45 +1,45 @@
 {
-  "time": "2026-12-22T04:17+00:00",
+  "time": "2026-12-23T03:40+00:00",
   "sources": {
     "fear_greed": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     },
     "funding_BITCOIN": {
       "ok": true,
       "binance_error": "Binance nu răspunde pentru funding",
       "source": "okx",
       "added": 3,
-      "last": "2026-12-22T00:00:00+00:00"
+      "last": "2026-12-23T00:00:00+00:00"
     },
     "funding_ETHEREUM": {
       "ok": true,
       "binance_error": "Binance nu răspunde pentru funding",
       "source": "okx",
       "added": 3,
-      "last": "2026-12-22T00:00:00+00:00"
+      "last": "2026-12-23T00:00:00+00:00"
     },
     "funding_SOLANA": {
       "ok": true,
       "binance_error": "Binance nu răspunde pentru funding",
       "source": "okx",
       "added": 3,
-      "last": "2026-12-22T00:00:00+00:00"
+      "last": "2026-12-23T00:00:00+00:00"
     },
     "funding_BNB": {
       "ok": true,
       "binance_error": "Binance nu răspunde pentru funding",
       "source": "okx",
       "added": 3,
-      "last": "2026-12-22T00:00:00+00:00"
+      "last": "2026-12-23T00:00:00+00:00"
     },
     "funding_XRP": {
       "ok": true,
       "binance_error": "Binance nu răspunde pentru funding",
       "source": "okx",
       "added": 3,
-      "last": "2026-12-22T00:00:00+00:00"
+      "last": "2026-12-23T00:00:00+00:00"
     }
   }
 }
