@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T18:09+00:00",
+  "generated": "2026-12-23T20:25+00:00",
   "ok": false,
   "alerts": [
     "Cont unic: ultima rulare e mai veche de 36 de ore",
@@ -57,10 +57,10 @@
       "reconciled": true
     },
     "unic": {
-      "equity": 12470.13,
+      "equity": 12447.68,
       "currency": "USD",
-      "return_pct": 11.51,
-      "drawdown_pct": 0.957,
+      "return_pct": 11.309,
+      "drawdown_pct": 1.135,
       "positions": 73,
       "orders": 3,
       "kill_switch": false,
