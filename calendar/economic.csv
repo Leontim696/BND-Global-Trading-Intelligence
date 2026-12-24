@@ -863,12 +863,15 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-23T13:30+00:00|USD|Final GDP q/q,2026-12-23T13:30+00:00,USD,Final GDP q/q,High,4.3%,4.3%
 2026-12-23T13:30+00:00|USD|Personal Income m/m,2026-12-23T13:30+00:00,USD,Personal Income m/m,Low,0.3%,0.7%
 2026-12-23T13:30+00:00|USD|Personal Spending m/m,2026-12-23T13:30+00:00,USD,Personal Spending m/m,Low,0.3%,0.3%
+2026-12-23T13:30+00:00|USD|Unemployment Claims,2026-12-23T13:30+00:00,USD,Unemployment Claims,Low,190K,181K
 2026-12-23T15:00+00:00|USD|New Home Sales,2026-12-23T15:00+00:00,USD,New Home Sales,Low,655K,701K
 2026-12-23T15:30+00:00|USD|Crude Oil Inventories,2026-12-23T15:30+00:00,USD,Crude Oil Inventories,Low,-0.9M,-2.1M
 2026-12-23T17:00+00:00|USD|Natural Gas Storage,2026-12-23T17:00+00:00,USD,Natural Gas Storage,Low,-100B,-55B
 2026-12-23T18:30+00:00|CAD|BOC Summary of Deliberations,2026-12-23T18:30+00:00,CAD,BOC Summary of Deliberations,Low,,
 2026-12-23T23:50+00:00|JPY|SPPI y/y,2026-12-23T23:50+00:00,JPY,SPPI y/y,Low,4.0%,4.2%
 2026-12-24T01:05+00:00|JPY|BOJ Gov Ueda Speaks,2026-12-24T01:05+00:00,JPY,BOJ Gov Ueda Speaks,High,,
+2026-12-24T04:35+00:00|JPY|BOJ Gov Ueda Speaks,2026-12-24T04:35+00:00,JPY,BOJ Gov Ueda Speaks,High,,
+2026-12-24T07:02+00:00|CNY|Foreign Direct Investment ytd/y,2026-12-24T07:02+00:00,CNY,Foreign Direct Investment ytd/y,Low,,-2.4%
 2026-12-24T07:02+00:00|EUR|German Bank Holiday,2026-12-24T07:02+00:00,EUR,German Bank Holiday,Holiday,,
 2026-12-24T13:30+00:00|USD|Unemployment Claims,2026-12-24T13:30+00:00,USD,Unemployment Claims,Low,190K,181K
 2026-12-24T20:00+00:00|NZD|Bank Holiday,2026-12-24T20:00+00:00,NZD,Bank Holiday,Holiday,,
