@@ -870,6 +870,7 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-23T18:30+00:00|CAD|BOC Summary of Deliberations,2026-12-23T18:30+00:00,CAD,BOC Summary of Deliberations,Low,,
 2026-12-23T23:50+00:00|JPY|SPPI y/y,2026-12-23T23:50+00:00,JPY,SPPI y/y,Low,4.0%,4.2%
 2026-12-24T01:05+00:00|JPY|BOJ Gov Ueda Speaks,2026-12-24T01:05+00:00,JPY,BOJ Gov Ueda Speaks,High,,
+2026-12-24T03:44+00:00|JPY|BOJ Gov Ueda Speaks,2026-12-24T03:44+00:00,JPY,BOJ Gov Ueda Speaks,High,,
 2026-12-24T04:35+00:00|JPY|BOJ Gov Ueda Speaks,2026-12-24T04:35+00:00,JPY,BOJ Gov Ueda Speaks,High,,
 2026-12-24T07:02+00:00|CNY|Foreign Direct Investment ytd/y,2026-12-24T07:02+00:00,CNY,Foreign Direct Investment ytd/y,Low,,-2.4%
 2026-12-24T07:02+00:00|EUR|German Bank Holiday,2026-12-24T07:02+00:00,EUR,German Bank Holiday,Holiday,,
@@ -881,6 +882,7 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-25T05:00+00:00|JPY|Housing Starts y/y,2026-12-25T05:00+00:00,JPY,Housing Starts y/y,Low,0.5%,-10.0%
 2026-12-25T07:00+00:00|CHF|Bank Holiday,2026-12-25T07:00+00:00,CHF,Bank Holiday,Holiday,,
 2026-12-25T07:01+00:00|EUR|French Bank Holiday,2026-12-25T07:01+00:00,EUR,French Bank Holiday,Holiday,,
+2026-12-25T07:02+00:00|CNY|Foreign Direct Investment ytd/y,2026-12-25T07:02+00:00,CNY,Foreign Direct Investment ytd/y,Low,,-2.4%
 2026-12-25T07:02+00:00|EUR|German Bank Holiday,2026-12-25T07:02+00:00,EUR,German Bank Holiday,Holiday,,
 2026-12-25T07:03+00:00|EUR|Italian Bank Holiday,2026-12-25T07:03+00:00,EUR,Italian Bank Holiday,Holiday,,
 2026-12-25T08:00+00:00|GBP|Bank Holiday,2026-12-25T08:00+00:00,GBP,Bank Holiday,Holiday,,
