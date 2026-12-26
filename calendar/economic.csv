@@ -886,5 +886,6 @@ id,time_utc,country,title,impact,forecast,previous
 2026-12-25T07:02+00:00|EUR|German Bank Holiday,2026-12-25T07:02+00:00,EUR,German Bank Holiday,Holiday,,
 2026-12-25T07:03+00:00|EUR|Italian Bank Holiday,2026-12-25T07:03+00:00,EUR,Italian Bank Holiday,Holiday,,
 2026-12-25T08:00+00:00|GBP|Bank Holiday,2026-12-25T08:00+00:00,GBP,Bank Holiday,Holiday,,
+2026-12-25T09:00+00:00|CNY|Foreign Direct Investment ytd/y,2026-12-25T09:00+00:00,CNY,Foreign Direct Investment ytd/y,Low,,-2.4%
 2026-12-25T13:00+00:00|CAD|Bank Holiday,2026-12-25T13:00+00:00,CAD,Bank Holiday,Holiday,,
 2026-12-25T13:00+00:00|USD|Bank Holiday,2026-12-25T13:00+00:00,USD,Bank Holiday,Holiday,,
