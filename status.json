@@ -1,21 +1,14 @@
 {
-  "time": "2026-12-28T07:30+00:00",
+  "time": "2026-12-28T16:55+00:00",
   "sources": {
     "polymarket": {
       "ok": true,
-      "markets": 18,
-      "added": 18
+      "markets": 21,
+      "added": 21
     },
     "fred": {
       "ok": true,
-      "rows": 1131
-    },
-    "edgar": {
-      "ok": true,
-      "tickers": 22,
-      "missing": [
-        "ITA"
-      ]
+      "rows": 1132
     }
   }
 }

@@ -1,19 +1,22 @@
 id,day,slug,question,p_yes,volume,end_date
-2026-12-28|aus-auc-ade-2026-12-31-draw,2026-12-28,aus-auc-ade-2026-12-31-draw,Will Auckland FC vs. Adelaide United FC end in a draw?,0.2400,99.999997,2027-01-01
-2026-12-28|drake-maye-624pt5-rushing-yards-2026-27,2026-12-28,drake-maye-624pt5-rushing-yards-2026-27,Will Drake Maye have 624.5+ rushing yards in the 2026-27 NFL regular season?,0.0175,999.491863,2027-01-27
+2026-12-28|aus-auc-ade-2026-12-31-draw,2026-12-28,aus-auc-ade-2026-12-31-draw,Will Auckland FC vs. Adelaide United FC end in a draw?,0.2450,99.999997,2027-01-01
+2026-12-28|drake-maye-624pt5-rushing-yards-2026-27,2026-12-28,drake-maye-624pt5-rushing-yards-2026-27,Will Drake Maye have 624.5+ rushing yards in the 2026-27 NFL regular season?,0.0185,999.491863,2027-01-27
 2026-12-28|efa-she-lin1-2027-01-09-lin1,2026-12-28,efa-she-lin1-2027-01-09-lin1,Will Lincoln City FC win on 2027-01-09?,0.2100,9.999998,2027-01-09
 2026-12-28|enl-bos-ht-2026-12-29-bos,2026-12-28,enl-bos-ht-2026-12-29-bos,Will Boston United FC win on 2026-12-29?,0.2200,9.999999,2026-12-29
-2026-12-28|enl-fgr-sol-2026-12-29-sol,2026-12-28,enl-fgr-sol-2026-12-29-sol,Will Solihull Moors FC win on 2026-12-29?,0.2300,9.999999,2026-12-29
-2026-12-28|enl-tam-kid-2026-12-28-tam,2026-12-28,enl-tam-kid-2026-12-28-tam,Will Tamworth FC win on 2026-12-28?,0.3850,9.999999,2026-12-28
+2026-12-28|enl-fgr-sol-2026-12-29-sol,2026-12-28,enl-fgr-sol-2026-12-29-sol,Will Solihull Moors FC win on 2026-12-29?,0.2250,9.999999,2026-12-29
+2026-12-28|enl-hal-scu-2026-12-28-exact-score-2-2,2026-12-28,enl-hal-scu-2026-12-28-exact-score-2-2,Exact Score: FC Halifax Town 2 - 2 Scunthorpe United FC?,0.3300,99.926662,2026-12-28
 2026-12-28|enl-wea-eas-2026-12-29-eas,2026-12-28,enl-wea-eas-2026-12-29-eas,Will Eastleigh FC win on 2026-12-29?,0.2150,9.999999,2026-12-29
-2026-12-28|fl1-lor-aja-2027-01-02-btts,2026-12-28,fl1-lor-aja-2027-01-02-btts,FC Lorient vs. AJ Auxerre: Both Teams to Score,0.5050,99.999998,2027-01-02
+2026-12-28|fl1-lor-aja-2027-01-02-btts,2026-12-28,fl1-lor-aja-2027-01-02-btts,FC Lorient vs. AJ Auxerre: Both Teams to Score,0.4900,99.999998,2027-01-02
 2026-12-28|isr-hh-mne-2026-12-30-hh,2026-12-28,isr-hh-mne-2026-12-30-hh,Will Hapoel Haifa FC win on 2026-12-30?,0.2500,9.999999,2026-12-30
 2026-12-28|nba-2026-27-most-improved-player-ousmane-dieng,2026-12-28,nba-2026-27-most-improved-player-ousmane-dieng,Will Ousmane Dieng win the 2026-27 NBA Most Improved Player?,0.0060,999.76,2027-07-01
 2026-12-28|pt2-lfc-ul-2026-12-30-ul,2026-12-28,pt2-lfc-ul-2026-12-30-ul,Will UD Leiria win on 2026-12-30?,0.3100,9.999999,2026-12-30
-2026-12-28|the-liberation-rotten-tomatoes-score-20270111-threshold-80,2026-12-28,the-liberation-rotten-tomatoes-score-20270111-threshold-80,"Will ""The Liberation"" score 80 or higher on the Rotten Tomatoes Tomatometer?",0.8050,999.419318,2027-01-11
+2026-12-28|the-liberation-rotten-tomatoes-score-20270111-threshold-80,2026-12-28,the-liberation-rotten-tomatoes-score-20270111-threshold-80,"Will ""The Liberation"" score 80 or higher on the Rotten Tomatoes Tomatometer?",0.8650,999.419318,2027-01-11
+2026-12-28|where-will-it-rain-on-december-27-2026-miami-fl,2026-12-28,where-will-it-rain-on-december-27-2026-miami-fl,"Will it rain in Miami, FL on December 27?",0.0050,999.918332,2026-12-28
 2026-12-28|will-algeria-win-afcon-2027-qualifying-group-i,2026-12-28,will-algeria-win-afcon-2027-qualifying-group-i,Will Algeria win AFCON 2027 qualifying Group I?,0.6550,9998.05072,2027-03-31
 2026-12-28|will-deepseek-have-the-1-ai-model-at-the-end-of-january-2027,2026-12-28,will-deepseek-have-the-1-ai-model-at-the-end-of-january-2027,Will DeepSeek have the #1 AI model at the end of January 2027?,0.0015,999.115711,2027-02-01
-2026-12-28|will-donald-trump-jr-win-the-2028-republican-presidential-nomination,2026-12-28,will-donald-trump-jr-win-the-2028-republican-presidential-nomination,Will Donald Trump Jr. win the 2028 Republican presidential nomination?,0.0085,9996609.480124,2028-11-08
-2026-12-28|will-facundo-manes-win-the-2027-argentina-presidential-election,2026-12-28,will-facundo-manes-win-the-2027-argentina-presidential-election,Will Facundo Manes win the 2027 Argentina presidential election?,0.0025,99947.813373,2027-10-25
+2026-12-28|will-facundo-manes-win-the-2027-argentina-presidential-election,2026-12-28,will-facundo-manes-win-the-2027-argentina-presidential-election,Will Facundo Manes win the 2027 Argentina presidential election?,0.0025,99949.616873,2027-10-25
 2026-12-28|will-lovable-be-acquired-before-2027-423-881,2026-12-28,will-lovable-be-acquired-before-2027-423-881,Will Lovable be acquired before 2027?,0.0230,999475.1971,2027-01-01
+2026-12-28|will-meta-reach-800-by-december-28-2026,2026-12-28,will-meta-reach-800-by-december-28-2026,"Will Meta Platforms, Inc. (META) hit (HIGH) $800 Week of December 28 2026?",0.0160,99.958592,2026-12-31
+2026-12-28|will-moonshot-have-the-best-ai-model-on-livebench-coding-at-the-end-of-january-2027,2026-12-28,will-moonshot-have-the-best-ai-model-on-livebench-coding-at-the-end-of-january-2027,Will Moonshot have the best AI model on LiveBench (Coding) at the end of January 2027?,0.0015,999.319833,2027-02-01
+2026-12-28|will-nvda-reach-160-by-december-28-2026,2026-12-28,will-nvda-reach-160-by-december-28-2026,Will NVIDIA (NVDA) hit (HIGH) $160 Week of December 28 2026?,0.0100,99.992,2026-12-31
 2026-12-28|will-tucker-carlson-announce-a-presidential-run-before-2028-20260803143241666,2026-12-28,will-tucker-carlson-announce-a-presidential-run-before-2028-20260803143241666,Will Tucker Carlson announce a presidential run before 2028?,0.1750,9994.121945,2026-12-31
