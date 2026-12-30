@@ -1,20 +1,18 @@
 id,day,slug,question,p_yes,volume,end_date
-2026-12-30|alphabet-2027-capex-guidance-above-325b,2026-12-30,alphabet-2027-capex-guidance-above-325b,Will Alphabet guide 2027 capex above $325B?,0.4050,999.533713,2027-04-01
 2026-12-30|aus-auc-ade-2026-12-31-draw,2026-12-30,aus-auc-ade-2026-12-31-draw,Will Auckland FC vs. Adelaide United FC end in a draw?,0.2450,99.999997,2027-01-01
-2026-12-30|drake-maye-624pt5-rushing-yards-2026-27,2026-12-30,drake-maye-624pt5-rushing-yards-2026-27,Will Drake Maye have 624.5+ rushing yards in the 2026-27 NFL regular season?,0.0180,999.491863,2027-01-27
-2026-12-30|efa-she-lin1-2027-01-09-lin1,2026-12-30,efa-she-lin1-2027-01-09-lin1,Will Lincoln City FC win on 2027-01-09?,0.2100,9.999998,2027-01-09
-2026-12-30|elc-mil-wol-2027-01-01-wol,2026-12-30,elc-mil-wol-2027-01-01-wol,Will Wolverhampton Wanderers FC win on 2027-01-01?,0.4750,9.999999,2027-01-01
-2026-12-30|epl-cov-bre-2026-12-30-exact-score-1-2,2026-12-30,epl-cov-bre-2026-12-30-exact-score-1-2,Exact Score: Coventry City FC 1 - 2 Brentford FC?,0.1050,99.999991,2026-12-30
-2026-12-30|fl1-lor-aja-2027-01-02-btts,2026-12-30,fl1-lor-aja-2027-01-02-btts,FC Lorient vs. AJ Auxerre: Both Teams to Score,0.4850,99.999998,2027-01-02
-2026-12-30|highest-temperature-in-los-angeles-on-december-29-2026-66f-67f,2026-12-30,highest-temperature-in-los-angeles-on-december-29-2026-66f-67f,Will the highest temperature in Los Angeles be between 66°F and 67°F on December 29?,0.0005,999.808419,2026-12-29
-2026-12-30|lowest-temperature-in-shanghai-on-december-30-2026-5c,2026-12-30,lowest-temperature-in-shanghai-on-december-30-2026-5c,Will the lowest temperature in Shanghai be 5°C on December 30?,0.0330,99.991361,2026-12-30
+2026-12-30|efa-she-lin1-2027-01-09-lin1,2026-12-30,efa-she-lin1-2027-01-09-lin1,Will Lincoln City FC win on 2027-01-09?,0.2150,9.999998,2027-01-09
+2026-12-30|elc-mil-wol-2027-01-01-wol,2026-12-30,elc-mil-wol-2027-01-01-wol,Will Wolverhampton Wanderers FC win on 2027-01-01?,0.4650,9.999999,2027-01-01
+2026-12-30|es2-gra-alm-2027-01-02-draw,2026-12-30,es2-gra-alm-2027-01-02-draw,Will Granada CF vs. UD Almería end in a draw?,0.2850,9.999999,2027-01-02
+2026-12-30|fl1-lor-aja-2027-01-02-btts,2026-12-30,fl1-lor-aja-2027-01-02-btts,FC Lorient vs. AJ Auxerre: Both Teams to Score,0.4800,99.999998,2027-01-02
 2026-12-30|nba-2026-27-most-improved-player-ousmane-dieng,2026-12-30,nba-2026-27-most-improved-player-ousmane-dieng,Will Ousmane Dieng win the 2026-27 NBA Most Improved Player?,0.0035,999.76,2027-07-01
-2026-12-30|the-liberation-rotten-tomatoes-score-20270111-threshold-80,2026-12-30,the-liberation-rotten-tomatoes-score-20270111-threshold-80,"Will ""The Liberation"" score 80 or higher on the Rotten Tomatoes Tomatometer?",0.9050,999.419318,2027-01-11
+2026-12-30|next-claude-sonnet-5pt7-released-by-march-31-2027,2026-12-30,next-claude-sonnet-5pt7-released-by-march-31-2027,"Next Claude Sonnet (5.7+) released by March 31, 2027?",0.5550,99.999999,2027-04-01
+2026-12-30|por-est-alv-2026-12-30-exact-score-1-5,2026-12-30,por-est-alv-2026-12-30-exact-score-1-5,Exact Score: Estoril Praia 1 - 5 FC Alverca?,0.0060,99.999999,2026-12-30
+2026-12-30|serbia-first-round-vote-share-radomir-saicic-65-plus,2026-12-30,serbia-first-round-vote-share-radomir-saicic-65-plus,Will Radomir Saičić receive 65% or more of the vote in the first round of the 2026 Serbian presidential election?,0.9850,9996.677625,2026-12-27
 2026-12-30|will-algeria-win-afcon-2027-qualifying-group-i,2026-12-30,will-algeria-win-afcon-2027-qualifying-group-i,Will Algeria win AFCON 2027 qualifying Group I?,0.6550,9998.05072,2027-03-31
-2026-12-30|will-bulgaria-be-in-the-top-5-at-eurovision-2027,2026-12-30,will-bulgaria-be-in-the-top-5-at-eurovision-2027,Will Bulgaria be in the top 5 at Eurovision 2027?,0.1400,999.47,2027-05-16
-2026-12-30|will-deepseek-have-the-1-ai-model-at-the-end-of-january-2027,2026-12-30,will-deepseek-have-the-1-ai-model-at-the-end-of-january-2027,Will DeepSeek have the #1 AI model at the end of January 2027?,0.0015,999.115711,2027-02-01
-2026-12-30|will-lovable-be-acquired-before-2027-423-881,2026-12-30,will-lovable-be-acquired-before-2027-423-881,Will Lovable be acquired before 2027?,0.0040,999549.2771,2027-01-01
-2026-12-30|will-moonshot-have-the-best-ai-model-on-livebench-coding-at-the-end-of-january-2027,2026-12-30,will-moonshot-have-the-best-ai-model-on-livebench-coding-at-the-end-of-january-2027,Will Moonshot have the best AI model on LiveBench (Coding) at the end of January 2027?,0.0015,999.319833,2027-02-01
-2026-12-30|will-neuralinks-valuation-hit-high-75b-by-december-31-2027,2026-12-30,will-neuralinks-valuation-hit-high-75b-by-december-31-2027,"Will Neuralink's valuation hit (HIGH) $75B by December 31, 2027?",0.6800,99.906522,2028-01-01
-2026-12-30|will-nvda-reach-160-by-december-28-2026,2026-12-30,will-nvda-reach-160-by-december-28-2026,Will NVIDIA (NVDA) hit (HIGH) $160 Week of December 28 2026?,0.0150,99.992,2026-12-31
-2026-12-30|will-the-seattle-kraken-make-the-2026-27-nhl-playoffs,2026-12-30,will-the-seattle-kraken-make-the-2026-27-nhl-playoffs,Will the Seattle Kraken make the 2026-27 NHL Playoffs?,0.1800,9992.437412,2027-04-16
+2026-12-30|will-ewy-dip-to-124-by-december-28-2026-from-december-29,2026-12-30,will-ewy-dip-to-124-by-december-28-2026-from-december-29,Will South Korea ETF (EWY) hit (LOW) $124 Week of December 28 2026?,0.3700,99.97,2026-12-31
+2026-12-30|will-nvda-reach-160-by-december-28-2026,2026-12-30,will-nvda-reach-160-by-december-28-2026,Will NVIDIA (NVDA) hit (HIGH) $160 Week of December 28 2026?,0.0135,99.992,2026-12-31
+2026-12-30|will-nvidias-market-capitalization-be-at-least-5pt50t-at-the-end-of-2027,2026-12-30,will-nvidias-market-capitalization-be-at-least-5pt50t-at-the-end-of-2027,Will Nvidia’s market capitalization be at least $5.50T at the end of 2027?,0.2800,99.999999,2028-01-01
+2026-12-30|will-pete-buttigieg-run-but-lose-the-2028-democratic-nomination,2026-12-30,will-pete-buttigieg-run-but-lose-the-2028-democratic-nomination,Will Pete Buttigieg run but lose the 2028 Democratic nomination?,0.8100,9998.997362,2028-11-08
+2026-12-30|will-rklb-reach-64-by-december-28-2026,2026-12-30,will-rklb-reach-64-by-december-28-2026,"Will Rocket Lab USA, Inc. (RKLB) hit (HIGH) $64 Week of December 28 2026?",0.0210,99.9995,2026-12-31
+2026-12-30|will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,2026-12-30,will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,Will Sporting CP win the 2026-27 UEFA Champions League Championship?,0.0035,999873.741187,2027-06-20
+2026-12-30|will-the-5-year-treasury-yield-hit-5-00-in-2027,2026-12-30,will-the-5-year-treasury-yield-hit-5-00-in-2027,Will the 5-year Treasury yield hit 5.00% in 2027?,0.7050,99.989999,2028-01-01
