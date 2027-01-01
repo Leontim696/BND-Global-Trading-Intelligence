@@ -1,17 +1,20 @@
 id,day,slug,question,p_yes,volume,end_date
-2026-12-31|alphabet-2027-capex-guidance-above-325b,2026-12-31,alphabet-2027-capex-guidance-above-325b,Will Alphabet guide 2027 capex above $325B?,0.4200,999.533713,2027-04-01
-2026-12-31|efa-she-lin1-2027-01-09-lin1,2026-12-31,efa-she-lin1-2027-01-09-lin1,Will Lincoln City FC win on 2027-01-09?,0.2150,9.999998,2027-01-09
-2026-12-31|es2-gra-alm-2027-01-02-draw,2026-12-31,es2-gra-alm-2027-01-02-draw,Will Granada CF vs. UD Almería end in a draw?,0.2950,9.999999,2027-01-02
-2026-12-31|fl1-lor-aja-2027-01-02-btts,2026-12-31,fl1-lor-aja-2027-01-02-btts,FC Lorient vs. AJ Auxerre: Both Teams to Score,0.4800,99.999998,2027-01-02
-2026-12-31|h100-average-rental-price-in-december-2028-above-3pt00,2026-12-31,h100-average-rental-price-in-december-2028-above-3pt00,Will the average Ornn H100 rental price in December 2028 be above $3.00?,0.3450,9999.102294,2029-01-01
-2026-12-31|highest-temperature-in-hong-kong-on-january-1-2027-19c,2026-12-31,highest-temperature-in-hong-kong-on-january-1-2027-19c,Will the highest temperature in Hong Kong be 19°C on January 1?,0.0500,9999.657843,2027-01-01
-2026-12-31|isr-hbs-pet-2027-01-03-hbs,2026-12-31,isr-hbs-pet-2027-01-03-hbs,Will Hapoel Be`er Sheva FC win on 2027-01-03?,0.7850,9.999996,2027-01-03
-2026-12-31|nba-2026-27-most-improved-player-ousmane-dieng,2026-12-31,nba-2026-27-most-improved-player-ousmane-dieng,Will Ousmane Dieng win the 2026-27 NBA Most Improved Player?,0.0065,999.76,2027-07-01
-2026-12-31|spl-neo-ahl-2027-01-01-btts,2026-12-31,spl-neo-ahl-2027-01-01-btts,NEOM SC vs. Al Ahli Saudi Club: Both Teams to Score,0.5750,99.976192,2027-01-01
-2026-12-31|will-algeria-win-afcon-2027-qualifying-group-i,2026-12-31,will-algeria-win-afcon-2027-qualifying-group-i,Will Algeria win AFCON 2027 qualifying Group I?,0.6550,9998.05072,2027-03-31
-2026-12-31|will-chuck-espy-be-the-democratic-nominee-for-mississippi-governor,2026-12-31,will-chuck-espy-be-the-democratic-nominee-for-mississippi-governor,Will Chuck Espy be the Democratic nominee for Mississippi Governor?,0.3000,999.556286,2027-08-04
-2026-12-31|will-lovable-be-acquired-before-2027-423-881,2026-12-31,will-lovable-be-acquired-before-2027-423-881,Will Lovable be acquired before 2027?,0.0050,999549.2771,2027-01-01
-2026-12-31|will-nvda-dip-to-128-in-january-2027,2026-12-31,will-nvda-dip-to-128-in-january-2027,Will NVIDIA (NVDA) hit (LOW) $128 in January?,0.6350,99.999998,2027-01-29
-2026-12-31|will-nvda-reach-160-by-december-28-2026,2026-12-31,will-nvda-reach-160-by-december-28-2026,Will NVIDIA (NVDA) hit (HIGH) $160 Week of December 28 2026?,0.0165,99.992,2026-12-31
-2026-12-31|will-rklb-reach-64-by-december-28-2026,2026-12-31,will-rklb-reach-64-by-december-28-2026,"Will Rocket Lab USA, Inc. (RKLB) hit (HIGH) $64 Week of December 28 2026?",0.0040,99.9995,2026-12-31
-2026-12-31|will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,2026-12-31,will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,Will Sporting CP win the 2026-27 UEFA Champions League Championship?,0.0035,999873.741187,2027-06-20
+2027-01-01|alphabet-2027-capex-guidance-above-325b,2027-01-01,alphabet-2027-capex-guidance-above-325b,Will Alphabet guide 2027 capex above $325B?,0.4400,999.533713,2027-04-01
+2027-01-01|drake-maye-624pt5-rushing-yards-2026-27,2027-01-01,drake-maye-624pt5-rushing-yards-2026-27,Will Drake Maye have 624.5+ rushing yards in the 2026-27 NFL regular season?,0.0200,999.491863,2027-01-27
+2027-01-01|efa-she-lin1-2027-01-09-lin1,2027-01-01,efa-she-lin1-2027-01-09-lin1,Will Lincoln City FC win on 2027-01-09?,0.2150,9.999998,2027-01-09
+2027-01-01|es2-gra-alm-2027-01-02-draw,2027-01-01,es2-gra-alm-2027-01-02-draw,Will Granada CF vs. UD Almería end in a draw?,0.3050,9.999999,2027-01-02
+2027-01-01|fl1-lor-aja-2027-01-02-btts,2027-01-01,fl1-lor-aja-2027-01-02-btts,FC Lorient vs. AJ Auxerre: Both Teams to Score,0.4700,99.999998,2027-01-02
+2027-01-01|fl1-tou-ang-2027-01-02-btts,2027-01-01,fl1-tou-ang-2027-01-02-btts,Toulouse FC vs. Angers SCO: Both Teams to Score,0.5350,99.989998,2027-01-02
+2027-01-01|h100-average-rental-price-in-december-2028-above-3pt00,2027-01-01,h100-average-rental-price-in-december-2028-above-3pt00,Will the average Ornn H100 rental price in December 2028 be above $3.00?,0.3600,9999.102294,2029-01-01
+2027-01-01|nba-2026-27-most-improved-player-ousmane-dieng,2027-01-01,nba-2026-27-most-improved-player-ousmane-dieng,Will Ousmane Dieng win the 2026-27 NBA Most Improved Player?,0.0095,999.76,2027-07-01
+2027-01-01|serc-spe-gro-2027-01-02-btts,2027-01-01,serc-spe-gro-2027-01-02-btts,Spezia Calcio vs. US Grosseto: Both Teams to Score,0.5200,9.999999,2027-01-02
+2027-01-01|will-algeria-win-afcon-2027-qualifying-group-i,2027-01-01,will-algeria-win-afcon-2027-qualifying-group-i,Will Algeria win AFCON 2027 qualifying Group I?,0.6550,9998.05072,2027-03-31
+2027-01-01|will-bulgaria-be-in-the-top-5-at-eurovision-2027,2027-01-01,will-bulgaria-be-in-the-top-5-at-eurovision-2027,Will Bulgaria be in the top 5 at Eurovision 2027?,0.1200,999.47,2027-05-16
+2027-01-01|will-chuck-espy-be-the-democratic-nominee-for-mississippi-governor,2027-01-01,will-chuck-espy-be-the-democratic-nominee-for-mississippi-governor,Will Chuck Espy be the Democratic nominee for Mississippi Governor?,0.3000,999.556286,2027-08-04
+2027-01-01|will-donald-trump-publicly-insult-hasan-piker-by-december-31-2026,2027-01-01,will-donald-trump-publicly-insult-hasan-piker-by-december-31-2026,"Will Donald Trump publicly insult Hasan Piker by December 31, 2026?",0.0210,999.684386,2027-01-01
+2027-01-01|will-lovable-be-acquired-before-2027-423-881,2027-01-01,will-lovable-be-acquired-before-2027-423-881,Will Lovable be acquired before 2027?,0.0005,999664.2771,2027-01-01
+2027-01-01|will-nvda-dip-to-128-in-january-2027,2027-01-01,will-nvda-dip-to-128-in-january-2027,Will NVIDIA (NVDA) hit (LOW) $128 in January?,0.6450,99.999998,2027-01-29
+2027-01-01|will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,2027-01-01,will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,Will Sporting CP win the 2026-27 UEFA Champions League Championship?,0.0035,999873.741187,2027-06-20
+2027-01-01|will-the-total-domestic-gross-for-dune-part-three-be-between-325m-and-350m-by-january-31,2027-01-01,will-the-total-domestic-gross-for-dune-part-three-be-between-325m-and-350m-by-january-31,"Will the total domestic gross for ""Dune: Part Three"" be between $325M and $350M by January 31?",0.0050,9995.476295,2027-02-01
+2027-01-01|will-werwulf-be-nominated-for-best-makeup-and-hairstyling-at-the-99th-academy-awards-20261013180153422,2027-01-01,will-werwulf-be-nominated-for-best-makeup-and-hairstyling-at-the-99th-academy-awards-20261013180153422,"Will ""Werwulf"" be nominated for Best Makeup and Hairstyling at the 99th Academy Awards?",0.5550,9999.793367,2027-03-15
+2027-01-01|xrp-above-0pt3-on-january-1-2027,2027-01-01,xrp-above-0pt3-on-january-1-2027,Will the price of XRP be above $0.30 on January 1?,0.9970,9.995,2027-01-01
