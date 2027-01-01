@@ -1,298 +1,298 @@
 {
-  "time": "2026-12-31T03:54+00:00",
+  "time": "2027-01-01T04:05+00:00",
   "coins": {
     "BTC": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "ETH": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "XRP": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "BNB": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "SOL": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "TRX": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "DOGE": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "ADA": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "LINK": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "AVAX": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "XLM": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "SUI": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "SHIB": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "BCH": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "LTC": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "DOT": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "HBAR": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "UNI": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "PEPE": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "AAVE": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "NEAR": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "ICP": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "ETC": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "APT": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "ONDO": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "ATOM": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "POL": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "ARB": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "FIL": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "ALGO": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "VET": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "OP": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "INJ": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "RENDER": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "TAO": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "FET": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "SEI": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "STX": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "BONK": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "WIF": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "FLOKI": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "TRUMP": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "PENGU": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": true
     },
     "ENA": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "WLD": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "JUP": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "LDO": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "CRV": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     },
     "TIA": {
       "ok": true,
       "added": 1,
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "meme": false
     }
   }
