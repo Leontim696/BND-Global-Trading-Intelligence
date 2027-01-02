@@ -1,55 +1,55 @@
 {
- "time": "2027-01-01T04:03+00:00",
+ "time": "2027-01-02T03:42+00:00",
  "sources": {
   "deribit_dvol_BTC": {
    "ok": true,
    "added": 1,
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   "deribit_optiuni_BTC": {
    "ok": true,
    "added": 1,
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   "deribit_dvol_ETH": {
    "ok": true,
    "added": 1,
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   "deribit_optiuni_ETH": {
    "ok": true,
    "added": 1,
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   "pozitionare_BITCOIN": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "pozitionare_ETHEREUM": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "pozitionare_SOLANA": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "pozitionare_XRP": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "pozitionare_BNB": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "pozitionare_DOGE": {
    "ok": true,
    "added": 1,
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "cot_GOLD": {
    "ok": true,
@@ -57,8 +57,9 @@
    "last": "2026-12-28"
   },
   "cot_SILVER": {
-   "ok": false,
-   "error": "https://publicreporting.cftc.gov/resource/6dca-aqww.json nu răspunde: HTTPError"
+   "ok": true,
+   "added": 0,
+   "last": "2026-12-28"
   },
   "cot_CRUDE_OIL": {
    "ok": true,
@@ -81,8 +82,9 @@
    "last": "2026-12-28"
   },
   "cot_NASDAQ100": {
-   "ok": false,
-   "error": "https://publicreporting.cftc.gov/resource/6dca-aqww.json nu răspunde: HTTPError"
+   "ok": true,
+   "added": 0,
+   "last": "2026-12-28"
   },
   "cot_EURUSD": {
    "ok": true,
@@ -105,16 +107,19 @@
    "last": "2026-12-28"
   },
   "cot_USDCHF": {
-   "ok": false,
-   "error": "https://publicreporting.cftc.gov/resource/6dca-aqww.json nu răspunde: HTTPError"
+   "ok": true,
+   "added": 0,
+   "last": "2026-12-28"
   },
   "cot_USDCAD": {
-   "ok": false,
-   "error": "https://publicreporting.cftc.gov/resource/6dca-aqww.json nu răspunde: HTTPError"
+   "ok": true,
+   "added": 0,
+   "last": "2026-12-28"
   },
   "cot_US10Y_NOTE": {
-   "ok": false,
-   "error": "https://publicreporting.cftc.gov/resource/6dca-aqww.json nu răspunde: HTTPError"
+   "ok": true,
+   "added": 0,
+   "last": "2026-12-28"
   },
   "cot_BITCOIN": {
    "ok": true,
@@ -124,12 +129,12 @@
   "defi_stablecoins": {
    "ok": true,
    "added": 1,
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   "defi_tvl": {
    "ok": true,
    "added": 1,
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   }
  }
 }

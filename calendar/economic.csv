@@ -927,3 +927,4 @@ id,time_utc,country,title,impact,forecast,previous
 2027-01-01T08:00+00:00|GBP|Bank Holiday,2027-01-01T08:00+00:00,GBP,Bank Holiday,Holiday,,
 2027-01-01T13:00+00:00|CAD|Bank Holiday,2027-01-01T13:00+00:00,CAD,Bank Holiday,Holiday,,
 2027-01-01T13:00+00:00|USD|Bank Holiday,2027-01-01T13:00+00:00,USD,Bank Holiday,Holiday,,
+2027-01-02T14:00+00:00|USD|President Trump Speaks,2027-01-02T14:00+00:00,USD,President Trump Speaks,Medium,,
