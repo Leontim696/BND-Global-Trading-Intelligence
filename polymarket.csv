@@ -1,13 +1,14 @@
 id,day,slug,question,p_yes,volume,end_date
-2027-01-01|efa-she-lin1-2027-01-09-lin1,2027-01-01,efa-she-lin1-2027-01-09-lin1,Will Lincoln City FC win on 2027-01-09?,0.2100,9.999998,2027-01-09
-2027-01-01|el1-bro-ste-2027-01-01-halftime-result-away,2027-01-01,el1-bro-ste-2027-01-01-halftime-result-away,Stevenage FC leading at halftime?,0.2650,9.999999,2027-01-01
-2027-01-01|epl-bri-mun-2027-01-02-exact-score-2-1,2027-01-01,epl-bri-mun-2027-01-02-exact-score-2-1,Exact Score: Brighton & Hove Albion FC 2 - 1 Manchester United FC?,0.1050,99.999991,2027-01-02
-2027-01-01|es2-cor-and-2027-01-03-draw,2027-01-01,es2-cor-and-2027-01-03-draw,Will Córdoba CF vs. FC Andorra end in a draw?,0.2250,99.987005,2027-01-03
-2027-01-01|es2-gra-alm-2027-01-02-draw,2027-01-01,es2-gra-alm-2027-01-02-draw,Will Granada CF vs. UD Almería end in a draw?,0.3050,9.999999,2027-01-02
-2027-01-01|fl1-lor-aja-2027-01-02-btts,2027-01-01,fl1-lor-aja-2027-01-02-btts,FC Lorient vs. AJ Auxerre: Both Teams to Score,0.4600,99.999998,2027-01-02
-2027-01-01|fl1-tou-ang-2027-01-02-btts,2027-01-01,fl1-tou-ang-2027-01-02-btts,Toulouse FC vs. Angers SCO: Both Teams to Score,0.5300,99.989998,2027-01-02
-2027-01-01|h100-average-rental-price-in-december-2028-above-3pt00,2027-01-01,h100-average-rental-price-in-december-2028-above-3pt00,Will the average Ornn H100 rental price in December 2028 be above $3.00?,0.3450,9999.102294,2029-01-01
-2027-01-01|will-algeria-win-afcon-2027-qualifying-group-i,2027-01-01,will-algeria-win-afcon-2027-qualifying-group-i,Will Algeria win AFCON 2027 qualifying Group I?,0.6550,9998.05072,2027-03-31
-2027-01-01|will-nvda-dip-to-128-in-january-2027,2027-01-01,will-nvda-dip-to-128-in-january-2027,Will NVIDIA (NVDA) hit (LOW) $128 in January?,0.6600,99.999998,2027-01-29
-2027-01-01|will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,2027-01-01,will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,Will Sporting CP win the 2026-27 UEFA Champions League Championship?,0.0035,999873.741187,2027-06-20
-2027-01-01|will-werwulf-be-nominated-for-best-makeup-and-hairstyling-at-the-99th-academy-awards-20261013180153422,2027-01-01,will-werwulf-be-nominated-for-best-makeup-and-hairstyling-at-the-99th-academy-awards-20261013180153422,"Will ""Werwulf"" be nominated for Best Makeup and Hairstyling at the 99th Academy Awards?",0.5500,9999.793367,2027-03-15
+2027-01-02|bitcoin-above-58k-on-january-7-2027,2027-01-02,bitcoin-above-58k-on-january-7-2027,"Will the price of Bitcoin be above $58,000 on January 7?",0.0075,9.999999,2027-01-07
+2027-01-02|efa-she-lin1-2027-01-09-lin1,2027-01-02,efa-she-lin1-2027-01-09-lin1,Will Lincoln City FC win on 2027-01-09?,0.2100,9.999998,2027-01-09
+2027-01-02|es2-cor-and-2027-01-03-draw,2027-01-02,es2-cor-and-2027-01-03-draw,Will Córdoba CF vs. FC Andorra end in a draw?,0.2250,99.987005,2027-01-03
+2027-01-02|fl1-tou-ang-2027-01-02-btts,2027-01-02,fl1-tou-ang-2027-01-02-btts,Toulouse FC vs. Angers SCO: Both Teams to Score,0.5350,99.989998,2027-01-02
+2027-01-02|nba-2026-27-most-improved-player-ousmane-dieng,2027-01-02,nba-2026-27-most-improved-player-ousmane-dieng,Will Ousmane Dieng win the 2026-27 NBA Most Improved Player?,0.0080,999.76,2027-07-01
+2027-01-02|scop-hmi-kil-2027-01-02-btts,2027-01-02,scop-hmi-kil-2027-01-02-btts,Heart of Midlothian FC vs. Kilmarnock FC: Both Teams to Score,0.5400,99.999998,2027-01-02
+2027-01-02|solana-above-85-on-january-2-2027,2027-01-02,solana-above-85-on-january-2-2027,Will the price of Solana be above $85 on January 2?,0.0020,9.999,2027-01-02
+2027-01-02|uae1-dub-ain-2027-01-02-btts,2027-01-02,uae1-dub-ain-2027-01-02-btts,Dubai United FC vs. Al Ain FC: Both Teams to Score,0.5150,9.999999,2027-01-02
+2027-01-02|will-algeria-win-afcon-2027-qualifying-group-i,2027-01-02,will-algeria-win-afcon-2027-qualifying-group-i,Will Algeria win AFCON 2027 qualifying Group I?,0.6550,9998.05072,2027-03-31
+2027-01-02|will-hotstuff-launch-a-token-by-june-30-2027,2027-01-02,will-hotstuff-launch-a-token-by-june-30-2027,"Will Hotstuff launch a token by June 30, 2027?",0.0550,9997.098374,2027-07-01
+2027-01-02|will-nvda-dip-to-128-in-january-2027,2027-01-02,will-nvda-dip-to-128-in-january-2027,Will NVIDIA (NVDA) hit (LOW) $128 in January?,0.8100,99.999998,2027-01-29
+2027-01-02|will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,2027-01-02,will-sporting-cp-win-the-2026-27-uefa-champions-league-championship-20260701202025574,Will Sporting CP win the 2026-27 UEFA Champions League Championship?,0.0035,999873.741187,2027-06-20
+2027-01-02|will-us-futures-open-down-2-3-on-january-3-2027,2027-01-02,will-us-futures-open-down-2-3-on-january-3-2027,Will US futures open down 2% to 3% on January 3?,0.1500,99.99999,2027-01-05
